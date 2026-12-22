@@ -89,3 +89,25 @@ export function parseRefcatList(text: string): RefcatResult[] {
   }
   return out;
 }
+
+/**
+ * Plots a mistyped full reference may refer to: one character too many, or two neighbours swapped, such that the
+ * control letters become right. Those letters let through one wrong reference in some hundreds, so a single result
+ * is still a guess until something else confirms it.
+ */
+export function repairRefcat(input: string): string[] {
+  const ref = input
+    .normalize('NFC')
+    .replace(/[\s.\-–—_/·]+/g, '')
+    .toUpperCase();
+  let variants: string[] = [];
+  if (ref.length === 21) variants = [...ref].map((_, i) => ref.slice(0, i) + ref.slice(i + 1));
+  if (ref.length === 20) {
+    variants = [...ref.slice(1)].map((c, i) => ref.slice(0, i) + c + ref[i]! + ref.slice(i + 2));
+  }
+  const plots = variants.flatMap((v) => {
+    const r = parseRefcat(v);
+    return r.ok && r.ref20 !== null ? [r.ref14] : [];
+  });
+  return [...new Set(plots)];
+}
