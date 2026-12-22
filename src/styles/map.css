@@ -478,3 +478,29 @@ legend {
     font-size: 0.6875rem;
   }
 }
+
+/* The banner does not fit between the view switch and the tools. */
+@container stage (max-width: 980px) {
+  .tool-banner {
+    top: calc(var(--frame) + 66px);
+    right: 78px;
+    left: calc(var(--frame) + 12px);
+    width: auto;
+    max-width: 30rem;
+    transform: none;
+  }
+
+  .layers-panel {
+    width: min(296px, calc(100cqw - 96px));
+  }
+}
+
+@media (max-height: 620px) {
+  .tool-banner {
+    right: 126px;
+  }
+
+  .map-tools:has(.layers-panel) {
+    z-index: 6;
+  }
+}

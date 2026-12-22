@@ -3,6 +3,7 @@ import { importPlots } from '../../app/actions';
 import { MAX_PLOTS, useList } from '../../app/list';
 import type { ImportedPlot, ImportResult, Rejection } from '../../import';
 import { useI18n } from '../../i18n';
+import { titleCase } from '../panel/titleCase';
 import { closeListJob } from './listJob';
 
 function RejectedRowText({ rejection }: { rejection: Rejection }) {
@@ -58,6 +59,7 @@ function RejectedRows({ rejected, picks, onPick }: RejectedProps) {
                     onClick={() => pick(rowKey(r), ref14)}
                   >
                     <code>{ref14}</code>
+                    {r.places?.[ref14] && <span>{titleCase(r.places[ref14])}</span>}
                   </button>
                 ))}
               </div>
@@ -115,17 +117,21 @@ export function ListReview({ file, result }: { file: string; result: ImportResul
   const { t } = useI18n();
   const { rejected } = result;
   const [picks, setPicks] = useState<Picks>({});
+  const taken = new Set(result.plots.map((p) => p.ref14));
   const accepted = rejected.flatMap((r): ImportedPlot[] => {
     const ref14 = picks[rowKey(r)];
-    if (!ref14 || result.plots.some((p) => p.ref14 === ref14)) return [];
+    if (!ref14 || taken.has(ref14)) return [];
+    taken.add(ref14);
     const data = r.data ?? { userName: null, notes: null, extra: {} };
     return [{ ref14, ...data, row: r.row, warning: { code: 'repaired', original: r.text } }];
   });
   const plots = [...result.plots, ...accepted];
   const fixed = result.plots.filter((p) => p.warning);
-  const tooMany = plots.length > MAX_PLOTS;
   const savedCount = useList((s) => s.saved.length);
   const [replace, setReplace] = useState(false);
+  const saved = useList((s) => s.saved);
+  const refs = plots.map((p) => p.ref14);
+  const tooMany = new Set(replace ? refs : [...saved, ...refs]).size > MAX_PLOTS;
 
   return (
     <form

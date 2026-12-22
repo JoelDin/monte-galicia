@@ -39,7 +39,10 @@ export function Section({ id, children }: Props) {
 
   return (
     <section ref={ref} id={`section-${id}`} className="section" aria-labelledby={`title-${id}`}>
-      <h2 id={`title-${id}`}>{t(`section.${id}`)}</h2>
+      {/* Until it loads, the title takes the focus: otherwise the Tab key would jump over the whole section. */}
+      <h2 id={`title-${id}`} tabIndex={seen ? -1 : 0} onFocus={() => setSeen(true)}>
+        {t(`section.${id}`)}
+      </h2>
       {seen ? children : <div className="section-placeholder" />}
     </section>
   );

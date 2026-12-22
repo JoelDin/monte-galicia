@@ -41,6 +41,7 @@ export function goToSection(id: SectionId): void {
   jumpingUntil = performance.now() + 500;
   usePanel.setState((s) => ({ current: id, snap: s.snap === 'peek' ? 'half' : s.snap }));
   const section = document.getElementById(`section-${id}`);
+  section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   section?.scrollIntoView({ block: 'start' });
   if (section) holdPlace(section);
 }

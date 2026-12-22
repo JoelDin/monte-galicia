@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { nameOf, useList } from '../../app/list';
 import { rememberRecent } from '../../app/recents';
 import { attributesRequest } from '../../app/requests';
@@ -55,7 +55,7 @@ function SinglePlotTitle({ scope }: { scope: Scope }) {
 
   return (
     <>
-      <h1>{own ?? place ?? polygonParcel}</h1>
+      <h1 tabIndex={-1}>{own ?? place ?? polygonParcel}</h1>
       <p className="title-admin">
         {[
           own ? place : null,
@@ -75,13 +75,19 @@ function SinglePlotTitle({ scope }: { scope: Scope }) {
 
 export function PlotTitle({ scope }: { scope: Scope }) {
   const { t } = useI18n();
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // The search form that had the focus is gone: go on from the result.
+    if (document.activeElement === document.body)
+      ref.current?.querySelector('h1')?.focus({ preventScroll: true });
+  }, []);
   return (
-    <header className="plot-title">
+    <header ref={ref} className="plot-title">
       {scope.plots.length === 1 ? (
         <SinglePlotTitle scope={scope} />
       ) : (
         <>
-          <h1>{t('title.plots', { n: scope.plots.length })}</h1>
+          <h1 tabIndex={-1}>{t('title.plots', { n: scope.plots.length })}</h1>
           <p className="title-admin">{t('title.combined')}</p>
         </>
       )}

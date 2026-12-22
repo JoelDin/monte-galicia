@@ -13,7 +13,7 @@ import { useSceneSync } from './useSceneSync';
 function SceneOverlay({ scope }: { scope: Scope }) {
   const { t, f } = useI18n();
   const { terrain, ortho, cloud } = useSceneSync(scope);
-  const { mode, exaggeration, heading, error } = useScene();
+  const { mode, exaggeration, heading, error, settingsOpen } = useScene();
   const grid = terrain.value;
 
   return (
@@ -32,7 +32,7 @@ function SceneOverlay({ scope }: { scope: Scope }) {
         {ortho.status === 'error' && <Failure code={ortho.code} source="ign-pnoa" onRetry={ortho.retry} />}
       </div>
       <SceneControls scope={scope} cloud={cloud} />
-      {mode === 'walk' && <Joystick />}
+      {mode === 'walk' && !settingsOpen && <Joystick />}
       <div className="scene-readout">
         <span
           className="compass"
@@ -56,12 +56,23 @@ function SceneOverlay({ scope }: { scope: Scope }) {
               })}
             </span>
           )}
-          <span>{cloud ? t('scene.lidarLoaded', { n: f.num(cloud.count) }) : t('scene.noLidar')}</span>
+          {cloud ? (
+            <span>{t('scene.lidarLoaded', { n: f.num(cloud.count) })}</span>
+          ) : (
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => useScene.setState({ settingsOpen: true, importing: true })}
+            >
+              {t('scene.noLidar')}
+            </button>
+          )}
           <span className="attribution">
             {[
               ...new Set([
                 grid && SOURCES[grid.source].attribution,
                 SOURCES['ign-pnoa'].attribution,
+                SOURCES['catastro-wfs'].attribution,
                 cloud && SOURCES['lidar-local'].attribution,
               ]),
             ]

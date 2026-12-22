@@ -20,6 +20,7 @@ test('a real LiDAR tile through the interface', async ({ page }) => {
   const app = new App(page);
   await app.open({ refs: [MONTE_LAZ_REF!], view: '3d', debug: true });
   await expect(page.locator('.title-ref')).toContainText(MONTE_LAZ_REF!);
+  await page.getByRole('button', { name: 'Axustes da vista 3D' }).click();
   await page.getByRole('button', { name: 'Importar LiDAR' }).click();
   const start = Date.now();
   await page.getByLabel('Escolle ou solta o ficheiro').setInputFiles(MONTE_LAZ!);

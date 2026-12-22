@@ -112,8 +112,7 @@ export function toKml(d: ExportData): string {
     return `<Polygon><tessellate>1</tessellate><outerBoundaryIs>${coordinates(outer)}</outerBoundaryIs>${inner}</Polygon>`;
   };
   const icon = (id: string, color: string) =>
-    `<Style id="${id}"><IconStyle><color>${color}</color><Icon>` +
-    '<href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>';
+    `<Style id="${id}"><IconStyle><color>${color}</color></IconStyle></Style>`;
   const plots = d.plots.map(({ name, ref14, geometry }) => {
     const parts = geometry.map(polygon).join('');
     const shape = geometry.length > 1 ? `<MultiGeometry>${parts}</MultiGeometry>` : parts;

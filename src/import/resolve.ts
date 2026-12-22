@@ -9,7 +9,8 @@ type ProvinceCode = keyof typeof PROVINCES;
 /** Requests at the same time to the data service of the Catastro. */
 const PARALLEL = 3;
 
-export type Resolution = { ref14: string } | { code: RejectionCode; candidates?: string[] };
+export type Resolution =
+  { ref14: string } | { code: RejectionCode; candidates?: string[]; places?: Record<string, string> };
 
 function provinceCodes(name: string | null): ProvinceCode[] {
   const all = Object.keys(PROVINCES) as ProvinceCode[];
@@ -26,7 +27,10 @@ async function resolveOne(place: Location, signal?: AbortSignal): Promise<Resolu
     const towns = lists.flat().filter((m) => municipalityKey(m.name) === key);
     if (towns.length !== 1) return { code: towns.length > 1 ? 'ambiguous' : 'not-found' };
     const plots = await findByPolygonParcel(towns[0], place.polygon, place.parcel, signal);
-    if (plots.length !== 1) return { code: 'ambiguous', candidates: plots.map((p) => p.ref14) };
+    if (plots.length !== 1) {
+      const places = Object.fromEntries(plots.map((p) => [p.ref14, p.placeName ?? '']));
+      return { code: 'ambiguous', candidates: plots.map((p) => p.ref14), places };
+    }
     return { ref14: plots[0].ref14 };
   } catch (e) {
     if (signal?.aborted) throw e;

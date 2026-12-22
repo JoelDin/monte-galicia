@@ -13,7 +13,7 @@ import { useAccess } from '../sections/useAccess';
 /** Space the plot keeps to the map edges, leaving free what the mobile sheet covers. */
 export function fitPadding(): [number, number, number, number] {
   const { covered } = usePanel.getState();
-  const [top, right, bottom, left] = covered > 0 ? [84, 68, 56, 44] : [90, 100, 90, 90];
+  const [top, right, bottom, left] = covered > 0 ? [84, 68, 56, 64] : [90, 100, 90, 90];
   // On small screens those margins would leave the plot tiny.
   const tall = Math.min(1, (window.innerHeight - covered) / 520);
   const wide = Math.min(1, window.innerWidth / 380);

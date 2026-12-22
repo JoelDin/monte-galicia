@@ -27,7 +27,7 @@ test('the address follows what is on screen and the back button works', async ({
   await app.open();
   await app.search(SMALL);
   await expect(app.title).toHaveText(EXPECTED[SMALL].place);
-  await page.getByRole('button', { name: 'Relevo en tres dimensións' }).click();
+  await page.getByRole('button', { name: /^3D/ }).click();
   await expect(page).toHaveURL(/v=3d/);
   await expect(page.getByLabel('Relevo da parcela en 3D')).toBeVisible();
   await page.getByRole('button', { name: 'A miña lista de montes' }).click();
@@ -37,10 +37,7 @@ test('the address follows what is on screen and the back button works', async ({
   await page.goBack();
   await expect(page.getByLabel('Relevo da parcela en 3D')).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('button', { name: 'Mapa en dúas dimensións' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(page.getByRole('button', { name: /^2D/ })).toHaveAttribute('aria-pressed', 'true');
   await page.goBack();
   await expect(app.refInput).toBeVisible();
   await page.goForward();

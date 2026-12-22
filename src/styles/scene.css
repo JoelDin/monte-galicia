@@ -361,3 +361,8 @@
     line-height: 1.3;
   }
 }
+
+.scene-readout .link-button {
+  min-height: 24px;
+  font-size: inherit;
+}

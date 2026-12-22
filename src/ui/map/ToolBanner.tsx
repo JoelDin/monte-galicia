@@ -12,6 +12,8 @@ export function ToolBanner() {
 
   useEffect(() => {
     if (!tool) return;
+    // The answer of another tool would stay in the way.
+    closePopover();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       useStore.setState({ tool: null });

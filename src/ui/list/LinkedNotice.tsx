@@ -7,13 +7,14 @@ import { useI18n } from '../../i18n';
 export function LinkedNotice() {
   const { t } = useI18n();
   const linked = useStore((s) => s.linked);
+  const returned = useStore((s) => s.returned);
   const plots = useStore((s) => s.plots);
   const saved = useList((s) => s.saved);
   if (!linked) return null;
   const hasNew = plots.some((p) => !saved.includes(p.ref14));
   return (
     <div className="linked-notice" role="status">
-      <p>{t('linked.text')}</p>
+      <p>{t(returned ? 'linked.returned' : 'linked.text')}</p>
       <div className="button-row">
         {hasNew && (
           <button type="button" className="button small primary" onClick={keepLinkedPlots}>

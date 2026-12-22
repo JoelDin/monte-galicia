@@ -487,7 +487,7 @@
   }
 }
 
-@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
+@media (max-width: 1000px) {
   .list-top {
     gap: 0.5rem;
     padding: 0.5rem 1rem;
@@ -731,7 +731,7 @@
   font-stretch: 116%;
 }
 
-@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
+@media (max-width: 1000px) {
   .file-review {
     padding-inline: 1rem;
   }
@@ -752,7 +752,7 @@
   font-size: 0.9375rem;
 }
 
-@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
+@media (max-width: 1000px) {
   .list-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;

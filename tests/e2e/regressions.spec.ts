@@ -37,6 +37,25 @@ test('a removed plot can come back, but not on its own', async ({ app, net, page
 
   await remove.click();
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Parcelas da ligazón');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Parcelas de antes');
   expect(await page.evaluate(saved)).toEqual([SMALL]);
+});
+
+test('the keyboard reaches every section of the panel', async ({ app, page }) => {
+  await app.open({ refs: [SMALL] });
+  await page.getByRole('link', { name: 'Exportar', exact: true }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Exportar', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement?.closest('section')?.id)).toBe('section-export');
+});
+
+test.describe('on a phone on its side', () => {
+  test.use({ viewport: { width: 740, height: 360 } });
+  test('the instructions for measuring can be read', async ({ app, page }) => {
+    await app.open({ refs: [SMALL] });
+    await page.getByRole('button', { name: 'Medir distancia' }).click();
+    const box = await page.locator('.tool-banner').boundingBox();
+    expect(box!.width).toBeGreaterThan(200);
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+  });
 });

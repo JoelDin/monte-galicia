@@ -240,3 +240,10 @@
     padding-inline: 1rem;
   }
 }
+
+/* Titles take the focus only as a starting point for the keyboard. */
+.section h2[tabindex='-1']:focus,
+.plot-title h1:focus {
+  outline: none;
+  box-shadow: none;
+}

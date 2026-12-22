@@ -303,6 +303,19 @@ export class MapController {
     this.popover.setPosition(at ? [...at] : undefined);
   }
 
+  /** Pans until `element` does not touch `obstacle`, by the shortest way to the right or upwards. */
+  moveClearOf(element: Element, obstacle: Element): void {
+    const [a, b] = [element.getBoundingClientRect(), obstacle.getBoundingClientRect()];
+    if (a.width === 0 || a.left > b.right || a.right < b.left || a.top > b.bottom || a.bottom < b.top) return;
+    const view = this.map.getView();
+    const resolution = view.getResolution() ?? 1;
+    const [x, y] = view.getCenter() ?? [0, 0];
+    const right = b.right + 16 - a.left;
+    const up = a.bottom + 16 - b.top;
+    const fits = a.right + right < window.innerWidth;
+    this.centerOn(fits ? [x - right * resolution, y] : [x, y - up * resolution]);
+  }
+
   private pendingFit: { bbox: BBox; padding: () => Padding } | null = null;
   private fitFrame = 0;
 

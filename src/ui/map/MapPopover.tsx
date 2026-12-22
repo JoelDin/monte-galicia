@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { addPlots } from '../../app/actions';
 import { useResource } from '../../app/resources';
@@ -53,14 +54,26 @@ function Picked({ at }: { at: XY }) {
 export function MapPopover({ controller }: { controller: MapController }) {
   const { t, f } = useI18n();
   const popover = useMapController((s) => s.popover);
+  useEffect(() => {
+    if (!popover) return;
+    const element = controller.popoverElement;
+    const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && closePopover();
+    window.addEventListener('keydown', onKeyDown);
+    // The map places it on its next frame; before that it cannot take the focus.
+    const timer = setTimeout(() => {
+      const sheet = document.querySelector('.start-sheet');
+      if (sheet) controller.moveClearOf(element, sheet);
+      const first = element.querySelector<HTMLElement>('.button.primary') ?? element.querySelector('button');
+      first?.focus({ preventScroll: true });
+    }, 260);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      clearTimeout(timer);
+    };
+  }, [popover, controller]);
   if (!popover) return null;
   return createPortal(
-    <div
-      className="popover"
-      role="dialog"
-      aria-label={t('pick.title')}
-      onKeyDown={(e) => e.key === 'Escape' && closePopover()}
-    >
+    <div className="popover" role="dialog" aria-label={t('pick.title')}>
       <button
         type="button"
         className="icon-button popover-close"

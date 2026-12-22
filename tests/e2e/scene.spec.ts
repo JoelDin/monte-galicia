@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { buildLas, type TestPoint } from '../fixtures/lidar/las';
 import { SMALL, type MonteWindow } from '../helpers/app';
 import { EXPECTED } from '../helpers/expected';
@@ -36,8 +37,11 @@ function wood(east: number, north: number): TestPoint[] {
   return points;
 }
 
+const openSettings = (page: Page) => page.getByRole('button', { name: 'Axustes da vista 3D' }).click();
+
 test('the relief is drawn at its real scale and in its place', async ({ app, page }) => {
   await app.open({ refs: [SMALL], view: '3d', debug: true });
+  await openSettings(page);
   await expect(page.getByText('Alturas × 1,0')).toBeVisible();
   await expect(page.getByText('Modelo do terreo da Xunta, 2 m, 2009–2010')).toBeVisible();
   await expect(page.getByText('Cargando a ortofoto…')).toBeHidden();
@@ -81,6 +85,7 @@ test('the relief is drawn at its real scale and in its place', async ({ app, pag
 
 test('a LiDAR file brings the trees and their figures', async ({ app, net, page }) => {
   await app.open({ refs: [SMALL], view: '3d' });
+  await openSettings(page);
   await expect(page.getByText('Sen LiDAR cargado')).toBeVisible();
   await page.getByRole('button', { name: 'Importar LiDAR' }).click();
   await expect(page.getByText('Follas que cobren a parcela')).toBeVisible();
@@ -117,6 +122,7 @@ test('a LiDAR file brings the trees and their figures', async ({ app, net, page 
 
 test('files that are not of use are explained', async ({ app, page }) => {
   await app.open({ refs: [SMALL], view: '3d' });
+  await openSettings(page);
   await page.getByRole('button', { name: 'Importar LiDAR' }).click();
   const input = page.getByLabel('Escolle ou solta o ficheiro');
   const answer = page.locator('.lidar-answer').getByRole('alert');
@@ -132,6 +138,7 @@ test('files that are not of use are explained', async ({ app, page }) => {
 test('without the relief service the view says so and can be tried again', async ({ app, net, page }) => {
   net.down(/Mdt2_PNOA09_10|wcs-inspire/);
   await app.open({ refs: [SMALL], view: '3d' });
+  await openSettings(page);
   const alert = page.locator('.scene-messages').getByRole('alert');
   await expect(alert).toContainText('non se puido conectar');
   net.up();

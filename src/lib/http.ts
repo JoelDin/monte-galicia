@@ -44,8 +44,31 @@ const inFlight = new Map<string, Promise<Fetched<ArrayBuffer>>>();
 let store: ReturnType<typeof createStore> | null = null;
 function cacheStore() {
   if (typeof indexedDB === 'undefined') return null;
-  store ??= createStore('monte-http', 'responses');
+  if (!store) {
+    store = createStore('monte-http', 'responses');
+    void dropOld(store);
+  }
   return store;
+}
+
+/** Older copies are not worth their space, not even when the service is down. */
+const KEEP_MS = 120 * DAY;
+
+/** One by one, so that the answers are never all in memory. */
+async function dropOld(from: ReturnType<typeof createStore>): Promise<void> {
+  try {
+    await from('readwrite', (responses) => {
+      const request = responses.openCursor();
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) return;
+        if (Date.now() - (cursor.value as CacheEntry).at > KEEP_MS) cursor.delete();
+        cursor.continue();
+      };
+    });
+  } catch {
+    // Blocked storage.
+  }
 }
 
 async function readCache(url: string): Promise<CacheEntry | undefined> {

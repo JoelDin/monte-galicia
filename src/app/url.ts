@@ -1,7 +1,7 @@
 import { parseRefcatList } from '../lib/refcat';
 import { isLang, type Lang } from '../i18n/lang';
 import { setPlots } from './actions';
-import { saveToList, useList, watchList } from './list';
+import { MAX_PLOTS, saveToList, useList, watchList } from './list';
 import { useStore, type AppState, type ViewMode } from './store';
 
 const LANG_KEY = 'monte.lang';
@@ -22,7 +22,9 @@ export function readUrl(search: string): UrlState {
   const params = new URLSearchParams(search);
   const lang = params.get('l');
   return {
-    refs: parseRefcatList(params.get('rc') ?? '').flatMap((r) => (r.ok ? [r.ref14] : [])),
+    refs: parseRefcatList(params.get('rc') ?? '')
+      .flatMap((r) => (r.ok ? [r.ref14] : []))
+      .slice(0, MAX_PLOTS),
     savedList: !params.get('rc') && params.has('v'),
     view: VIEWS.find((v) => v === params.get('v')) ?? '2d',
     lang: isLang(lang) ? lang : null,
@@ -67,7 +69,12 @@ function applyUrl(opening: boolean): void {
   if (!linked) saveToList(url.refs);
   const lang = url.lang ?? useStore.getState().lang;
   setPlots(url.refs);
-  useStore.setState({ view: url.refs.length > 0 ? url.view : '2d', lang, linked });
+  useStore.setState({
+    view: url.refs.length > 0 ? url.view : '2d',
+    lang,
+    linked,
+    returned: linked && !opening,
+  });
 }
 
 /** Keeps the address bar and the store in step. Plots and view create history entries; language does not. */

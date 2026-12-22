@@ -160,7 +160,7 @@ for (const [ref, what] of Object.entries(PLOTS)) {
     await app.mapDrawn();
     save('2d', await page.screenshot());
 
-    await page.getByRole('button', { name: 'Relevo en tres dimensións' }).click();
+    await page.getByRole('button', { name: /^3D/ }).click();
     await page.waitForFunction(
       (r) => ((window as unknown as MonteWindow).__monte.scene?.boundaryVertices(r).length ?? 0) > 0,
       ref,
@@ -186,8 +186,6 @@ for (const [ref, what] of Object.entries(PLOTS)) {
       ),
     ]);
     const differences = real.map((z, i) => (z === null ? null : Math.abs(z - drawn[i])));
-    await page.getByRole('button', { name: 'Axustes da vista 3D' }).click();
-    await expect(page.getByRole('slider', { name: 'Esaxeración' })).toBeHidden();
     save('3d', await page.screenshot());
 
     await page.setViewportSize({ width: 390, height: 844 });

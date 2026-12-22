@@ -36,6 +36,8 @@ export interface Rejection {
   code: RejectionCode;
   /** Plots (14 characters) the wrong reference may refer to; nothing in the file tells which one. */
   candidates?: string[];
+  /** Place names of the candidates, when they are known. */
+  places?: Record<string, string>;
   /** What else the row said, for when the user chooses one of the candidates. */
   data?: Pick<ImportedPlot, 'userName' | 'notes' | 'extra'>;
 }
@@ -230,6 +232,7 @@ export async function importList(file: File, opts: ImportOptions = {}): Promise<
       const { userName, notes, extra } = plot;
       const several = answer.candidates && {
         candidates: answer.candidates,
+        places: answer.places,
         data: { userName, notes, extra },
       };
       if (wrong)

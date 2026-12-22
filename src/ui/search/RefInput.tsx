@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { addPlots } from '../../app/actions';
-import { MAX_PLOTS } from '../../app/list';
+import { MAX_PLOTS, useList } from '../../app/list';
 import { useStore, type RejectedRef } from '../../app/store';
 import { useI18n } from '../../i18n';
 import { parseRefcatList } from '../../lib/refcat';
@@ -28,8 +28,10 @@ export function RefInput({ autoFocus = false, onDone }: Props) {
     const wrong = results.filter((r): r is RejectedRef => !r.ok);
     const refs = results.flatMap((r) => (r.ok ? [r.ref14] : []));
     setEmpty(results.length === 0);
-    setTooMany(refs.length > MAX_PLOTS);
-    if (refs.length > MAX_PLOTS) return;
+    const { saved } = useList.getState();
+    const over = new Set([...saved, ...refs]).size > MAX_PLOTS;
+    setTooMany(over);
+    if (over) return;
     if (refs.length === 0) return setInvalid(wrong);
     // This form may disappear with the first plot, so the panel shows what could not be read.
     addPlots(refs);

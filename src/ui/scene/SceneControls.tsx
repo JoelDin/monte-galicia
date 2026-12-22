@@ -7,7 +7,7 @@ import { useI18n } from '../../i18n';
 import type { SceneMode } from '../../scene';
 import { Icon, type IconName } from '../common/Icon';
 import { Segmented } from '../common/Segmented';
-import { MOBILE, useMediaQuery } from '../common/useMediaQuery';
+import { useMediaQuery } from '../common/useMediaQuery';
 import { CloudControls } from './CloudControls';
 import { isoDay } from '../export/saveBlob';
 import { LidarPanel } from './LidarPanel';
@@ -70,8 +70,9 @@ function SaveImage({ scope, cloud }: { scope: Scope; cloud: PointCloud | null })
 export function SceneControls({ scope, cloud }: { scope: Scope; cloud: PointCloud | null }) {
   const { t, f } = useI18n();
   const { mode, exaggeration, scene } = useScene();
-  const wide = !useMediaQuery(`${MOBILE}, (max-height: 500px)`);
+  const wide = useMediaQuery('(min-width: 1400px) and (min-height: 600px)');
   const open = useScene((s) => s.settingsOpen) ?? wide;
+  const coarse = useMediaQuery('(pointer: coarse)');
   const importing = useScene((s) => s.importing);
 
   return (
@@ -80,7 +81,10 @@ export function SceneControls({ scope, cloud }: { scope: Scope; cloud: PointClou
         <Segmented
           legend={t('scene.mode')}
           value={mode}
-          onChange={(value) => useScene.setState({ mode: value })}
+          onChange={(value) =>
+            // The settings would be under the joystick.
+            useScene.setState({ mode: value, ...(value === 'walk' && coarse ? { settingsOpen: false } : {}) })
+          }
           options={MODES.map(({ value, icon }) => ({
             value,
             label: (
@@ -150,7 +154,7 @@ export function SceneControls({ scope, cloud }: { scope: Scope; cloud: PointClou
             <Icon name="upload" size={18} />
             {t('lidar.import')}
           </button>
-          {importing && <LidarPanel scope={scope} />}
+          {importing && <LidarPanel key={scope.key} scope={scope} />}
         </div>
       )}
     </div>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useList } from '../../app/list';
 import { useStore } from '../../app/store';
 import { useI18n } from '../../i18n';
-import { MOBILE, useMediaQuery } from '../common/useMediaQuery';
+import { useMediaQuery } from '../common/useMediaQuery';
 import { ExcelStatus } from '../export/ExcelStatus';
 import { RejectedRows } from '../panel/PlotList';
 import { SearchTabs } from '../search/SearchTabs';
@@ -18,11 +18,12 @@ import { useListRows } from './useListRows';
 /** All the plots with their main data: the place to compare, name, choose and export them. */
 export function ListView() {
   const { t, f } = useI18n();
-  const mobile = useMediaQuery(MOBILE);
+  const mobile = useMediaQuery('(max-width: 1000px)');
   const plots = useStore((s) => s.plots);
   const loading = plots.filter((p) => p.status === 'loading').length;
   const chosen = useStore((s) => s.chosen);
   const linked = useStore((s) => s.linked);
+  const returned = useStore((s) => s.returned);
   const rejected = useStore((s) => s.rejected);
   const blocked = useList((s) => s.blocked);
   const [adding, setAdding] = useState(false);
@@ -39,7 +40,7 @@ export function ListView() {
       <LinkedNotice />
       <header className="list-head">
         <div>
-          <h1>{linked ? t('linked.title') : t('list.title')}</h1>
+          <h1>{linked ? t(returned ? 'linked.returnedTitle' : 'linked.title') : t('list.title')}</h1>
           <p>
             {[
               plots.length === 1 ? t('list.countOne') : t('list.count', { n: plots.length }),

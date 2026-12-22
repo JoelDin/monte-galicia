@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { compassPoint } from '../../access';
+import { compassPoint, trueBearing } from '../../access';
 import { startGps, stopGps } from '../../app/gps';
 import { useStore, type GpsState, type Scope } from '../../app/store';
 import type { XY } from '../../domain/types';
@@ -8,10 +8,6 @@ import { distanceToBoundary, pointInMultiPolygon } from '../../lib/geometry';
 import { DataList, DataRow } from '../common/DataList';
 import { Icon } from '../common/Icon';
 
-function bearingTo(from: XY, to: XY): number {
-  return ((Math.atan2(to[0] - from[0], to[1] - from[1]) * 180) / Math.PI + 360) % 360;
-}
-
 function Position({ gps, position, scope }: { gps: GpsState; position: XY; scope: Scope }) {
   const { t, f } = useI18n();
   const { inside, distance, bearing } = useMemo(() => {
@@ -19,7 +15,7 @@ function Position({ gps, position, scope }: { gps: GpsState; position: XY; scope
     return {
       inside: pointInMultiPolygon(position, scope.geometry),
       distance: nearest.distance,
-      bearing: bearingTo(position, nearest.point),
+      bearing: trueBearing(position, nearest.point),
     };
   }, [position, scope]);
   const uncertain = gps.accuracy !== null && gps.accuracy > distance;
