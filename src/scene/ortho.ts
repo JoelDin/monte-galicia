@@ -73,7 +73,7 @@ export function orthoUrl(t: OrthoTile): string {
   return `${WMS}?${params}`;
 }
 
-async function loadTile(t: OrthoTile, signal?: AbortSignal): Promise<ImageBitmap> {
+async function requestTile(t: OrthoTile, signal?: AbortSignal): Promise<ImageBitmap> {
   const { data } = await fetchBuffer(orthoUrl(t), {
     source: 'ign-pnoa',
     timeoutMs: 45_000,
@@ -87,6 +87,16 @@ async function loadTile(t: OrthoTile, signal?: AbortSignal): Promise<ImageBitmap
     return await createImageBitmap(new Blob([data], { type: 'image/jpeg' }));
   } catch {
     throw new ServiceError('bad-response', 'ign-pnoa');
+  }
+}
+
+/** The service sometimes fails for a while on one large image: the same place with half the detail still serves. */
+export async function loadTile(t: OrthoTile, signal?: AbortSignal): Promise<ImageBitmap> {
+  try {
+    return await requestTile(t, signal);
+  } catch (error) {
+    if (signal?.aborted || t.width < 512 || t.height < 512) throw error;
+    return requestTile({ ...t, width: Math.round(t.width / 2), height: Math.round(t.height / 2) }, signal);
   }
 }
 
@@ -105,7 +115,7 @@ export async function loadOrthophoto(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new ServiceError('bad-response', 'ign-pnoa');
   images.forEach((img, i) => {
-    ctx.drawImage(img, tiles[i].x, tiles[i].y);
+    ctx.drawImage(img, tiles[i].x, tiles[i].y, tiles[i].width, tiles[i].height);
     img.close();
   });
   const image = await createImageBitmap(canvas);

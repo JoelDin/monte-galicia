@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Box3, PerspectiveCamera, Vector3 } from 'three';
 import type { MultiPolygon, TerrainGrid, XY } from '../../src/domain/types';
 import { drapeRings, ringSegments } from '../../src/scene/boundary';
 import { classRgba, progressiveOrder } from '../../src/scene/cloud';
 import { frameBox } from '../../src/scene/framing';
-import { orthoUrl, planOrtho } from '../../src/scene/ortho';
+import { loadTile, orthoUrl, planOrtho } from '../../src/scene/ortho';
 import { CLASS_COLORS, HEIGHT_RAMP, hexToRgb, rampColor } from '../../src/scene/palette';
 import { pickLines, TerrainSurface } from '../../src/scene/surface';
 import { layerInterval, orthoTransform } from '../../src/scene/terrain';
@@ -193,6 +193,23 @@ describe('boundary', () => {
 });
 
 describe('orthophoto', () => {
+  it('asks for half the detail when the service fails on a large image', async () => {
+    const sizes: string[] = [];
+    vi.stubGlobal('createImageBitmap', () => Promise.resolve({}));
+    vi.stubGlobal('fetch', (url: string) => {
+      const width = new URL(url).searchParams.get('width')!;
+      sizes.push(width);
+      const ok = width === '1000';
+      return Promise.resolve(
+        new Response(ok ? new Uint8Array([0xff, 0xd8]) : 'x', { status: ok ? 200 : 500 }),
+      );
+    });
+    await loadTile({ x: 0, y: 0, width: 2000, height: 2000, bbox: [0, 0, 500, 500] });
+    expect(sizes.at(0)).toBe('2000');
+    expect(sizes.at(-1)).toBe('1000');
+    vi.unstubAllGlobals();
+  });
+
   const bbox = [616_000, 4_836_000, 618_000, 4_837_000] as const;
 
   it('maps pixel edges to texture edges and cell centres to pixel centres', () => {
