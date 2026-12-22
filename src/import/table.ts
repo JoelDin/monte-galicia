@@ -355,7 +355,9 @@ export function readTable(rows: TableRow[], scan: TableScan, own = false): Table
     for (const { text: original, result: ref } of refs) {
       if (ref.ok) {
         // The reference is used, but the user must know that the row says something else.
-        const differs = place && splitRusticRef(ref.ref14) && !agrees(ref.ref14, place, new Map());
+        const comparable =
+          place && refs.length === 1 && Number(place.polygon) > 0 && Number(place.parcel) > 0;
+        const differs = comparable && splitRusticRef(ref.ref14) && !agrees(ref.ref14, place, new Map());
         const warning = differs
           ? { code: 'mismatch' as const, original: `${Number(place.polygon)}/${Number(place.parcel)}` }
           : null;

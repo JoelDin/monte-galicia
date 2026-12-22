@@ -217,13 +217,14 @@ describe('ambiguous columns', () => {
 
   it('tells when a valid reference is not the plot of its row', async () => {
     const list = await read(
-      'REFERENCIA;MUNICIPIO;POLIGONO;PARCELA\n27025A00300007;XOVE;3;5\n27025A05600002;XOVE;56;2\n9872023VH5797S;XOVE;1;1',
+      'REFERENCIA;MUNICIPIO;POLIGONO;PARCELA\n27025A00300007;XOVE;3;5\n27025A05600002;XOVE;56;2\n9872023VH5797S;XOVE;1;1\n27025A04100006;XOVE;0;0',
       'list.csv',
     );
     expect(list.plots.map((p) => [p.ref14, p.warning])).toEqual([
       ['27025A00300007', { code: 'mismatch', original: '3/5' }],
       ['27025A05600002', null],
       ['9872023VH5797S', null],
+      ['27025A04100006', null],
     ]);
   });
 
