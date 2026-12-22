@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+*.local
+.env*
+playwright-report/
+test-results/
+.DS_Store
+*.las
+*.laz
+*.LAZ
+*.LAS
+*.tif
+*.tiff
+/tmp/
