@@ -24,11 +24,14 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
   const { t } = useI18n();
   const id = useId();
   const [province, setProvince] = useState<ProvinceCode>('27');
-  const [chosen, setChosen] = useState<Municipality | null>(null);
+  /** Undefined until the user touches it; null when what they typed is not one municipality. */
+  const [chosen, setChosen] = useState<Municipality | null | undefined>(undefined);
   const [polygon, setPolygon] = useState('');
   const [parcel, setParcel] = useState('');
   const [several, setSeveral] = useState<FoundPlot[]>([]);
-  const [state, setState] = useState<'idle' | 'incomplete' | 'searching' | FailureCode>('idle');
+  const [state, setState] = useState<'idle' | 'incomplete' | 'no-municipality' | 'searching' | FailureCode>(
+    'idle',
+  );
 
   const municipalities = useResource({
     key: `municipalities:${province}`,
@@ -36,7 +39,9 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
   });
   const options = municipalities.value ?? [];
   const municipality =
-    chosen ?? options.find((m) => m.provinceCode === XOVE.province && m.code === XOVE.code) ?? null;
+    chosen === undefined
+      ? (options.find((m) => m.provinceCode === XOVE.province && m.code === XOVE.code) ?? null)
+      : chosen;
 
   const open = (ref14: string) => {
     addPlots([ref14]);
@@ -46,6 +51,7 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (!municipality && options.length > 0) return setState('no-municipality');
     if (!municipality || !polygon || !parcel) return setState('incomplete');
     setState('searching');
     setSeveral([]);
@@ -68,7 +74,8 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
           value={province}
           onChange={(e) => {
             setProvince(e.target.value as ProvinceCode);
-            setChosen(null);
+            setChosen(undefined);
+            setState('idle');
           }}
         >
           {PROVINCES.map(([code, name]) => (
@@ -82,7 +89,10 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
         key={province}
         options={options}
         value={municipality}
-        onChange={setChosen}
+        onChange={(m) => {
+          setChosen(m);
+          setState(m ? 'idle' : 'no-municipality');
+        }}
         disabled={municipalities.status !== 'ok'}
       />
       <div>
@@ -130,9 +140,10 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
             </ul>
           </div>
         )}
+        {state === 'no-municipality' && <p className="field-error">{t('search.chooseMunicipality')}</p>}
         {state === 'incomplete' && <p className="field-error">{t('search.incomplete')}</p>}
         {state === 'not-found' && <p className="field-error">{t('search.polygonNotFound')}</p>}
-        {!['idle', 'incomplete', 'searching', 'not-found'].includes(state) && (
+        {!['idle', 'incomplete', 'no-municipality', 'searching', 'not-found'].includes(state) && (
           <Failure code={state as FailureCode} source="catastro-datos" />
         )}
       </div>

@@ -382,7 +382,6 @@ legend {
 
   .layers-panel {
     width: min(296px, calc(100vw - 92px));
-    max-height: calc(100dvh - 190px);
   }
 
   /* Just above the sheet, wherever it stops. */
@@ -502,5 +501,12 @@ legend {
 
   .map-tools:has(.layers-panel) {
     z-index: 6;
+  }
+}
+
+/* Above the sheet, also on the shortest phones. */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
+  .layers-panel {
+    max-height: calc(100dvh - var(--covered, 0px) - 94px);
   }
 }

@@ -21,10 +21,10 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
   const id = useId();
   const [query, setQuery] = useState<string | null>(null);
   const [cursor, setCursor] = useState(0);
-  const open = query !== null;
+  const [open, setOpen] = useState(false);
 
   const matches = useMemo(() => {
-    const wanted = fold(query ?? '');
+    const wanted = fold(query ?? '').trim();
     const found = options.filter((m) => fold(m.name).includes(wanted));
     return found
       .sort((a, b) => Number(fold(b.name).startsWith(wanted)) - Number(fold(a.name).startsWith(wanted)))
@@ -35,12 +35,27 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
     if (m) onChange(m);
     setQuery(null);
     setCursor(0);
+    setOpen(false);
+  };
+
+  /** What was typed is never swapped for the previous municipality: that would open a plot somewhere else. */
+  const leave = () => {
+    setOpen(false);
+    const typed = fold(query ?? '').trim();
+    if (typed === '') return choose(undefined);
+    const exact = matches.filter((m) => fold(m.name) === typed);
+    if (exact.length === 1) return choose(exact[0]);
+    if (matches.length === 1 || cursor > 0) return choose(matches[cursor]);
+    onChange(null);
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      if (!open) return setQuery('');
+      if (!open) {
+        setQuery((q) => q ?? '');
+        return setOpen(true);
+      }
       const step = event.key === 'ArrowDown' ? 1 : -1;
       const next = Math.min(matches.length - 1, Math.max(0, cursor + step));
       setCursor(next);
@@ -61,6 +76,7 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
         id={id}
         role="combobox"
         aria-expanded={open}
+        aria-invalid={!open && query !== null}
         aria-controls={`${id}-list`}
         aria-autocomplete="list"
         aria-activedescendant={open && matches[cursor] ? `${id}-${cursor}` : undefined}
@@ -71,9 +87,13 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
         onChange={(e) => {
           setQuery(e.target.value);
           setCursor(0);
+          setOpen(true);
         }}
-        onClick={() => setQuery((q) => q ?? '')}
-        onBlur={() => choose(undefined)}
+        onClick={() => {
+          setQuery((q) => q ?? '');
+          setOpen(true);
+        }}
+        onBlur={leave}
         onKeyDown={onKeyDown}
       />
       <ul id={`${id}-list`} role="listbox" aria-label={t('search.municipality')} hidden={!open}>

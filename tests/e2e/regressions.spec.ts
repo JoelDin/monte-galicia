@@ -59,3 +59,41 @@ test.describe('on a phone on its side', () => {
     expect(box!.x).toBeGreaterThanOrEqual(0);
   });
 });
+
+test('a municipality typed by hand is never swapped for another', async ({ app, page }) => {
+  await app.open();
+  await page.getByRole('tab', { name: 'Polígono e parcela' }).click();
+  const town = page.getByRole('combobox', { name: 'Concello' });
+  await expect(town).toHaveValue('Xove');
+  await town.click();
+  await town.fill('viveiro');
+  await page.getByRole('textbox', { name: 'Polígono' }).click();
+  await expect(town).toHaveValue('Viveiro');
+
+  await town.click();
+  await town.fill('Vivero');
+  await page.getByRole('textbox', { name: 'Polígono' }).fill('3');
+  await page.getByRole('textbox', { name: 'Parcela' }).fill('5');
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await expect(town).toHaveValue('Vivero');
+  await expect(page.getByText('Escolle o concello da lista.')).toBeVisible();
+});
+
+for (const [width, height] of [
+  [390, 844],
+  [375, 667],
+  [360, 560],
+])
+  test.describe(`layers on a phone of ${width} by ${height}`, () => {
+    test.use({ viewport: { width, height } });
+    test('the last one is above the sheet', async ({ app, page }) => {
+      await app.open({ refs: [SMALL] });
+      await page.getByRole('button', { name: 'Capas', exact: true }).click();
+      const last = page.locator('.layers-panel .check-row').last();
+      await last.scrollIntoViewIfNeeded();
+      // Fails if something else receives the click.
+      await last.click({ timeout: 5000 });
+      await expect(last.getByRole('checkbox')).toBeChecked();
+      expect((await page.locator('.layers-panel').boundingBox())!.height).toBeGreaterThan(130);
+    });
+  });
