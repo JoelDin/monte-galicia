@@ -13,3 +13,4 @@ test-results/
 *.tif
 *.tiff
 /tmp/
+release/
