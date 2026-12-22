@@ -181,7 +181,7 @@ export const es: Dictionary = {
   'access.qr': 'Escanéalo con el móvil para abrir la ruta.',
   'access.qrAlt': 'Código QR con el enlace a Google Maps',
   'access.notice':
-    'Que una pista esté en el mapa no demuestra que haya derecho de paso ni que se pueda pasar por ella. La distancia a pie está medida en línea recta.',
+    'Que una pista esté en el mapa no demuestra que haya derecho de paso ni que se pueda pasar por ella. La distancia a pie está medida en línea recta y no tiene en cuenta el agua ni los desniveles que haya en medio.',
   'dir.N': 'norte',
   'dir.NNE': 'nornoreste',
   'dir.NE': 'noreste',

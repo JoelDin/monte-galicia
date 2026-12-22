@@ -179,7 +179,7 @@ export const en: Dictionary = {
   'access.qr': 'Scan it with your phone to open the route.',
   'access.qrAlt': 'QR code with the Google Maps link',
   'access.notice':
-    'A track on the map proves neither a right of way nor that it is passable. The walking distance is a straight line.',
+    'A track on the map proves neither a right of way nor that it is passable. The walking distance is a straight line and ignores any water or slopes in between.',
   'dir.N': 'north',
   'dir.NNE': 'north-northeast',
   'dir.NE': 'northeast',

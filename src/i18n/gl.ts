@@ -179,7 +179,7 @@ export const gl = {
   'access.qr': 'Escanéao co móbil para abrir a ruta.',
   'access.qrAlt': 'Código QR coa ligazón a Google Maps',
   'access.notice':
-    'Que unha pista estea no mapa non demostra que haxa dereito de paso nin que se poida pasar por ela. A distancia a pé está medida en liña recta.',
+    'Que unha pista estea no mapa non demostra que haxa dereito de paso nin que se poida pasar por ela. A distancia a pé está medida en liña recta e non ten en conta a auga nin os desniveis que haxa no medio.',
   'dir.N': 'norte',
   'dir.NNE': 'nor-nordeste',
   'dir.NE': 'nordeste',
