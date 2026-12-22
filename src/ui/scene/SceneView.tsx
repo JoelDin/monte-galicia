@@ -51,14 +51,20 @@ function SceneOverlay({ scope }: { scope: Scope }) {
             <span>
               {t('scene.terrainSource', {
                 source: t(`source.${grid.source}`),
-                cell: f.num(grid.nativeCell, grid.nativeCell < 1 ? 1 : 0),
+                cell: f.num(grid.cell, grid.cell < 1 ? 1 : 0),
                 date: grid.date ? f.date(grid.date) : t('prov.noDate'),
               })}
             </span>
           )}
           <span>{cloud ? t('scene.lidarLoaded', { n: f.num(cloud.count) }) : t('scene.noLidar')}</span>
           <span className="attribution">
-            {[...new Set([grid && SOURCES[grid.source].attribution, SOURCES['ign-pnoa'].attribution])]
+            {[
+              ...new Set([
+                grid && SOURCES[grid.source].attribution,
+                SOURCES['ign-pnoa'].attribution,
+                cloud && SOURCES['lidar-local'].attribution,
+              ]),
+            ]
               .filter(Boolean)
               .join(', ')}
           </span>
@@ -68,7 +74,8 @@ function SceneOverlay({ scope }: { scope: Scope }) {
   );
 }
 
-export default function SceneView({ scope }: { scope: Scope }) {
+/** Mounted together with its canvas: the engine must never outlive it nor be created without it. */
+function SceneStage({ scope }: { scope: Scope }) {
   const { t } = useI18n();
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -96,11 +103,24 @@ export default function SceneView({ scope }: { scope: Scope }) {
     };
   }, []);
 
-  if (isTooSpread(scope)) return <p className="scene-spread">{t('terrain.tooSpread')}</p>;
   return (
     <div className="scene-stage">
       <canvas ref={canvas} className="scene-canvas" tabIndex={0} aria-label={t('scene.label')} />
       <SceneOverlay scope={scope} />
     </div>
   );
+}
+
+export default function SceneView({ scope }: { scope: Scope }) {
+  const { t } = useI18n();
+  const error = useScene((s) => s.error);
+  if (isTooSpread(scope)) return <p className="scene-spread">{t('terrain.tooSpread')}</p>;
+  if (error === 'no-webgl') {
+    return (
+      <p className="scene-spread" role="alert">
+        {t('scene.error.no-webgl')}
+      </p>
+    );
+  }
+  return <SceneStage scope={scope} />;
 }

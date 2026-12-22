@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { terrainBBox } from '../../app/requests';
 import { failureCode, type FailureCode } from '../../app/resources';
 import { useStore, type Scope } from '../../app/store';
-import type { TerrainGrid } from '../../domain/types';
+import type { BBox, TerrainGrid } from '../../domain/types';
 import { importLidar } from '../../lidar';
 import { readTerrainFile } from '../../services/terrain';
 
@@ -13,6 +13,23 @@ export type ImportState =
   | { status: 'error'; code: FailureCode };
 
 const isTerrain = (file: File) => /\.tiff?$/i.test(file.name);
+
+/** The file that covers the plot best, when several sheets are dropped together. */
+async function bestTerrain(files: File[], bbox: BBox): Promise<TerrainGrid> {
+  let best: { grid: TerrainGrid; cells: number } | null = null;
+  let failure: unknown = null;
+  for (const file of files) {
+    try {
+      const grid = await readTerrainFile(file, bbox);
+      const cells = grid.data.reduce((n, z) => n + (Number.isNaN(z) ? 0 : 1), 0) * grid.cell ** 2;
+      if (!best || cells > best.cells) best = { grid, cells };
+    } catch (error) {
+      failure = error;
+    }
+  }
+  if (!best) throw failure;
+  return best.grid;
+}
 
 /** Reads user files in the browser. Nothing leaves the device. */
 export function useImport(scope: Scope, terrain: TerrainGrid | null) {
@@ -30,7 +47,7 @@ export function useImport(scope: Scope, terrain: TerrainGrid | null) {
       const points = files.filter((f) => !isTerrain(f));
       let grid = terrain;
       if (rasters.length > 0) {
-        grid = await readTerrainFile(rasters[0], terrainBBox(scope.geometry));
+        grid = await bestTerrain(rasters, terrainBBox(scope.geometry));
         if (signal.aborted) return;
         useStore.setState({ terrainFile: { scope: scope.key, data: grid } });
       }

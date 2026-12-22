@@ -5,12 +5,18 @@ import { saveBlob } from '../export/saveBlob';
 
 const STRIP = 34;
 
+interface SceneImage {
+  sources: SourceId[];
+  /** "Alturas × 2,0": without it an exaggerated relief would pass for the real one. */
+  heights: string;
+  caption: string;
+  file: string;
+}
+
 /** The 3D view as it is on screen, with a strip below that says what it is and credits the data. */
 export async function saveSceneImage(
   scene: MonteScene,
-  sources: SourceId[],
-  caption: string,
-  file: string,
+  { sources, heights, caption, file }: SceneImage,
 ): Promise<void> {
   const image = await createImageBitmap(await scene.screenshot());
   const ratio = window.devicePixelRatio || 1;
@@ -32,17 +38,17 @@ export async function saveSceneImage(
   ctx.fillStyle = '#17362b';
   ctx.textBaseline = 'middle';
   ctx.font = `600 ${13 * ratio}px 'Archivo Variable', sans-serif`;
-  const captionWidth = ctx.measureText(caption).width;
+  const heightsWidth = ctx.measureText(heights).width;
+  const captionWidth = ctx.measureText(`${heights}   ${caption}`).width;
   ctx.font = `400 ${11.5 * ratio}px 'Archivo Variable', sans-serif`;
   const creditsWidth = ctx.measureText(credits).width;
-  // The credits are compulsory; the caption is not.
-  if (captionWidth + creditsWidth + pad < room) {
-    ctx.font = `600 ${13 * ratio}px 'Archivo Variable', sans-serif`;
-    ctx.fillText(caption, pad, middle);
-    ctx.font = `400 ${11.5 * ratio}px 'Archivo Variable', sans-serif`;
-  }
+  // The exaggeration and the credits are compulsory; the caption is not.
+  const left = captionWidth + creditsWidth + pad < room ? `${heights}   ${caption}` : heights;
+  ctx.font = `600 ${13 * ratio}px 'Archivo Variable', sans-serif`;
+  ctx.fillText(left, pad, middle);
+  ctx.font = `400 ${11.5 * ratio}px 'Archivo Variable', sans-serif`;
   ctx.textAlign = 'end';
-  ctx.fillText(credits, canvas.width - pad, middle, room);
+  ctx.fillText(credits, canvas.width - pad, middle, room - heightsWidth - pad);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('empty image');

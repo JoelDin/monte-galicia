@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { nameOf, useList } from '../../app/list';
 import { useStore, type Scope } from '../../app/store';
 import { useTerrain } from '../../app/useTerrain';
-import type { PointCloud } from '../../domain/types';
+import type { PointCloud, SourceId } from '../../domain/types';
 import { useI18n } from '../../i18n';
 import type { SceneMode } from '../../scene';
 import { Icon, type IconName } from '../common/Icon';
@@ -20,8 +20,8 @@ const MODES: { value: SceneMode; icon: IconName }[] = [
   { value: 'flyover', icon: 'fly' },
 ];
 
-function SaveImage({ scope }: { scope: Scope }) {
-  const { t } = useI18n();
+function SaveImage({ scope, cloud }: { scope: Scope; cloud: PointCloud | null }) {
+  const { t, f } = useI18n();
   const scene = useScene((s) => s.scene);
   const terrain = useTerrain(scope).value;
   const [failed, setFailed] = useState(false);
@@ -35,7 +35,11 @@ function SaveImage({ scope }: { scope: Scope }) {
       : t('title.plots', { n: scope.plots.length });
     const file = `${single ?? 'montes'}-3d-${isoDay(new Date())}.png`;
     try {
-      await saveSceneImage(scene, [terrain.source, 'ign-pnoa', 'catastro-wfs'], caption, file);
+      const { exaggeration, cloudVisible } = useScene.getState();
+      const sources: SourceId[] = [terrain.source, 'ign-pnoa', 'catastro-wfs'];
+      if (cloud && cloudVisible) sources.push('lidar-local');
+      const heights = t('scene.exaggerationValue', { n: f.num(exaggeration, 1) });
+      await saveSceneImage(scene, { sources, heights, caption, file });
       setFailed(false);
     } catch (e) {
       console.warn(e);
@@ -66,7 +70,7 @@ function SaveImage({ scope }: { scope: Scope }) {
 export function SceneControls({ scope, cloud }: { scope: Scope; cloud: PointCloud | null }) {
   const { t, f } = useI18n();
   const { mode, exaggeration, scene } = useScene();
-  const wide = !useMediaQuery(MOBILE);
+  const wide = !useMediaQuery(`${MOBILE}, (max-height: 500px)`);
   const open = useScene((s) => s.settingsOpen) ?? wide;
   const importing = useScene((s) => s.importing);
 
@@ -100,7 +104,7 @@ export function SceneControls({ scope, cloud }: { scope: Scope; cloud: PointClou
         >
           <Icon name="reset" />
         </button>
-        <SaveImage scope={scope} />
+        <SaveImage scope={scope} cloud={cloud} />
         <button
           type="button"
           className="tool"

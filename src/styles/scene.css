@@ -288,7 +288,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
   .scene-stage {
     bottom: var(--covered);
   }
@@ -334,5 +334,30 @@
     bottom: 98px;
     left: 156px;
     transform: none;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 621px) {
+  .scene-controls {
+    top: 64px;
+    left: 12px;
+  }
+
+  .scene-bar .segmented button {
+    padding-inline: 0.5rem;
+  }
+
+  .scene-bar .segmented svg {
+    display: none;
+  }
+
+  .scene-settings {
+    width: 100%;
+    max-height: calc(100dvh - 130px);
+  }
+
+  .scene-readout {
+    font-size: 0.6875rem;
+    line-height: 1.3;
   }
 }
