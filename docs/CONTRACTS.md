@@ -100,3 +100,39 @@ downloadText(name: string, mime: string, text: string): void
 
 Owns the store, 2D map, panels, the React wrapper around `MonteScene`, GPS and all visible text (gl, es, en).
 URL state: `?rc=REF1,REF2&v=2d|3d&l=gl|es|en`.
+
+## List, Excel and image — `src/export/`
+
+The plots currently loaded are "a lista": it persists between sessions and each plot can carry the user's own name and
+notes (kept only on the device).
+
+```ts
+// export/collect.ts : everything known about each plot, without UI. One failing source never stops the rest.
+interface PlotReport {
+  ref14: string; userName: string | null; notes: string | null;
+  parcel: Parcel; metrics: PlotMetrics; ferrado: FerradoValue | null;
+  attributes: Sourced<ParcelAttributes>; buildings: Sourced<Building[]>;
+  terrain: Sourced<TerrainMetrics>; vegetation: Sourced<VegetationStats>;
+  sigpac, mvmc, natura, protectedAreas, fires, geology, water: Sourced<ContextItem[]>;
+  access: Sourced<AccessResult>;
+}
+collectReport(ref14: string, opts?: { userName?, notes?, signal? }): Promise<PlotReport>
+collectReports(items: { ref14; userName?; notes? }[], opts: { signal?; onProgress?(done, total, ref14): void }):
+  Promise<{ reports: PlotReport[]; failed: { ref14: string; error: unknown }[] }>
+// export/xlsx.ts : real .xlsx, numbers as numbers. All visible text comes in `labels` (typed, provided by i18n).
+buildWorkbook(reports: PlotReport[], labels: XlsxLabels, opts: { generatedAt: Date }): Promise<Blob>
+// export/image.ts : composes a map sheet in a canvas, at the chosen size, from official WMS in EPSG:25829
+type ImageBackground = 'ortho' | 'topo' | 'hillshade' | 'plain'
+interface ImageOptions {
+  layout: 'together' | 'grid';             // one map with all of them / one frame per plot (for plots far apart)
+  background: ImageBackground; cadastre: boolean; labels: 'name' | 'ref' | 'none';
+  size: { width: number; height: number }; format: 'png' | 'jpeg';
+  table: boolean;                          // area table with total under the map
+  title: string | null; texts: ImageTexts; // translated
+}
+renderImage(plots: { ref14; name; geometry; area; color }[], o: ImageOptions, signal?, onProgress?): Promise<Blob>
+```
+
+## Desktop — `electron/`
+
+The same web build in Electron, served from a privileged `app://monte/` scheme. `window.monteDesktop` exists only there.

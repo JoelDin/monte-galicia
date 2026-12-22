@@ -31,3 +31,10 @@ Dates are the day the decision was taken. Every service was tested with real req
    are split this way.
 10. **Protected areas come from the EEA services** at run time. The Xunta shapefiles have no CORS and restrict
     use to non-commercial purposes.
+11. **Web and desktop from the same code.** The web version goes to GitHub Pages; the desktop one wraps the same
+    build with Electron for Windows, macOS and Linux and is published on the Releases page. Electron instead of a
+    system-webview wrapper because the 3D view and the LiDAR reader need WebGL 2, WASM workers and
+    OffscreenCanvas, which WebKitGTK does not support reliably; Electron ships the engine we test with.
+12. **Excel with `write-excel-file`**: small, maintained and runs in the browser, so the list never leaves the device.
+13. **Images are composed locally** from official WMS maps in EPSG:25829, with scale bar, north arrow and the
+    attribution each source requires.
