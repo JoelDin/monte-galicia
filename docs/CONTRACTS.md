@@ -136,3 +136,23 @@ renderImage(plots: { ref14; name; geometry; area; color }[], o: ImageOptions, si
 ## Desktop — `electron/`
 
 The same web build in Electron, served from a privileged `app://monte/` scheme. `window.monteDesktop` exists only there.
+
+## Import a list from a file — `src/import/index.ts`
+
+```ts
+interface ImportedPlot {
+  ref14: string; userName: string | null; notes: string | null;
+  extra: Record<string, string | number>;   // the user's own columns, kept and exported again
+  row: number;                               // where it was in the file, for messages
+}
+interface ImportResult {
+  plots: ImportedPlot[];                     // de-duplicated by ref14
+  rejected: { row: number; text: string; code: RefcatErrorCode | 'not-found' | 'ambiguous' | 'service' }[];
+  kind: 'monte-xlsx' | 'xlsx' | 'csv' | 'txt';
+}
+importList(file: File, opts?: { signal?; onProgress?(done, total) }): Promise<ImportResult>   // throws ImportError
+```
+
+Excel files exported by Monte come back complete (name, notes, own columns). In any other spreadsheet the reference
+column is detected by content, not by its title; if there is none, municipality + polígono + parcela columns are
+resolved through the Catastro. Official data is always read again from the services, never trusted from the file.

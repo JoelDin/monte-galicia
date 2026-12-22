@@ -38,3 +38,5 @@ Dates are the day the decision was taken. Every service was tested with real req
 12. **Excel with `write-excel-file`**: small, maintained and runs in the browser, so the list never leaves the device.
 13. **Images are composed locally** from official WMS maps in EPSG:25829, with scale bar, north arrow and the
     attribution each source requires.
+14. **Imported spreadsheets provide references, names, notes and the user's own columns only.** Official data (areas,
+    crops, elevations...) is always requested again, so an old file never shows outdated figures as current.
