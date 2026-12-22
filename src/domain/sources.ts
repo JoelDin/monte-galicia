@@ -97,11 +97,10 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     attribution: 'MTN CC-BY 4.0 ign.es',
     url: 'https://www.ign.es/wmts/mapa-raster',
   },
-  'ign-sombreado': {
-    ...IGN,
-    name: 'Sombreado do MDT',
-    attribution: 'MDT CC-BY 4.0 scne.es',
-    url: 'https://servicios.idee.es/wmts/mdt',
+  'xunta-sombreado': {
+    ...XUNTA,
+    name: 'Sombreado do MDT 1 m (LiDAR PNOA 2015-2016)',
+    url: 'https://mapas.xunta.gal/gl/mapas/produtos-cartograficos/relevo',
   },
   'ign-transportes': {
     ...IGN,

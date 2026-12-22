@@ -30,7 +30,7 @@ export type SourceId =
   | 'lidar-local'
   | 'ign-pnoa'
   | 'ign-mtn'
-  | 'ign-sombreado'
+  | 'xunta-sombreado'
   | 'ign-transportes'
   | 'ign-hidrografia'
   | 'osm'
