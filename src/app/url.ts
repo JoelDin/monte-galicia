@@ -95,7 +95,9 @@ export function startUrlSync(): () => void {
 
   const stopWatching = watchList(() => {
     const { plots, linked } = useStore.getState();
-    if (!linked && plots.length > 0) setPlots(useList.getState().saved);
+    const { saved } = useList.getState();
+    // A name or a note written in the other tab must not interrupt what is being done in this one.
+    if (!linked && plots.length > 0 && plots.map((p) => p.ref14).join() !== saved.join()) setPlots(saved);
   });
 
   const unsubscribe = useStore.subscribe((state, previous) => {

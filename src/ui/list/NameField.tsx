@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { nameOf, setNote, useList } from '../../app/list';
 import { useI18n } from '../../i18n';
 
@@ -7,6 +7,23 @@ export function NameField({ ref14, id }: { ref14: string; id?: string }) {
   const { t } = useI18n();
   const saved = useList((s) => nameOf(s.notes, ref14)) ?? '';
   const [draft, setDraft] = useState<string | null>(null);
+  // Reloading, closing the tab or going back does not leave the field.
+  const pending = useRef<string | null>(null);
+  useEffect(() => {
+    pending.current = draft;
+  }, [draft]);
+  useEffect(() => {
+    const keep = () => {
+      if (pending.current !== null) setNote(ref14, { name: pending.current });
+    };
+    window.addEventListener('pagehide', keep);
+    document.addEventListener('visibilitychange', keep);
+    return () => {
+      window.removeEventListener('pagehide', keep);
+      document.removeEventListener('visibilitychange', keep);
+      keep();
+    };
+  }, [ref14]);
   return (
     <input
       id={id}
