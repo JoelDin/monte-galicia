@@ -11,6 +11,11 @@ export interface FetchOptions {
   /** How long a cached response is considered fresh. 0 disables the cache. */
   ttlMs?: number;
   signal?: AbortSignal;
+  /**
+   * Throws if the body is an error in disguise (these services answer HTTP 200 with an exception inside).
+   * It runs before caching, so an error is never stored as a valid response.
+   */
+  validate?: (body: ArrayBuffer) => void;
 }
 
 export interface Fetched<T> {
@@ -98,10 +103,9 @@ async function attempt(url: string, source: SourceId, timeoutMs: number): Promis
   throw new ServiceError('http', source, `${source}: HTTP ${response.status}`);
 }
 
-async function download(
-  url: string,
-  o: Required<Omit<FetchOptions, 'signal'>>,
-): Promise<Fetched<ArrayBuffer>> {
+type DownloadOptions = Required<Omit<FetchOptions, 'signal' | 'validate'>> & Pick<FetchOptions, 'validate'>;
+
+async function download(url: string, o: DownloadOptions): Promise<Fetched<ArrayBuffer>> {
   const cached = o.ttlMs > 0 ? await readCache(url) : undefined;
   if (cached && Date.now() - cached.at < o.ttlMs) {
     return { data: cached.body, fetchedAt: new Date(cached.at).toISOString(), stale: false };
@@ -113,6 +117,7 @@ async function download(
     await acquire(host);
     try {
       const body = await attempt(url, o.source, o.timeoutMs);
+      o.validate?.(body);
       const at = Date.now();
       if (o.ttlMs > 0) await writeCache(url, { at, body });
       return { data: body, fetchedAt: new Date(at).toISOString(), stale: false };
@@ -129,11 +134,13 @@ async function download(
 
 /** GET with per-host concurrency limit, timeout, retries, persistent cache and stale fallback. */
 export async function fetchBuffer(url: string, options: FetchOptions): Promise<Fetched<ArrayBuffer>> {
-  const { signal, source, timeoutMs = 20_000, retries = 1, ttlMs = 7 * DAY } = options;
+  const { signal, source, timeoutMs = 20_000, retries = 1, ttlMs = 7 * DAY, validate } = options;
   if (signal?.aborted) throw new ServiceError('aborted', source);
   let shared = inFlight.get(url);
   if (!shared) {
-    shared = download(url, { source, timeoutMs, retries, ttlMs }).finally(() => inFlight.delete(url));
+    shared = download(url, { source, timeoutMs, retries, ttlMs, validate }).finally(() =>
+      inFlight.delete(url),
+    );
     inFlight.set(url, shared);
   }
   if (!signal) return shared;
