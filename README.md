@@ -92,7 +92,7 @@ servizos. Os formatos antigos `.xls` e `.ods` hai que gardalos antes como `.xlsx
 **Exportar a Excel.** O libro leva follas de montes, cultivos, SIGPAC, edificios, vértices, e fontes e avisos. Os
 números son números e os totais son fórmulas.
 
-**Crear unha imaxe.** Escolles os montes, todos xuntos ou un cadro por parcela, o fondo, as etiquetas, a táboa de
+**Crear imaxe.** Escolles os montes, todos xuntos ou un cadro por parcela, o fondo, as etiquetas, a táboa de
 superficies, o título, o tamaño (cadrada, horizontal, vertical, A4 ou A3) e o formato, PNG ou JPEG.
 
 <div align="center">
@@ -128,7 +128,7 @@ de descarga piden un captcha, así que o ficheiro tes que descargalo ti.
 
 <img src="docs/img/importar-lidar.webp" alt="Panel Importar LiDAR, cos nomes das follas que cobren a parcela e as ligazóns de descarga" width="250" align="right">
 
-1. Abre a parcela, pasa a **3D** e preme **Importar LiDAR**. Verás as follas que a cobren.
+1. Abre a parcela, pasa a **3D** e preme **Sen LiDAR cargado: só se ve o solo**, na franxa de abaixo. Verás as follas que a cobren.
 2. Descarga unha:
    - **Xunta, 2015-2016.** Puntos xa clasificados en solo, vexetación e edificios, en follas de 2 × 2 km duns
      170 MB. A ligazón leva directamente ao ficheiro.

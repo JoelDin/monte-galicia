@@ -91,7 +91,7 @@ from the services. Old `.xls` and `.ods` files have to be saved as `.xlsx` first
 **Export to Excel.** The workbook has sheets for plots, crops, SIGPAC, buildings, vertices, and sources and notices.
 Numbers are numbers and totals are formulas.
 
-**Create an image.** You choose the plots, all together or one frame per plot, the background, the labels, the area
+**Create image.** You choose the plots, all together or one frame per plot, the background, the labels, the area
 table, the title, the size (square, landscape, portrait, A4 or A3) and the format, PNG or JPEG.
 
 <div align="center">
@@ -128,7 +128,7 @@ ask for a captcha, so you have to download the file yourself.
 
 <img src="docs/img/importar-lidar.webp" alt="The Import LiDAR panel, with the names of the tiles that cover the plot and the download links" width="250" align="right">
 
-1. Open the plot, switch to **3D** and press **Import LiDAR**. You will see the tiles that cover it.
+1. Open the plot, switch to **3D** and press **No LiDAR loaded: bare ground only**, in the strip at the bottom. You will see the tiles that cover it.
 2. Download one:
    - **Xunta, 2015-2016.** Points already classified as ground, vegetation and buildings, in 2 × 2 km tiles of about
      170 MB. The link goes straight to the file.
