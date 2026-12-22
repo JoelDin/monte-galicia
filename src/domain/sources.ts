@@ -161,11 +161,11 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     url: 'https://info.igme.es/cartografiadigital/geologica/Geode.aspx',
   },
   ferrados: {
-    owner: 'Edu.galiza (A. Mates)',
-    name: 'Táboa de equivalencias do ferrado por concellos',
-    attribution: 'Edu.galiza',
+    owner: 'Edu.galiza e fonte.es',
+    name: 'Táboas de equivalencia do ferrado por concellos',
+    attribution: 'Edu.galiza, fonte.es',
     licence: 'Dato factual citado',
-    url: 'https://web.archive.org/web/20140703023437/http://www.edugaliza.org/inicio/aulas/mates/metro/19',
+    url: 'https://fonte.es/A-UTILIDADES/de%20ferrados%20a%20metros%20cadrados.html',
   },
   calculo: {
     owner: '',
