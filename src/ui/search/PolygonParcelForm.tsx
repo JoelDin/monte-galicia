@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { addPlots } from '../../app/actions';
 import { failureCode, useResource, type FailureCode } from '../../app/resources';
 import type { Municipality } from '../../domain/types';
@@ -43,6 +43,15 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
       ? (options.find((m) => m.provinceCode === XOVE.province && m.code === XOVE.code) ?? null)
       : chosen;
 
+  // An answer for what the fields no longer say is of no use.
+  const search = useRef<AbortController | null>(null);
+  useEffect(() => () => search.current?.abort(), []);
+  const reset = (next: 'idle' | 'no-municipality' = 'idle') => {
+    search.current?.abort();
+    setSeveral([]);
+    setState(next);
+  };
+
   const open = (ref14: string) => {
     addPlots([ref14]);
     setSeveral([]);
@@ -53,15 +62,18 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
     event.preventDefault();
     if (!municipality && options.length > 0) return setState('no-municipality');
     if (!municipality || !polygon || !parcel) return setState('incomplete');
+    reset();
     setState('searching');
-    setSeveral([]);
+    const current = new AbortController();
+    search.current = current;
     try {
-      const found = await findByPolygonParcel(municipality, polygon, parcel);
+      const found = await findByPolygonParcel(municipality, polygon, parcel, current.signal);
+      if (current.signal.aborted) return;
       setState('idle');
       if (found.length === 1) open(found[0].ref14);
       else setSeveral(found);
     } catch (error) {
-      setState(failureCode(error));
+      if (!current.signal.aborted) setState(failureCode(error));
     }
   };
 
@@ -75,7 +87,7 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
           onChange={(e) => {
             setProvince(e.target.value as ProvinceCode);
             setChosen(undefined);
-            setState('idle');
+            reset();
           }}
         >
           {PROVINCES.map(([code, name]) => (
@@ -91,7 +103,7 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
         value={municipality}
         onChange={(m) => {
           setChosen(m);
-          setState(m ? 'idle' : 'no-municipality');
+          reset(m ? 'idle' : 'no-municipality');
         }}
         disabled={municipalities.status !== 'ok'}
       />
@@ -103,7 +115,10 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
           maxLength={3}
           autoComplete="off"
           value={polygon}
-          onChange={(e) => setPolygon(digits(e.target.value))}
+          onChange={(e) => {
+            setPolygon(digits(e.target.value));
+            reset();
+          }}
         />
       </div>
       <div>
@@ -114,7 +129,10 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
           maxLength={5}
           autoComplete="off"
           value={parcel}
-          onChange={(e) => setParcel(digits(e.target.value))}
+          onChange={(e) => {
+            setParcel(digits(e.target.value));
+            reset();
+          }}
         />
       </div>
       <button type="submit" className="button primary" disabled={state === 'searching'}>

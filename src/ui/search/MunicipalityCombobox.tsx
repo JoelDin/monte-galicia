@@ -38,11 +38,23 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
     setOpen(false);
   };
 
+  const unfold = () => {
+    if (query === null)
+      setCursor(
+        Math.max(
+          0,
+          matches.findIndex((m) => m.code === value?.code),
+        ),
+      );
+    setOpen(true);
+  };
+
   /** What was typed is never swapped for the previous municipality: that would open a plot somewhere else. */
   const leave = () => {
     setOpen(false);
-    const typed = fold(query ?? '').trim();
-    if (typed === '') return choose(undefined);
+    if (query === null) return choose(undefined);
+    const typed = fold(query).trim();
+    if (typed === '') return onChange(null);
     const exact = matches.filter((m) => fold(m.name) === typed);
     if (exact.length === 1) return choose(exact[0]);
     if (matches.length === 1 || cursor > 0) return choose(matches[cursor]);
@@ -52,10 +64,7 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      if (!open) {
-        setQuery((q) => q ?? '');
-        return setOpen(true);
-      }
+      if (!open) return unfold();
       const step = event.key === 'ArrowDown' ? 1 : -1;
       const next = Math.min(matches.length - 1, Math.max(0, cursor + step));
       setCursor(next);
@@ -90,9 +99,10 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
           setCursor(0);
           setOpen(true);
         }}
-        onClick={() => {
-          setQuery((q) => q ?? '');
-          setOpen(true);
+        onClick={(e) => {
+          // The click undoes the selection made on focus, and typing would add to the name.
+          if (query === null) e.currentTarget.select();
+          unfold();
         }}
         onBlur={leave}
         onKeyDown={onKeyDown}

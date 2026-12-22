@@ -104,3 +104,61 @@ for (const [width, height] of [
       expect((await page.locator('.layers-panel').boundingBox())!.height).toBeGreaterThan(130);
     });
   });
+
+test.describe('a search by polygon and parcel', () => {
+  test.beforeEach(async ({ app, page }) => {
+    await app.open();
+    await page.getByRole('tab', { name: 'Polígono e parcela' }).click();
+    await expect(page.getByRole('combobox', { name: 'Concello' })).toHaveValue('Xove');
+    await page.getByRole('textbox', { name: 'Polígono' }).fill('4');
+    await page.getByRole('textbox', { name: 'Parcela' }).fill('386');
+  });
+
+  test('needs a municipality in sight', async ({ app, page }) => {
+    const town = page.getByRole('combobox', { name: 'Concello' });
+    await town.click();
+    await page.keyboard.press('Backspace');
+    await app.searchButton.click();
+    await expect(town).toHaveValue('');
+    await expect(page.getByText('Escolle o concello da lista.')).toBeVisible();
+    expect(await page.evaluate(saved)).toEqual([]);
+
+    // Typing takes the place of the name that was there.
+    await town.click();
+    await page.keyboard.type('Xove');
+    await page.keyboard.press('Enter');
+    await town.click();
+    await page.keyboard.type('vivei');
+    await expect(town).toHaveValue('vivei');
+    // Looking at the list without choosing changes nothing.
+    await page.keyboard.press('Escape');
+    await expect(town).toHaveValue('Xove');
+    await town.click();
+    await page.keyboard.press('Enter');
+    await expect(town).toHaveValue('Xove');
+  });
+
+  test('ignores a late answer when the fields have changed', async ({ app, page }) => {
+    await page.route(/Consulta_DNPPP/i, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.fallback();
+    });
+    const asked = page.waitForRequest(/Consulta_DNPPP/i);
+    await app.searchButton.click();
+    await asked;
+    await page.getByRole('textbox', { name: 'Parcela' }).fill('387');
+    await page.waitForTimeout(2500);
+    expect(await page.evaluate(saved)).toEqual([]);
+    await expect(app.searchButton).toBeEnabled();
+  });
+});
+
+test('a name being typed survives a reload', async ({ app, page }) => {
+  await app.open({ refs: [SMALL] });
+  await page.getByRole('button', { name: 'A miña lista', exact: true }).click();
+  const field = page.getByRole('textbox', { name: `Nome propio de ${SMALL}` });
+  await field.click();
+  await page.keyboard.type('Monte do avó');
+  await page.reload();
+  await expect(field).toHaveValue('Monte do avó');
+});
