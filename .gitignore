@@ -18,3 +18,6 @@ release/
 *.xlsx
 *.xls
 *.ods
+!tests/fixtures/import/*.xlsx
+!tests/fixtures/import/*.xls
+!tests/fixtures/import/*.ods
