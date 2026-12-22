@@ -144,13 +144,15 @@ interface ImportedPlot {
   ref14: string; userName: string | null; notes: string | null;
   extra: Record<string, string | number>;   // the user's own columns, kept and exported again
   row: number;                               // where it was in the file, for messages
+  warning: { code: 'repaired' | 'control' | 'resolved'; original: string } | null;
 }
 interface ImportResult {
   plots: ImportedPlot[];                     // de-duplicated by ref14
-  rejected: { row: number; text: string; code: RefcatErrorCode | 'not-found' | 'ambiguous' | 'service' }[];
+  rejected: { row: number; text: string; code: RefcatErrorCode | 'not-found' | 'ambiguous' | 'service'; candidates?: string[] }[];
   kind: 'monte-xlsx' | 'xlsx' | 'csv' | 'txt';
 }
-importList(file: File, opts?: { signal?; onProgress?(done, total) }): Promise<ImportResult>   // throws ImportError
+importList(file: File, opts?: { signal?; onProgress?(done, total) }): Promise<ImportResult>   // throws ImportError:
+// 'empty' | 'no-references' | 'too-large' | 'unsupported-format' | 'unreadable' | 'aborted'
 ```
 
 Excel files exported by Monte come back complete (name, notes, own columns). In any other spreadsheet the reference

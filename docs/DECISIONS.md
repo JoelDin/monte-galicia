@@ -40,3 +40,5 @@ Dates are the day the decision was taken. Every service was tested with real req
     attribution each source requires.
 14. **Imported spreadsheets provide references, names, notes and the user's own columns only.** Official data (areas,
     crops, elevations...) is always requested again, so an old file never shows outdated figures as current.
+15. **Mistyped references are repaired only with proof.** The control letters narrow the possible corrections, and one is
+    accepted only if it also matches the polígono and parcela of the same row. Every repair is shown to the user.
