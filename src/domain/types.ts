@@ -24,6 +24,7 @@ export type SourceId =
   | 'catastro-wms'
   | 'xunta-mdt2'
   | 'ign-mdt5'
+  | 'ign-curvas'
   | 'xunta-alturas'
   | 'xunta-lidar'
   | 'cnig-lidar'

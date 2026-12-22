@@ -22,7 +22,7 @@ const IGN = {
 const XUNTA = {
   owner: 'Xunta de Galicia, Instituto de Estudos do Territorio',
   attribution: '© Xunta de Galicia',
-  licence: 'Uso non comercial con cita da fonte',
+  licence: 'Reutilización libre con cita da fonte, compatible con CC BY 4.0',
 };
 const EEA = {
   owner: 'European Environment Agency',
@@ -54,7 +54,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   'xunta-mdt2': {
     ...XUNTA,
     name: 'MDT 2 m (LiDAR PNOA 2009-2010)',
-    url: 'https://mapas.xunta.gal/gl/mapas/produtos-cartograficos/relevo',
+    url: 'https://mapas.xunta.gal/gl/mapas/productos-cartograficos/relevo',
   },
   'ign-mdt5': {
     ...IGN,
@@ -62,10 +62,16 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     attribution: 'MDT05 CC-BY 4.0 scne.es',
     url: 'https://servicios.idee.es/wcs-inspire/mdt',
   },
+  'ign-curvas': {
+    ...IGN,
+    name: 'Curvas de nivel (BTN)',
+    attribution: 'BTN CC-BY 4.0 ign.es',
+    url: 'https://servicios.idee.es/wms-inspire/mdt',
+  },
   'xunta-alturas': {
     ...XUNTA,
     name: 'Altura de obxectos (LiDAR PNOA 2009-2010)',
-    url: 'https://mapas.xunta.gal/gl/mapas/produtos-cartograficos/relevo',
+    url: 'https://mapas.xunta.gal/gl/mapas/productos-cartograficos/relevo',
   },
   'xunta-lidar': {
     ...XUNTA,
@@ -100,7 +106,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   'xunta-sombreado': {
     ...XUNTA,
     name: 'Sombreado do MDT 1 m (LiDAR PNOA 2015-2016)',
-    url: 'https://mapas.xunta.gal/gl/mapas/produtos-cartograficos/relevo',
+    url: 'https://mapas.xunta.gal/gl/mapas/productos-cartograficos/relevo',
   },
   'ign-transportes': {
     ...IGN,
@@ -149,13 +155,13 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     owner: 'European Commission, Copernicus EMS',
     name: 'EFFIS, áreas queimadas',
     attribution: '© European Union, Copernicus EMS / EFFIS',
-    licence: 'Copernicus open data',
+    licence: 'CC BY 4.0',
     url: 'https://forest-fire.emergency.copernicus.eu',
   },
   'igme-geode': {
     owner: 'Instituto Geológico y Minero de España (IGME-CSIC)',
     name: 'GEODE, xeoloxía continua 1:50.000',
-    attribution: '© IGME-CSIC, GEODE',
+    attribution: 'Source: © NC Geological Survey of Spain (IGME)',
     licence: 'Uso libre con cita da fonte',
     url: 'https://info.igme.es/cartografiadigital/geologica/Geode.aspx',
   },

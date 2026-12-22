@@ -93,6 +93,7 @@ export const gl = {
   'source.catastro-wms': 'Mapa do Catastro',
   'source.xunta-mdt2': 'Modelo do terreo da Xunta',
   'source.ign-mdt5': 'Modelo do terreo do IGN',
+  'source.ign-curvas': 'Curvas de nivel do IGN',
   'source.xunta-alturas': 'Alturas LiDAR da Xunta',
   'source.xunta-lidar': 'LiDAR da Xunta',
   'source.cnig-lidar': 'LiDAR do CNIG',
@@ -243,7 +244,7 @@ export const gl = {
   'context.natura.none': 'A parcela queda fóra da Rede Natura.',
   'context.protected.none': 'A parcela non está en ningún outro espazo protexido.',
   'context.fire.none':
-    'Sen incendios de máis de 30 ha rexistrados na parcela. Esta fonte non recolle os máis pequenos.',
+    'Sen incendios rexistrados na parcela. A fonte está pensada para os de máis de 30 ha e pode non recoller os pequenos.',
   'context.water.none': 'Non hai ríos nin regos cartografados na parcela nin a carón dela.',
   'context.geology.none': 'O mapa xeolóxico non ten datos aquí.',
   'context.share': '{share} da parcela',
@@ -642,7 +643,8 @@ export const gl = {
   'sheet.notice': 'Sen valor legal: non é un deslinde.',
   'sheet.projection': 'Coordenadas ETRS89 / UTM 29N (EPSG:25829)',
   'sheet.cadastreTooFar': 'As liñas do Catastro non se ven a esta escala.',
-  'xlsx.notice.fires': 'A fonte dos incendios só recolle os de máis de 30 ha.',
+  'xlsx.notice.fires':
+    'A fonte dos incendios está pensada para os de máis de 30 ha e pode non recoller os pequenos.',
   'linked.title': 'Parcelas da ligazón',
   'list.remove': 'Quitar {ref} da lista',
   'list.savedCount': '{n} montes gardados neste dispositivo',

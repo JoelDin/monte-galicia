@@ -72,5 +72,5 @@ export const OVERLAY_SOURCES: Record<OverlayId, SourceId> = {
   protected: 'eea-cdda',
   fire: 'effis',
   water: 'ign-hidrografia',
-  contours: 'ign-mdt5',
+  contours: 'ign-curvas',
 };

@@ -95,6 +95,7 @@ export const es: Dictionary = {
   'source.catastro-wms': 'Mapa del Catastro',
   'source.xunta-mdt2': 'Modelo del terreno de la Xunta',
   'source.ign-mdt5': 'Modelo del terreno del IGN',
+  'source.ign-curvas': 'Curvas de nivel del IGN',
   'source.xunta-alturas': 'Alturas LiDAR de la Xunta',
   'source.xunta-lidar': 'LiDAR de la Xunta',
   'source.cnig-lidar': 'LiDAR del CNIG',
@@ -245,7 +246,7 @@ export const es: Dictionary = {
   'context.natura.none': 'La parcela queda fuera de la Red Natura.',
   'context.protected.none': 'La parcela no está en ningún otro espacio protegido.',
   'context.fire.none':
-    'Sin incendios de más de 30 ha registrados en la parcela. Esta fuente no recoge los más pequeños.',
+    'Sin incendios registrados en la parcela. La fuente está pensada para los de más de 30 ha y puede no recoger los pequeños.',
   'context.water.none': 'No hay ríos ni arroyos cartografiados en la parcela ni junto a ella.',
   'context.geology.none': 'El mapa geológico no tiene datos aquí.',
   'context.share': '{share} de la parcela',
@@ -644,7 +645,8 @@ export const es: Dictionary = {
   'sheet.notice': 'Sin valor legal: no es un deslinde.',
   'sheet.projection': 'Coordenadas ETRS89 / UTM 29N (EPSG:25829)',
   'sheet.cadastreTooFar': 'Las líneas del Catastro no se ven a esta escala.',
-  'xlsx.notice.fires': 'La fuente de los incendios solo recoge los de más de 30 ha.',
+  'xlsx.notice.fires':
+    'La fuente de los incendios está pensada para los de más de 30 ha y puede no recoger los pequeños.',
   'linked.title': 'Parcelas del enlace',
   'list.remove': 'Quitar {ref} de la lista',
   'list.savedCount': '{n} montes guardados en este dispositivo',
