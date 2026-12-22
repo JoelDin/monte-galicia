@@ -1,0 +1,149 @@
+name: Release
+
+# Desktop versions for Windows, macOS and Linux. A tag like v0.2.0 builds, tests and publishes them on the
+# Releases page; "Run workflow" by hand only builds and tests them, and leaves the files as artifacts.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, label: Windows x64, args: --win --x64 }
+          - { os: macos-latest, label: macOS Apple Silicon, args: --mac --arm64 }
+          - { os: macos-15-intel, label: macOS Intel, args: --mac --x64 }
+          # The oldest supported Ubuntu, so that the package installs on newer ones.
+          - { os: ubuntu-22.04, label: Linux x64, args: --linux --x64 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: The tag must match the version in package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run build
+      - run: node --test tests/desktop/policy.test.mjs
+      - name: Package
+        run: npm run desktop:dist -- ${{ matrix.args }}
+
+      - name: Test on Windows (folder, installer and portable)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          node tests/desktop/native.mjs release/win-unpacked/Monte.exe
+          Start-Process -Wait release/Monte-windows-setup.exe -ArgumentList '/S'
+          $installed = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter Monte.exe | Select-Object -First 1
+          if (-not $installed) { throw 'The installer did not install Monte.exe for the current user' }
+          node tests/desktop/smoke.mjs $installed.FullName release/screenshot-windows.png
+          node tests/desktop/smoke.mjs release/Monte-windows-portable.exe
+
+      - name: Test on macOS (app copied from the disk image)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/dmg" release/Monte-macos-*.dmg
+          cp -R "$RUNNER_TEMP/dmg/Monte.app" "$RUNNER_TEMP/Monte.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/Monte.app"
+          node tests/desktop/smoke.mjs "$RUNNER_TEMP/Monte.app/Contents/MacOS/Monte" release/screenshot-macos-${{ runner.arch }}.png
+          node tests/desktop/native.mjs "$RUNNER_TEMP/Monte.app/Contents/MacOS/Monte"
+
+      - name: Test on Linux (tar.gz, AppImage and deb)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb ./release/Monte-linux-x64.deb
+          mkdir "$RUNNER_TEMP/tar"
+          tar xzf release/Monte-linux-x64.tar.gz -C "$RUNNER_TEMP/tar" --strip-components=1
+          xvfb-run -a node tests/desktop/smoke.mjs /usr/bin/monte-galicia release/screenshot-linux.png
+          xvfb-run -a node tests/desktop/smoke.mjs release/Monte-linux-x64.AppImage
+          xvfb-run -a node tests/desktop/native.mjs "$RUNNER_TEMP/tar/monte-galicia"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Monte ${{ matrix.label }}
+          path: |
+            release/Monte-*.exe
+            release/Monte-*.dmg
+            release/Monte-*.AppImage
+            release/Monte-*.deb
+            release/Monte-*.tar.gz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Screenshot ${{ matrix.label }}
+          path: release/screenshot-*.png
+
+  # Recent Ubuntu restricts the namespaces of the Chromium sandbox: the most common reason for an Electron
+  # program that does not start there.
+  recent-ubuntu:
+    name: Linux x64 on a recent Ubuntu
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: Monte Linux x64
+          path: release
+      - run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+          sudo apt-get update
+          sudo apt-get install -y xvfb ./release/Monte-linux-x64.deb
+          chmod +x release/Monte-linux-x64.AppImage
+          xvfb-run -a node tests/desktop/smoke.mjs /usr/bin/monte-galicia
+          xvfb-run -a node tests/desktop/smoke.mjs release/Monte-linux-x64.AppImage
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, recent-ubuntu]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Monte *
+          path: assets
+          merge-multiple: true
+      - name: Checksums
+        working-directory: assets
+        run: sha256sum Monte-* | tee SHA256SUMS
+      - name: All the files the README links to are there
+        working-directory: assets
+        run: |
+          ls -la
+          for file in windows-setup.exe windows-portable.exe macos-arm64.dmg macos-x64.dmg \
+            linux-x64.AppImage linux-x64.deb linux-x64.tar.gz; do test -s "Monte-$file"; done
+      # A draft until everything is uploaded: the links to the latest version never point to half a release.
+      - run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --draft --title "Monte $GITHUB_REF_NAME" --notes-file packaging/RELEASE_NOTES.md
+          gh release upload "$GITHUB_REF_NAME" assets/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
