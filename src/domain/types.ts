@@ -72,7 +72,7 @@ export type RefcatResult =
 export interface Parcel {
   ref14: string;
   geometry: MultiPolygon;
-  /** Area registered in the cadastral map (WFS areaValue), m². */
+  /** Registered area, m²: WFS areaValue, or the attribute service for multi-part parcels. */
   officialArea: number | null;
   /** beginLifespanVersion, ISO date. */
   validFrom: string | null;
