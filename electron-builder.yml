@@ -1,0 +1,91 @@
+appId: io.github.joeldin.monte
+productName: Monte
+copyright: © 2026 JoelDin
+
+# Vite bundles every web dependency and Electron is the only runtime one: no node_modules inside.
+files:
+  - dist/**
+  # The page does not register a service worker here: the files are already local.
+  - '!dist/{sw,registerSW,workbox-*}.js'
+  - electron/*.{mjs,cjs}
+  - package.json
+  - '!node_modules/**'
+extraResources:
+  - LICENSE
+extraMetadata:
+  productName: Monte
+  desktopName: monte-galicia.desktop
+directories:
+  output: release
+  buildResources: packaging
+electronLanguages: [en-US, en, es]
+npmRebuild: false
+publish: null
+
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+
+win:
+  icon: public/icon-512.png
+  target:
+    - { target: nsis, arch: x64 }
+    - { target: portable, arch: x64 }
+# One click, only for the current user: no administrator password.
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Monte
+  installerLanguages: [en_US, es_ES]
+  artifactName: Monte-windows-setup.exe
+portable:
+  artifactName: Monte-windows-portable.exe
+
+mac:
+  icon: public/icon-512.png
+  category: public.app-category.utilities
+  # Ad-hoc signature: Apple Silicon refuses to run code with none at all.
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+  extendInfo:
+    NSLocationWhenInUseUsageDescription: Para amosar a túa posición no mapa.
+  target: [dmg]
+  artifactName: Monte-macos-${arch}.dmg
+
+linux:
+  icon: public/icon-512.png
+  executableName: monte-galicia
+  category: Geography;Science;Education
+  synopsis: Parcelas de Galicia pola referencia catastral, en 2D e 3D
+  description: Consulta parcelas rústicas de Galicia pola referencia catastral, en 2D e 3D
+  maintainer: JoelDin <145859686+JoelDin@users.noreply.github.com>
+  target:
+    - { target: AppImage, arch: x64 }
+    - { target: deb, arch: x64 }
+    - { target: tar.gz, arch: x64 }
+  artifactName: Monte-linux-x64.${ext}
+deb:
+  packageCategory: science
+  # The default list plus the sound and graphics buffer libraries that Chromium loads at start: a minimal
+  # system may not have them.
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+    - libgbm1
+    - libasound2t64 | libasound2
+
+# Runtime without the libfuse2 dependency that current distributions no longer install.
+toolsets:
+  appimage: 1.0.3
