@@ -57,7 +57,7 @@ vegetationFromCloud(c: PointCloud, plot: MultiPolygon): VegetationStats | null
 
 ```ts
 class MonteScene {
-  constructor(canvas: HTMLCanvasElement, callbacks: { onError(e: unknown): void; onHeading?(deg: number): void })
+  constructor(canvas: HTMLCanvasElement, callbacks: { onError(e: unknown): void; onHeading?(deg: number): void; onModeChange?(m): void })
   setTerrain(grid: TerrainGrid, texture: { image: ImageBitmap | HTMLCanvasElement; bbox: BBox } | null): void
   setPlots(plots: { ref14: string; geometry: MultiPolygon; color: string }[], focus?: MultiPolygon): void
   setAccess(a: { point: XY; central: XY } | null): void
@@ -70,6 +70,7 @@ class MonteScene {
   elevationAt(p: XY): number                          // from the rendered terrain, without exaggeration (used by tests)
   boundaryVertices(ref14: string): Float32Array       // world xyz relative to `origin`, without exaggeration (used by tests)
   readonly origin: readonly [number, number, number]
+  readonly maxTextureSize: number
   screenshot(): Promise<Blob>
   dispose(): void
 }
