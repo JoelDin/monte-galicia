@@ -252,6 +252,8 @@ export interface PointCloud {
   fileNames: string[];
   /** Total points inside the clip area before thinning. */
   totalInClip: number;
+  /** Points of each class inside the clip area, before thinning. */
+  classCounts?: Uint32Array;
   date: string | null;
   bbox: BBox;
 }

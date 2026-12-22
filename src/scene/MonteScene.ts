@@ -289,6 +289,7 @@ export class MonteScene {
   }
 
   screenshot(): Promise<Blob> {
+    if (this.lost) return Promise.reject(new SceneError('context-lost'));
     // toBlob must run in the same task as the render: the drawing buffer is not preserved.
     this.cloudLayer?.setDetail(1);
     this.draw();

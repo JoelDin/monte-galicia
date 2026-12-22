@@ -252,6 +252,7 @@ export async function processLidar(input: ProcessInput, deps: ProcessDeps): Prom
     colors,
     fileNames: used,
     totalInClip: collector.total,
+    classCounts: collector.classCounts,
     date: mergeDates(dates),
     bbox: clip.bbox,
   };

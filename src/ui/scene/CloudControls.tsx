@@ -24,6 +24,7 @@ function ClassLegend({ cloud }: { cloud: PointCloud }) {
   const { t, f } = useI18n();
   const hidden = useScene((s) => s.hiddenClasses);
   const counts = useMemo(() => {
+    if (cloud.classCounts) return [...cloud.classCounts.entries()].filter(([, n]) => n > 0);
     const total = new Map<number, number>();
     for (const c of cloud.classes) total.set(c, (total.get(c) ?? 0) + 1);
     return [...total].sort((a, b) => a[0] - b[0]);
@@ -43,7 +44,9 @@ function ClassLegend({ cloud }: { cloud: PointCloud }) {
           />
           <span>
             {CLASS_NAMES[c] ? t(CLASS_NAMES[c]) : t('class.other', { n: c })}
-            <span className="layer-status">{f.share(n / cloud.count)}</span>
+            <span className="layer-status">
+              {f.share(n / (cloud.classCounts ? cloud.totalInClip : cloud.count))}
+            </span>
           </span>
         </label>
       ))}

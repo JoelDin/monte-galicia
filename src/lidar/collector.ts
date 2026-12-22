@@ -19,6 +19,8 @@ function pick(seed: number, n: number): number {
 export class PointCollector {
   /** Points offered, before thinning. */
   total = 0;
+  /** Points offered of each class: the sample has more ground than the file. */
+  readonly classCounts = new Uint32Array(256);
   private stored = 0;
   private stride = 1;
   private readonly cap: number;
@@ -43,6 +45,7 @@ export class PointCollector {
 
   add(x: number, y: number, p: RawPoint, file: number): void {
     const at = this.total++;
+    this.classCounts[p.class]++;
     if (!this.selected(at)) return;
     if (this.stored === this.capacity) {
       if (this.capacity < this.cap) this.grow();

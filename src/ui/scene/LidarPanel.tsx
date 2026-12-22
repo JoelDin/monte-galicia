@@ -1,11 +1,12 @@
-import { useEffect, useRef, useId, useState, type DragEvent } from 'react';
+import { useEffect, useMemo, useRef, useId, useState, type DragEvent } from 'react';
 import { tilesRequest } from '../../app/requests';
 import { useResource } from '../../app/resources';
 import { useStore, type Scope } from '../../app/store';
 import { useTerrain } from '../../app/useTerrain';
-import type { LidarTile } from '../../domain/types';
+import type { LidarTile, PointCloud, TerrainGrid } from '../../domain/types';
 import { useI18n } from '../../i18n';
 import { cnigTiles } from '../../lidar';
+import { sampleElevation } from '../../services/terrain';
 import { CopyButton } from '../common/CopyButton';
 import { Icon } from '../common/Icon';
 import { Failure, Loading } from '../common/Status';
@@ -98,6 +99,20 @@ function DropZone({ onFiles }: { onFiles: (files: File[]) => void }) {
   );
 }
 
+/** How far the ground points of the file are from the terrain model: typical value, metres. */
+function groundOffset(cloud: PointCloud, grid: TerrainGrid | null): number | null {
+  if (!grid) return null;
+  const gaps: number[] = [];
+  const step = Math.max(1, Math.floor(cloud.count / 20_000));
+  for (let i = 0; i < cloud.count; i += step) {
+    if (cloud.classes[i] !== 2) continue;
+    const [x, y, z] = [0, 1, 2].map((k) => cloud.positions[3 * i + k] + cloud.origin[k]);
+    const gap = z - sampleElevation(grid, [x, y]);
+    if (!Number.isNaN(gap)) gaps.push(gap);
+  }
+  return gaps.length > 20 ? gaps.sort((a, b) => a - b)[gaps.length >> 1] : null;
+}
+
 export function LidarPanel({ scope }: { scope: Scope }) {
   const { t, f } = useI18n();
   const terrain = useTerrain(scope);
@@ -110,6 +125,9 @@ export function LidarPanel({ scope }: { scope: Scope }) {
     useScene.setState({ dropped: [] });
     void start(dropped);
   });
+
+  const cloud = useStore((s) => (s.cloud?.scope === scope.key ? s.cloud.data : null));
+  const offset = useMemo(() => cloud && groundOffset(cloud, terrain.value ?? null), [cloud, terrain.value]);
 
   // The list of tiles is long and pushes the answer out of sight.
   const answer = useRef<HTMLDivElement>(null);
@@ -136,6 +154,11 @@ export function LidarPanel({ scope }: { scope: Scope }) {
           <DropZone onFiles={(files) => void start(files)} />
         )}
         {state.status === 'error' && <Failure code={state.code} />}
+        {state.status === 'done' && offset !== null && Math.abs(offset) > 8 && (
+          <p className="field-error" role="alert">
+            {t('lidar.offset', { n: f.distance(Math.abs(offset)) })}
+          </p>
+        )}
         {state.status === 'done' && (
           <p role="status">{state.cloud ? t('lidar.doneCloud') : t('lidar.doneTerrain')}</p>
         )}
