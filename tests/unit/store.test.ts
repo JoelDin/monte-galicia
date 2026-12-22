@@ -261,6 +261,12 @@ describe('plots from a file', () => {
     expect(useList.getState().notes[A].extra).toEqual({ Prezo: 1600, Titular: 'Ana', Data: 2020 });
   });
 
+  it('updates a column whose title only changes in capitals', () => {
+    importPlots([imported(A, { extra: { Valor: 1200, Zona: 'x' } })], false);
+    importPlots([imported(A, { extra: { VALOR: 1500 } })], false);
+    expect(useList.getState().notes[A].extra).toEqual({ Valor: 1500, Zona: 'x' });
+  });
+
   it('starts again when the user chooses to replace', () => {
     addPlots([A]);
     setNote(A, { name: 'O Souto' });

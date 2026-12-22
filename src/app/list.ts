@@ -112,12 +112,26 @@ export function setNote(ref14: string, patch: PlotNote): void {
   mergeNotes([{ ref14, ...patch }]);
 }
 
+/** The stored column that a title of a file refers to: capitals may change from one file to another. */
+export function sameColumn(stored: Extra | undefined, title: string, others: string[]): string {
+  if (!stored || title in stored) return title;
+  const key = (text: string) => text.trim().toLowerCase();
+  const twins = Object.keys(stored).filter((t) => key(t) === key(title));
+  return twins.length === 1 && others.filter((t) => key(t) === key(title)).length === 1 ? twins[0] : title;
+}
+
+function mergeExtra(stored: Extra | undefined, extra: Extra | undefined): Extra {
+  const titles = Object.keys(extra ?? {});
+  const renamed = Object.entries(extra ?? {}).map(([t, value]) => [sameColumn(stored, t, titles), value]);
+  return { ...stored, ...(Object.fromEntries(renamed) as Extra) };
+}
+
 /** Only the fields present in each patch change, and only the own columns it brings. */
 export function mergeNotes(patches: ({ ref14: string } & PlotNote)[]): void {
   const notes = { ...useList.getState().notes };
   for (const { ref14, ...patch } of patches) {
     const old = notes[ref14];
-    const next = tidy({ ...old, ...patch, extra: { ...old?.extra, ...patch.extra } });
+    const next = tidy({ ...old, ...patch, extra: mergeExtra(old?.extra, patch.extra) });
     if (next) notes[ref14] = next;
     else delete notes[ref14];
   }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { importPlots } from '../../app/actions';
-import { MAX_PLOTS, useList } from '../../app/list';
+import { MAX_PLOTS, sameColumn, useList } from '../../app/list';
 import type { ImportedPlot, ImportResult, Rejection } from '../../import';
 import { useI18n } from '../../i18n';
 import { splitRusticRef } from '../../lib/refcat';
@@ -129,9 +129,10 @@ function Facts({ plots }: { plots: ImportedPlot[] }) {
     return (
       (userName && own?.name && own.name !== userName) ||
       (text && own?.notes && own.notes !== text) ||
-      Object.entries(extra).some(
-        ([title, value]) => own?.extra?.[title] !== undefined && own.extra[title] !== value,
-      )
+      Object.entries(extra).some(([title, value]) => {
+        const old = own?.extra?.[sameColumn(own.extra, title, Object.keys(extra))];
+        return old !== undefined && old !== value;
+      })
     );
   });
   return (
