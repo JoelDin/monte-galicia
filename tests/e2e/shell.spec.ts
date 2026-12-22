@@ -70,6 +70,8 @@ test('layers, zoom and measuring on the map', async ({ app, page }) => {
   await app.clickMap([619680, 4841590]);
   await app.clickMap([619700, 4841590]);
   await expect(page.getByRole('status').getByText('Toca os puntos que queres medir')).toBeVisible();
+  // One tap on the last point finishes; the second of a double tap does not start again.
+  await app.clickMap([619700, 4841590]);
   await app.clickMap([619700, 4841590]);
   await expect.poll(() => app.drawnLength()).toBeCloseTo(20, 0);
   await page.keyboard.press('Escape');
