@@ -14,3 +14,7 @@ test-results/
 *.tiff
 /tmp/
 release/
+# Personal lists never belong in the repository.
+*.xlsx
+*.xls
+*.ods

@@ -5,3 +5,9 @@ test-results
 playwright-report
 docs
 tests
+*.xlsx
+*.xls
+*.ods
+lista*
+release
+electron
