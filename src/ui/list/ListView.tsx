@@ -21,6 +21,7 @@ export function ListView() {
   const mobile = useMediaQuery('(max-width: 1000px)');
   const plots = useStore((s) => s.plots);
   const loading = plots.filter((p) => p.status === 'loading').length;
+  const failed = plots.filter((p) => p.status === 'error').length;
   const chosen = useStore((s) => s.chosen);
   const linked = useStore((s) => s.linked);
   const returned = useStore((s) => s.returned);
@@ -44,6 +45,7 @@ export function ListView() {
           <p>
             {[
               plots.length === 1 ? t('list.countOne') : t('list.count', { n: plots.length }),
+              failed > 0 && t('list.failed', { n: failed }),
               all.count > 0 && f.ha(all.area),
               all.count === 0 || all.ferrados === null
                 ? null

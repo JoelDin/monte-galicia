@@ -120,7 +120,9 @@ export function sortRows(rows: ListRow[], sort: Sort | null): ListRow[] {
     const y = column.sortValue(b);
     if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
     const order =
-      typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'gl');
+      typeof x === 'number' && typeof y === 'number'
+        ? x - y
+        : String(x).localeCompare(String(y), 'gl', { numeric: true });
     return order * direction;
   });
 }
