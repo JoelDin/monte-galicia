@@ -686,7 +686,7 @@ export const es: Dictionary = {
   'file.notes': '{n} con notas',
   'file.known': '{n} ya están en tu lista',
   'file.columns': 'Columnas tuyas que se conservan: {names}',
-  'file.conflicts': '{n} ya tienen aquí otro nombre u otras notas: quedarán los del archivo.',
+  'file.conflicts': '{n} ya tienen aquí otro nombre, otras notas u otros datos: quedarán los del archivo.',
   'file.rejected': 'Filas con problemas: {n}',
   'file.row': 'Fila {n}',
   'file.reject.empty': 'no tiene referencia ni polígono y parcela.',

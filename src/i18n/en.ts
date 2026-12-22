@@ -681,7 +681,7 @@ export const en: Dictionary = {
   'file.notes': '{n} with notes',
   'file.known': '{n} already on your list',
   'file.columns': 'Your own columns, which are kept: {names}',
-  'file.conflicts': '{n} already have another name or notes here: those in the file will be used.',
+  'file.conflicts': '{n} already have another name, notes or data here: those in the file will be used.',
   'file.rejected': 'Rows with problems: {n}',
   'file.row': 'Row {n}',
   'file.reject.empty': 'has no reference, nor polygon and parcel.',

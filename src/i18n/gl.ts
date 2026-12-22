@@ -685,7 +685,7 @@ export const gl = {
   'file.notes': '{n} con notas',
   'file.known': '{n} xa están na túa lista',
   'file.columns': 'Columnas túas que se conservan: {names}',
-  'file.conflicts': '{n} xa teñen aquí outro nome ou outras notas: quedarán os do ficheiro.',
+  'file.conflicts': '{n} xa teñen aquí outro nome, outras notas ou outros datos: quedarán os do ficheiro.',
   'file.rejected': 'Filas con problemas: {n}',
   'file.row': 'Fila {n}',
   'file.reject.empty': 'non ten referencia nin polígono e parcela.',

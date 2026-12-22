@@ -112,11 +112,12 @@ export function setNote(ref14: string, patch: PlotNote): void {
   mergeNotes([{ ref14, ...patch }]);
 }
 
-/** Only the fields present in each patch change. */
+/** Only the fields present in each patch change, and only the own columns it brings. */
 export function mergeNotes(patches: ({ ref14: string } & PlotNote)[]): void {
   const notes = { ...useList.getState().notes };
   for (const { ref14, ...patch } of patches) {
-    const next = tidy({ ...notes[ref14], ...patch });
+    const old = notes[ref14];
+    const next = tidy({ ...old, ...patch, extra: { ...old?.extra, ...patch.extra } });
     if (next) notes[ref14] = next;
     else delete notes[ref14];
   }

@@ -124,9 +124,15 @@ function Facts({ plots }: { plots: ImportedPlot[] }) {
   const named = count((p) => p.userName);
   const noted = count((p) => p.notes);
   const known = count((p) => saved.includes(p.ref14));
-  const conflicts = count(({ ref14, userName, notes: text }) => {
+  const conflicts = count(({ ref14, userName, notes: text, extra }) => {
     const own = notes[ref14];
-    return (userName && own?.name && own.name !== userName) || (text && own?.notes && own.notes !== text);
+    return (
+      (userName && own?.name && own.name !== userName) ||
+      (text && own?.notes && own.notes !== text) ||
+      Object.entries(extra).some(
+        ([title, value]) => own?.extra?.[title] !== undefined && own.extra[title] !== value,
+      )
+    );
   });
   return (
     <ul className="file-facts">

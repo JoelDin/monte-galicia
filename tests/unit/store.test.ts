@@ -255,6 +255,12 @@ describe('plots from a file', () => {
     expect(writeUrl('', state())).not.toMatch(/Valor|Costa/);
   });
 
+  it('keeps the own columns that a second file does not bring', () => {
+    importPlots([imported(A, { extra: { Prezo: 1500, Titular: 'Ana' } })], false);
+    importPlots([imported(A, { extra: { Prezo: 1600, Data: 2020 } })], false);
+    expect(useList.getState().notes[A].extra).toEqual({ Prezo: 1600, Titular: 'Ana', Data: 2020 });
+  });
+
   it('starts again when the user chooses to replace', () => {
     addPlots([A]);
     setNote(A, { name: 'O Souto' });
