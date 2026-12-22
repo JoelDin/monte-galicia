@@ -20,12 +20,11 @@ Fai falta conexión a internet: os datos veñen do Catastro, do IGN, da Xunta e 
 
 O programa é gratuíto e non leva un certificado de pago, así que o sistema avisa unha vez.
 
-- **Windows**: en «Windows protexeu o teu PC» (ou «Windows protegió su PC»), preme **Máis información** e
-  despois **Executar de todas formas**.
-- **macOS**: abre o `.dmg` e arrastra Monte a Aplicacións. Ábreo e pecha o aviso. Despois vai a **Axustes do
-  Sistema → Privacidade e seguridade**, baixa ata o aviso sobre Monte e preme **Abrir igualmente**.
+- **Windows**: en «Windows protegió su PC», preme **Más información** e despois **Ejecutar de todas formas**.
+- **macOS**: abre o `.dmg` e arrastra Monte a Aplicacións. Ábreo e pecha o aviso. Despois vai a **Ajustes del
+  Sistema → Privacidad y seguridad**, baixa ata o aviso sobre Monte e preme **Abrir igualmente**.
 - **Linux, .deb**: ábreo co instalador de programas, ou `sudo apt install ./Monte-linux-x64.deb`.
-- **Linux, AppImage**: nas propiedades do ficheiro marca **Permitir executar** (ou
+- **Linux, AppImage**: nas propiedades do ficheiro, marca **Permitir executar** (ou
   `chmod +x Monte-linux-x64.AppImage`) e fai dobre clic.
 
 Para actualizar, descarga a versión nova e instálaa enriba. `SHA256SUMS` serve para comprobar as descargas.

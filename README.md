@@ -20,7 +20,7 @@
 <a href="https://joeldin.github.io/monte-galicia/"><img src="https://img.shields.io/badge/▶%20Abrir%20Monte%20no%20navegador-ffd400?style=for-the-badge&labelColor=17362b" alt="Abrir Monte no navegador" height="46"></a>
 </p>
 
-<sub>Vale para o ordenador e para o móbil. En galego, castelán e inglés. Para probalo: <a href="https://joeldin.github.io/monte-galicia/?rc=27025A05600002&v=2d&l=gl">Monte Laxamoura, 189 ha</a>.</sub>
+<sub>Vale para o ordenador e para o móbil. En galego, castelán e inglés. Para probalo: <a href="https://joeldin.github.io/monte-galicia/?rc=27025A05600002&v=2d&l=gl">Monte Laxamoura, 189 ha</a>.</sub>
 
 **Ou descarga o programa** para o ordenador:
 
@@ -130,31 +130,32 @@ de descarga piden un captcha, así que o ficheiro tes que descargalo ti.
 
 1. Abre a parcela, pasa a **3D** e preme **Importar LiDAR**. Verás as follas que a cobren.
 2. Descarga unha:
-   - **Xunta, 2015-2016.** Puntos xa clasificados en solo, vexetación e edificios, en follas de 2 × 2 km duns
-     170 MB. A ligazón leva directamente ao ficheiro.
-   - **CNIG, 3ª cobertura.** Voos de 2024 a 2026, con 5 puntos por m², en follas de 1 × 1 km. A ligazón leva
+   - **Xunta, 2015-2016.** Puntos xa clasificados en solo, vexetación e edificios, en follas de 2 × 2 km duns
+     170 MB. A ligazón leva directamente ao ficheiro.
+   - **CNIG, 3ª cobertura.** Voos de 2024 a 2026, con 5 puntos por m², en follas de 1 × 1 km. A ligazón leva
      á páxina do produto. Busca alí a zona no mapa e escolle o ficheiro que leve no nome os números da folla, como
      `622-4829`: son os quilómetros da súa esquina noroeste no fuso 29. Polo de agora, a clasificación de Galicia é
      a inicial, feita automaticamente.
 3. Solta o ficheiro na ventá, tal como o descargaches. Vale `.laz`, `.las` ou `.zip`, e podes soltar varios xuntos.
 
-Tamén podes soltar o [modelo do terreo de 50 cm do CNIG](https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt50cm)
-en GeoTIFF (`.tif`), que substitúe o de 2 m. Todo se le no teu dispositivo e non se envía a ningún sitio.
+Tamén podes soltar o [modelo do terreo de 50 cm do CNIG](https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt50cm)
+en GeoTIFF (`.tif`), que substitúe o de 2 m. Todo se le no teu dispositivo e non se envía a ningún sitio.
 
 <br clear="right">
 
 ## Abrir o programa a primeira vez
 
-O programa é gratuíto e non leva un certificado de pago, así que o sistema avisa unha vez.
+O programa é gratuíto e non leva un certificado de pago, así que o sistema avisa unha vez. Os nomes dos botóns van
+en castelán, que é como adoitan saír.
 
-| Sistema                       | Ficheiro                                                                                                             | Como abrilo                                                                                                                                                                               |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Windows** 10 e 11           | `Monte-windows-setup.exe`                                                                                            | Instálase só para o teu usuario, sen contrasinal de administrador. Se sae «Windows protexeu o teu PC», preme **Máis información** e despois **Executar de todas formas**.                 |
-| **Windows**, sen instalar     | `Monte-windows-portable.exe`                                                                                         | Ábrese directamente, tamén desde un USB. O aviso é o mesmo.                                                                                                                               |
-| **macOS**                     | `Monte-macos-arm64.dmg` (M1 ou posterior), `Monte-macos-x64.dmg` (Intel)                                             | Abre o `.dmg` e arrastra Monte a Aplicacións. Ábreo e pecha o aviso. Vai a **Axustes do Sistema → Privacidade e seguridade**, baixa ata o aviso sobre Monte e preme **Abrir igualmente**. |
-| **Ubuntu, Debian, Mint**      | `Monte-linux-x64.deb`                                                                                                | Co instalador de programas, ou `sudo apt install ./Monte-linux-x64.deb`.                                                                                                                  |
-| **Outro Linux**               | `Monte-linux-x64.AppImage`                                                                                           | `chmod +x Monte-linux-x64.AppImage` e dobre clic.                                                                                                                                         |
-| **Outro Linux**, sen AppImage | [`Monte-linux-x64.tar.gz`](https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.tar.gz) | Descomprime e executa `monte-galicia`.                                                                                                                                                    |
+| Sistema                       | Ficheiro                                                                                                             | Como abrilo                                                                                                                                                                                     |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Windows** 10 e 11           | `Monte-windows-setup.exe`                                                                                            | Instálase só para o teu usuario, sen contrasinal de administrador. Se sae o aviso azul de Windows («Windows protegió su PC»), preme **Más información** e despois **Ejecutar de todas formas**. |
+| **Windows**, sen instalar     | `Monte-windows-portable.exe`                                                                                         | Ábrese directamente, tamén desde un USB. O aviso é o mesmo.                                                                                                                                     |
+| **macOS**                     | `Monte-macos-arm64.dmg` (M1 ou posterior), `Monte-macos-x64.dmg` (Intel)                                             | Abre o `.dmg` e arrastra Monte a Aplicacións. Ábreo e pecha o aviso. Vai a **Ajustes del Sistema → Privacidad y seguridad**, baixa ata o aviso sobre Monte e preme **Abrir igualmente**.        |
+| **Ubuntu, Debian, Mint**      | `Monte-linux-x64.deb`                                                                                                | Co instalador de programas, ou `sudo apt install ./Monte-linux-x64.deb`.                                                                                                                        |
+| **Outro Linux**               | `Monte-linux-x64.AppImage`                                                                                           | `chmod +x Monte-linux-x64.AppImage` e dobre clic.                                                                                                                                               |
+| **Outro Linux**, sen AppImage | [`Monte-linux-x64.tar.gz`](https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.tar.gz) | Descomprime e executa `monte-galicia`.                                                                                                                                                          |
 
 Para actualizar, descarga a versión nova e instálaa enriba. Todas están en
 [Releases](https://github.com/JoelDin/monte-galicia/releases), con `SHA256SUMS` para comprobar as descargas.
@@ -167,7 +168,7 @@ Para actualizar, descarga a versión nova e instálaa enriba. Todas están en
   medida en liña recta.
 - **A superficie rexistrada e a calculada poden non coincidir.** A primeira é a que publica o Catastro; a segunda
   sae de medir o seu debuxo oficial.
-- **O relevo é o de 2009-2010**, cun dato cada 2 m. Se esa fonte falla, úsase o modelo de 5 m do IGN, que dá as
+- **O relevo é o de 2009-2010**, cun dato cada 2 m. Se esa fonte falla, úsase o modelo de 5 m do IGN, que dá as
   alturas en metros enteiros. Os movementos de terra posteriores non aparecen.
 - **A vexetación é unha estimación.** Sen LiDAR importado, sae das alturas de 2009-2010, que tamén contan os
   edificios. Desde entón puido haber cortas.
@@ -209,7 +210,7 @@ Todos os cálculos fanse en ETRS89 / UTM 29N (EPSG:25829), o sistema oficial en 
 | Dato                                         | Fonte                                              | Data dos datos                 |
 | -------------------------------------------- | -------------------------------------------------- | ------------------------------ |
 | Linde, superficie, cultivos e edificios      | Dirección General del Catastro                     | a actual de cada parcela       |
-| Relevo                                       | Xunta de Galicia, 2 m; de reserva, IGN, 5 m        | 2009-2010; a do IGN non consta |
+| Relevo                                       | Xunta de Galicia, 2 m; de reserva, IGN, 5 m        | 2009-2010; a do IGN non consta |
 | Altura da vexetación                         | Xunta de Galicia; ou o ficheiro LiDAR que importes | 2009-2010; a do ficheiro       |
 | Ortofoto e mapa topográfico                  | IGN                                                | a máis recente publicada       |
 | Sombreado do relevo                          | Xunta de Galicia                                   | 2015-2016                      |

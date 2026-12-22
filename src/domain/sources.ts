@@ -136,7 +136,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   },
   'xunta-mvmc': {
     owner: 'Xunta de Galicia, Consellería do Medio Rural',
-    name: 'Montes veciñais en man común (decembro 2025)',
+    name: 'Montes veciñais en man común (decembro de 2025)',
     attribution: 'copyright Xunta de Galicia',
     licence: 'Uso exclusivamente non comercial con cita da fonte',
     url: 'https://ovmediorural.xunta.gal/gl/consultas-publicas/montes-vecinais-en-man-comun',
