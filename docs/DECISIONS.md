@@ -22,10 +22,12 @@ Dates are the day the decision was taken. Every service was tested with real req
    classes. It is shown as an estimate with its date.
 7. **Roads: IGN "Redes de Transporte" (OGC API) first, OpenStreetMap/Overpass as fallback.** The public Overpass
    servers were saturated during testing; the IGN dataset is official and includes tracks and surface type.
-8. **Ferrado: 725 m² in Xove**, from the per-municipality table published by Edu.galiza; the same maximum is
-   quoted for Xove and Cervo by other sources.
-9. **Test plots.** No reference was supplied. None of the 25,827 rustic parcels of Xove in the Catastro ATOM file
-   (August 2026) has more than one part, so the irregular case uses a parcel whose centroid falls outside it,
-   and one with a hole; multi-part geometry is covered with unit tests and multi-parcel queries.
+8. **Ferrado: 725 m² in Xove**, the same in the two per-municipality tables consulted (Edu.galiza and fonte.es).
+   Each value records its source. Municipalities whose sources give several values depending on the parish have
+   no value rather than an arbitrary one.
+9. **Test plots.** No reference was supplied, so real parcels of Xove are used. `27025A02900001` is a true multi-part
+   parcel: the WFS returns one feature per part, all with the same reference, and `areaValue` belongs to a single
+   part. For those parcels the registered area is read from the attribute service instead. 24 references in Xove
+   are split this way.
 10. **Protected areas come from the EEA services** at run time. The Xunta shapefiles have no CORS and restrict
     use to non-commercial purposes.

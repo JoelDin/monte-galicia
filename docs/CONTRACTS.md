@@ -20,7 +20,7 @@ clipShare(plot: MultiPolygon, other: MultiPolygon): number    // share of plot c
 fetchParcel(ref14, signal?): Promise<Parcel>                  // ServiceError 'not-found' if it does not exist
 fetchAttributes(ref14, signal?): Promise<Sourced<ParcelAttributes>>
 fetchNeighbours(bbox: BBox, signal?): Promise<Parcel[]>       // respects the ~1 km² WFS limit by tiling, capped
-fetchBuildings(plot: MultiPolygon, signal?): Promise<Sourced<Building[]>>
+fetchBuildings(plot: MultiPolygon, signal?, ref14?): Promise<Sourced<Building[]>>
 findByPolygonParcel(m: Municipality, polygon: string, parcel: string, signal?): Promise<string>   // ref14
 findByPoint(p: XY, signal?): Promise<string>                  // ref14
 listMunicipalities(provinceCode: '15'|'27'|'32'|'36', signal?): Promise<Municipality[]>
@@ -29,7 +29,7 @@ sedeUrl(ref14): string                                        // Sede Electróni
 ferradoFor(municipality: string | null): FerradoValue | null
 // services/context/index.ts   (each returns its own Sourced so one outage does not affect the others)
 fetchSigpac(ref14, plot, signal?): Promise<Sourced<ContextItem[]>>
-fetchMvmc(plot, signal?)  fetchNatura(plot, signal?)  fetchProtected(plot, signal?)
+fetchMvmc(plot, signal?, base?)  fetchNatura(plot, signal?)  fetchProtected(plot, signal?)
 fetchFires(plot, signal?) fetchGeology(plot, signal?) fetchWater(plot, signal?)     // same return type
 ```
 
