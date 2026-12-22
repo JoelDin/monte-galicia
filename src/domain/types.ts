@@ -57,6 +57,8 @@ export interface Sourced<T> {
   /** ISO timestamp at which it was fetched. */
   fetchedAt?: string;
   status: 'ok' | 'missing' | 'error';
+  /** Why it failed, when status is 'error'. */
+  error?: ServiceErrorCode;
   /** True for model-based values that must be labelled as estimates. */
   estimate?: boolean;
   /** True when served from cache because the service failed. */
@@ -75,6 +77,8 @@ export interface Parcel {
   geometry: MultiPolygon;
   /** Registered area, m²: WFS areaValue, or the attribute service for multi-part parcels. */
   officialArea: number | null;
+  /** Present when the area does not come from the WFS. */
+  areaSource?: 'catastro-datos';
   /** beginLifespanVersion, ISO date. */
   validFrom: string | null;
   referencePoint: XY | null;
@@ -187,6 +191,8 @@ export interface TerrainMetrics {
   aspectShares: Record<Aspect, number>;
   /** Fraction (0..1) of plot cells with data. */
   coverage: number;
+  /** Distance between the samples used, metres. */
+  cell: number;
 }
 
 export interface ProfilePoint {

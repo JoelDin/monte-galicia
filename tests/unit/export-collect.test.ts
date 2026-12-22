@@ -13,7 +13,7 @@ vi.mock('../../src/services/context');
 vi.mock('../../src/access', () => ({ findAccess: () => Promise.reject(new Error('unexpected')) }));
 vi.mock('../../src/app/requests', () => {
   const missing = () => ({ load: () => Promise.reject(new ServiceError('not-found', 'xunta-mdt2')) });
-  return { terrainRequest: missing, heightClassesRequest: missing };
+  return { terrainFiguresRequest: missing, heightClassesRequest: missing };
 });
 
 let working = 0;

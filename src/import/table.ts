@@ -1,3 +1,4 @@
+import { useStore } from '../app/store';
 import type { RefcatErrorCode } from '../domain/types';
 import { parseRefcat, repairRefcat, splitRusticRef } from '../lib/refcat';
 import {
@@ -69,8 +70,12 @@ const cellText = (value: CellValue | undefined): string => {
   return String(value).trim();
 };
 
-const extraValue = (value: CellValue): string | number =>
-  typeof value === 'number' ? value : cellText(value);
+const YES_NO = { gl: ['Si', 'Non'], es: ['Sí', 'No'], en: ['Yes', 'No'] } as const;
+
+const extraValue = (value: CellValue): string | number => {
+  if (typeof value === 'boolean') return YES_NO[useStore.getState().lang][value ? 0 : 1];
+  return typeof value === 'number' ? value : cellText(value);
+};
 
 /** A, B... Z, AA, as the spreadsheet names a column without title. */
 export function columnLetter(index: number): string {

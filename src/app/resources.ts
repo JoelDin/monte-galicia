@@ -30,6 +30,10 @@ class Entry<T> {
 
   constructor(private readonly loader: (signal: AbortSignal) => Promise<T>) {}
 
+  get inUse(): boolean {
+    return this.listeners.size > 0;
+  }
+
   readonly get = (): Resource<T> => this.snapshot;
 
   readonly subscribe = (listener: () => void): (() => void) => {
@@ -75,9 +79,19 @@ class Entry<T> {
 
 const entries = new Map<string, Entry<unknown>>();
 
+/** Terrain models and orthophotos weigh several megabytes: only the last ones stay in memory. */
+const HEAVY = /^(?:terrain|heights|ortho):/;
+const HEAVY_KEPT = 4;
+
+function dropOldHeavy(): void {
+  const idle = [...entries].filter(([key, entry]) => HEAVY.test(key) && !entry.inUse);
+  for (const [key] of idle.slice(0, Math.max(0, idle.length - HEAVY_KEPT))) entries.delete(key);
+}
+
 export function resourceEntry<T>(request: ResourceRequest<T>): Entry<T> {
   let entry = entries.get(request.key) as Entry<T> | undefined;
   if (!entry) {
+    if (HEAVY.test(request.key)) dropOldHeavy();
     entry = new Entry(request.load);
     entries.set(request.key, entry as Entry<unknown>);
   }

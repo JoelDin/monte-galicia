@@ -33,7 +33,9 @@ export function MeasuresSection({ scope }: { scope: Scope }) {
   const calculated = scope.plots.reduce((sum, p) => sum + p.metrics.area, 0);
   const official = sumOrNull(scope.plots.map((p) => p.parcel.officialArea));
   const difference = official ? (calculated - official) / official : null;
-  const small = difference !== null && Math.abs(difference) < 0.01;
+  // The registered area has no decimals: on tiny plots the rounding alone is over 1 %.
+  const small =
+    difference !== null && (Math.abs(difference) < 0.01 || Math.abs(calculated - (official ?? 0)) <= 1);
   const first = scope.plots[0].parcel;
 
   return (
@@ -46,8 +48,8 @@ export function MeasuresSection({ scope }: { scope: Scope }) {
         />
       </DataList>
       <Provenance
-        source="catastro-wfs"
-        date={scope.plots.length === 1 ? first.validFrom : null}
+        source={first.areaSource ?? 'catastro-wfs'}
+        date={scope.plots.length === 1 && !first.areaSource ? first.validFrom : null}
         fetchedAt={first.fetchedAt}
         stale={scope.plots.some((p) => p.parcel.stale)}
       />

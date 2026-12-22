@@ -134,7 +134,7 @@ export function terrainMetrics(grid: TerrainGrid, plot: MultiPolygon): TerrainMe
       dominantAspect = a;
     }
   });
-  if (counts[8] > n / 2) dominantAspect = 'flat';
+  if (counts[8] > best) dominantAspect = 'flat';
 
   const slopeMean = slopeSum / n;
   return {
@@ -147,5 +147,6 @@ export function terrainMetrics(grid: TerrainGrid, plot: MultiPolygon): TerrainMe
     dominantAspect,
     aspectShares,
     coverage: Math.min(1, n / wanted),
+    cell: grid.cell,
   };
 }

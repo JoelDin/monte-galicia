@@ -3,9 +3,10 @@ import { addPlots } from '../../app/actions';
 import { failureCode, useResource, type FailureCode } from '../../app/resources';
 import type { Municipality } from '../../domain/types';
 import { useI18n } from '../../i18n';
-import { findByPolygonParcel, listMunicipalities } from '../../services/catastro';
+import { findByPolygonParcel, listMunicipalities, type FoundPlot } from '../../services/catastro';
 import { Icon } from '../common/Icon';
 import { Failure } from '../common/Status';
+import { titleCase } from '../panel/titleCase';
 import { MunicipalityCombobox } from './MunicipalityCombobox';
 
 const PROVINCES = [
@@ -26,6 +27,7 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
   const [chosen, setChosen] = useState<Municipality | null>(null);
   const [polygon, setPolygon] = useState('');
   const [parcel, setParcel] = useState('');
+  const [several, setSeveral] = useState<FoundPlot[]>([]);
   const [state, setState] = useState<'idle' | 'incomplete' | 'searching' | FailureCode>('idle');
 
   const municipalities = useResource({
@@ -36,14 +38,22 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
   const municipality =
     chosen ?? options.find((m) => m.provinceCode === XOVE.province && m.code === XOVE.code) ?? null;
 
+  const open = (ref14: string) => {
+    addPlots([ref14]);
+    setSeveral([]);
+    onDone?.();
+  };
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!municipality || !polygon || !parcel) return setState('incomplete');
     setState('searching');
+    setSeveral([]);
     try {
-      addPlots([await findByPolygonParcel(municipality, polygon, parcel)]);
+      const found = await findByPolygonParcel(municipality, polygon, parcel);
       setState('idle');
-      onDone?.();
+      if (found.length === 1) open(found[0].ref14);
+      else setSeveral(found);
     } catch (error) {
       setState(failureCode(error));
     }
@@ -104,6 +114,21 @@ export function PolygonParcelForm({ onDone }: { onDone?: () => void }) {
       <div className="form-feedback" aria-live="polite">
         {municipalities.status === 'error' && (
           <Failure code={municipalities.code} source="catastro-datos" onRetry={municipalities.retry} />
+        )}
+        {several.length > 0 && (
+          <div className="several-plots">
+            <p>{t('search.several', { n: several.length })}</p>
+            <ul>
+              {several.map(({ ref14, placeName }) => (
+                <li key={ref14}>
+                  <button type="button" className="link-button" onClick={() => open(ref14)}>
+                    <code>{ref14}</code>
+                    {placeName && <span>{titleCase(placeName)}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
         {state === 'incomplete' && <p className="field-error">{t('search.incomplete')}</p>}
         {state === 'not-found' && <p className="field-error">{t('search.polygonNotFound')}</p>}

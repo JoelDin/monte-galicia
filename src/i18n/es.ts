@@ -210,6 +210,13 @@ export const es: Dictionary = {
   'terrain.coverage': 'El modelo solo cubre el {share} de la parcela.',
   'terrain.resolution': 'Medido sobre un modelo del suelo, sin árboles, con un dato cada {cell} m.',
   'terrain.tooSpread': 'Las parcelas están muy alejadas entre sí. Elige una para ver su relieve.',
+  'search.several': 'Hay {n} parcelas con ese polígono y parcela, en zonas distintas. Elige la tuya:',
+  'profile.outside': 'El {share} de la línea queda fuera de la parcela.',
+  'plots.removed': 'Se ha quitado {ref}.',
+  'plots.undo': 'Deshacer',
+  'list.blocked':
+    'El navegador no deja guardar nada: al cerrar la página perderás la lista. Exporta un Excel para conservarla.',
+  'list.tooMany': 'Son demasiadas parcelas: como mucho, {n} de una vez.',
   'profile.title': 'Perfil del terreno',
   'profile.defaultAxis': 'Por la línea más larga de la parcela.',
   'profile.drawnAxis': 'Por la línea que has dibujado.',

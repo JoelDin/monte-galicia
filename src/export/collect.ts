@@ -1,4 +1,4 @@
-import { heightClassesRequest, terrainRequest } from '../app/requests';
+import { heightClassesRequest, terrainFiguresRequest } from '../app/requests';
 import { isTooSpread } from '../app/useTerrain';
 import { findAccess } from '../access';
 import { ServiceError } from '../domain/errors';
@@ -104,14 +104,15 @@ export async function collectReport(
   const terrain = () =>
     settle<TerrainMetrics>('xunta-mdt2', async () => {
       if (!terrainFile && spread) return { value: null, source: 'xunta-mdt2', date: null, status: 'missing' };
-      const grid = terrainFile ?? (await terrainRequest(ref14, plot).load(signal));
-      const value = terrainMetrics(grid, plot);
+      const { metrics, source, date, stale } = terrainFile
+        ? { ...terrainFile, metrics: terrainMetrics(terrainFile, plot) }
+        : await terrainFiguresRequest(ref14, plot).load(signal);
       return {
-        value,
-        source: grid.source,
-        date: grid.date,
-        status: value ? 'ok' : 'missing',
-        ...(grid.stale ? { stale: true } : {}),
+        value: metrics,
+        source,
+        date,
+        status: metrics ? 'ok' : 'missing',
+        ...(stale ? { stale: true } : {}),
       };
     });
 

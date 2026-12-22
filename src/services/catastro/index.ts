@@ -11,14 +11,16 @@ import type {
 } from '../../domain/types';
 import { bboxOf, interiorPoint, pointInMultiPolygon } from '../../lib/geometry';
 import { DAY, fetchJson, fetchText } from '../../lib/http';
+import { realProvince } from '../../lib/refcat';
 import { municipalityName } from '../ferrado';
 import {
   type DnpAnswer,
+  type FoundPlot,
   type Json,
   parseDnp,
   parseMunicipalities,
   refAtPoint,
-  refsOf,
+  plotsOf,
   toAttributes,
   validateDnp,
 } from './dnp';
@@ -53,8 +55,11 @@ export async function fetchParcel(ref14: string, signal?: AbortSignal): Promise<
   const r = await fetchText(url, { source: 'catastro-wfs', signal, validate: validateGml('catastro-wfs') });
   const parcel = parseParcels(r.data, r.fetchedAt).find((p) => p.ref14 === ref14);
   if (!parcel) throw new ServiceError('not-found', 'catastro-wfs');
-  const officialArea = parcel.officialArea ?? (await registeredArea(ref14, signal));
-  return { ...parcel, officialArea, ...(r.stale ? { stale: true } : {}) };
+  if (parcel.officialArea === null) {
+    const officialArea = await registeredArea(ref14, signal);
+    return { ...parcel, officialArea, areaSource: 'catastro-datos', ...(r.stale ? { stale: true } : {}) };
+  }
+  return { ...parcel, ...(r.stale ? { stale: true } : {}) };
 }
 
 /** Area of the whole parcel in the data service, for the multi-part ones. Null if it is not available. */
@@ -192,26 +197,27 @@ export function fetchAttributes(ref14: string, signal?: AbortSignal): Promise<So
   });
 }
 
+/** Usually one plot. After land consolidation several may share the numbers, each in its own zone. */
 export async function findByPolygonParcel(
   m: Municipality,
   polygon: string,
   parcel: string,
   signal?: AbortSignal,
-): Promise<string> {
+): Promise<FoundPlot[]> {
   const { data } = await fetchData(
     'COVCCallejeroCodigos.svc/json/Consulta_DNPPP_Codigos',
     {
-      CodigoProvincia: String(Number(m.provinceCode)),
+      CodigoProvincia: String(Number(realProvince(m.provinceCode))),
       CodigoMunicipio: String(Number(m.code)),
       CodigoMunicipioINE: '',
-      Poligono: polygon.trim(),
-      Parcela: parcel.trim(),
+      Poligono: String(Number(polygon)),
+      Parcela: String(Number(parcel)),
     },
     signal,
   );
-  const ref = refsOf(data)[0];
-  if (!ref) throw new ServiceError('not-found', 'catastro-datos');
-  return ref;
+  const plots = plotsOf(data);
+  if (plots.length === 0) throw new ServiceError('not-found', 'catastro-datos');
+  return plots;
 }
 
 export async function findByPoint([x, y]: XY, signal?: AbortSignal): Promise<string> {
@@ -240,6 +246,8 @@ export async function listMunicipalities(
     .map((m) => ({ ...m, name: municipalityName(m.name), province }))
     .sort((p, q) => p.name.localeCompare(q.name, 'gl'));
 }
+
+export type { FoundPlot };
 
 /** Official page of the parcel, with its non-protected data and certificates. */
 export function sedeUrl(ref14: string): string {

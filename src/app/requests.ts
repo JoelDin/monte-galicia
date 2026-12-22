@@ -1,4 +1,4 @@
-import type { BBox, MultiPolygon } from '../domain/types';
+import type { BBox, MultiPolygon, SourceId, TerrainMetrics } from '../domain/types';
 import { findAccess } from '../access';
 import { bboxOf, expandBBox } from '../lib/geometry';
 import { findLidarTiles } from '../lidar';
@@ -19,6 +19,9 @@ function request<T>(key: string, load: (signal: AbortSignal) => Promise<T>): Res
   return { key, load };
 }
 
+/** Cells of the model of the 3D scene. */
+const SCENE_CELLS = 1_200_000;
+
 /** Terrain is loaded once with the margin the 3D scene needs and shared with the data panel. */
 export function terrainBBox(plot: MultiPolygon): BBox {
   const [x0, y0, x1, y1] = bboxOf(plot);
@@ -33,7 +36,38 @@ export const buildingsRequest = (ref14: string, plot: MultiPolygon) =>
   request(`buildings:${ref14}`, (signal) => fetchBuildings(plot, signal, ref14));
 
 export const terrainRequest = (key: string, plot: MultiPolygon) =>
-  request(`terrain:${key}`, (signal) => loadTerrain(terrainBBox(plot), signal, { maxCells: 1_200_000 }));
+  request(`terrain:${key}`, (signal) => loadTerrain(terrainBBox(plot), signal, { maxCells: SCENE_CELLS }));
+
+export interface TerrainFigures {
+  /** Null when the model has no data on the plot. */
+  metrics: TerrainMetrics | null;
+  source: SourceId;
+  date: string | null;
+  stale: boolean;
+}
+
+/**
+ * Altitudes and slopes. The model of the 3D scene has a wide margin, so for large plots its cells are coarser and
+ * flatten the slopes. In that case the plot alone is asked for, with the cells of the original model.
+ */
+async function loadFigures(plot: MultiPolygon, signal: AbortSignal): Promise<TerrainFigures> {
+  let bbox = terrainBBox(plot);
+  let maxCells = SCENE_CELLS;
+  if (((bbox[2] - bbox[0]) / 2 + 2) * ((bbox[3] - bbox[1]) / 2 + 2) > SCENE_CELLS) {
+    bbox = expandBBox(bboxOf(plot), 10);
+    maxCells = 4_000_000;
+  }
+  const grid = await loadTerrain(bbox, signal, { maxCells });
+  return {
+    metrics: terrainMetrics(grid, plot),
+    source: grid.source,
+    date: grid.date,
+    stale: grid.stale ?? false,
+  };
+}
+
+export const terrainFiguresRequest = (key: string, plot: MultiPolygon) =>
+  request(`figures:${key}`, (signal) => loadFigures(plot, signal));
 
 export const heightClassesRequest = (key: string, plot: MultiPolygon) =>
   request(`heights:${key}`, (signal) => loadHeightClasses(expandBBox(bboxOf(plot), 10), signal));
@@ -87,9 +121,4 @@ async function withSlot<T>(task: () => Promise<T>): Promise<T> {
 
 /** Only the figures: the model itself is dropped, so a long list does not fill the memory. */
 export const terrainSummaryRequest = (ref14: string, plot: MultiPolygon) =>
-  request(`summary:${ref14}`, (signal) =>
-    withSlot(async () => {
-      const grid = await loadTerrain(terrainBBox(plot), signal, { maxCells: 1_200_000 });
-      return terrainMetrics(grid, plot);
-    }),
-  );
+  request(`summary:${ref14}`, (signal) => withSlot(async () => (await loadFigures(plot, signal)).metrics));

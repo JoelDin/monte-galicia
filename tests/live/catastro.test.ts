@@ -68,7 +68,12 @@ describe('Catastro, live', () => {
   it('finds a parcel by polygon and number', async () => {
     const xove = (await listMunicipalities('27')).find((m) => m.name === 'Xove');
     expect(xove).toEqual({ name: 'Xove', province: 'LUGO', provinceCode: '27', code: '025' });
-    expect(await findByPolygonParcel(xove!, '41', '6')).toBe('27025A04100006');
+    expect((await findByPolygonParcel(xove!, '41', '6')).map((p) => p.ref14)).toEqual(['27025A04100006']);
+    const pontevedra = await listMunicipalities('36');
+    const baiona = pontevedra.find((m) => m.name === 'Baiona')!;
+    expect((await findByPolygonParcel(baiona, '34', '5')).map((p) => p.ref14)).toEqual(['54003A03400005']);
+    const ribadeo = (await listMunicipalities('27')).find((m) => m.name === 'Ribadeo')!;
+    expect((await findByPolygonParcel(ribadeo, '3', '1')).length).toBeGreaterThan(1);
     await expect(findByPolygonParcel(xove!, '41', '9999')).rejects.toMatchObject({ code: 'not-found' });
   });
 

@@ -208,6 +208,13 @@ export const en: Dictionary = {
   'terrain.coverage': 'The model only covers {share} of the plot.',
   'terrain.resolution': 'Measured on a bare-ground model with one value every {cell} m.',
   'terrain.tooSpread': 'The plots are far from each other. Choose one to see its terrain.',
+  'search.several': '{n} plots share that polygon and parcel, in different zones. Choose yours:',
+  'profile.outside': '{share} of the line is outside the plot.',
+  'plots.removed': '{ref} was removed.',
+  'plots.undo': 'Undo',
+  'list.blocked':
+    'The browser does not allow saving anything: you will lose the list when you close the page. Export an Excel file to keep it.',
+  'list.tooMany': 'Too many plots: {n} at a time at most.',
   'profile.title': 'Elevation profile',
   'profile.defaultAxis': 'Along the longest line of the plot.',
   'profile.drawnAxis': 'Along the line you drew.',

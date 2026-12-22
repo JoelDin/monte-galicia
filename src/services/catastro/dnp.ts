@@ -54,7 +54,8 @@ export function validateDnp(body: ArrayBuffer): void {
   if (error === undefined) return;
   const message = str(get(error, 'des')) ?? '';
   throw new ServiceError(
-    /NO EXISTE|NO HAY/i.test(message) ? 'not-found' : 'bad-response',
+    // An unknown province is a mistake of the request, not a missing plot.
+    /NO EXISTE|NO HAY/i.test(message) && !/PROVINCIA/i.test(message) ? 'not-found' : 'bad-response',
     'catastro-datos',
     message,
   );
@@ -166,9 +167,21 @@ export function toAttributes(main: DnpAnswer, details: DnpAnswer[]): ParcelAttri
   };
 }
 
-/** References in a DNP answer (list or single unit). */
-export function refsOf(json: Json): string[] {
-  return [...new Set(parseDnp(json).units.map((u) => u.ref20.slice(0, 14)))];
+export interface FoundPlot {
+  ref14: string;
+  placeName: string | null;
+}
+
+/** Plots in a DNP answer (list or single unit). */
+export function plotsOf(json: Json): FoundPlot[] {
+  const plots = new Map<string, FoundPlot>();
+  for (const { ref20, location } of parseDnp(json).units) {
+    const ref14 = ref20.slice(0, 14);
+    const locs = get(location, 'locs');
+    const rural = get(locs, 'lors', 'lorus') ?? get(locs, 'lous', 'lorus');
+    if (!plots.has(ref14)) plots.set(ref14, { ref14, placeName: str(get(rural, 'npa')) });
+  }
+  return [...plots.values()];
 }
 
 /** Reference in a RCCOOR (coordinates) answer. */

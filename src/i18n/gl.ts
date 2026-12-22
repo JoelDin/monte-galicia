@@ -208,6 +208,13 @@ export const gl = {
   'terrain.coverage': 'O modelo só cobre o {share} da parcela.',
   'terrain.resolution': 'Medido sobre un modelo do solo, sen árbores, cun dato cada {cell}\u00a0m.',
   'terrain.tooSpread': 'As parcelas están moi afastadas entre si. Escolle unha para ver o seu relevo.',
+  'search.several': 'Hai {n} parcelas con ese polígono e parcela, en zonas distintas. Escolle a túa:',
+  'profile.outside': 'O {share} da liña queda fóra da parcela.',
+  'plots.removed': 'Quitouse {ref}.',
+  'plots.undo': 'Desfacer',
+  'list.blocked':
+    'O navegador non deixa gardar nada: ao pechar a páxina perderás a lista. Exporta un Excel para conservala.',
+  'list.tooMany': 'Son demasiadas parcelas: como moito, {n} dunha vez.',
   'profile.title': 'Perfil do terreo',
   'profile.defaultAxis': 'Pola liña máis longa da parcela.',
   'profile.drawnAxis': 'Pola liña que debuxaches.',

@@ -99,7 +99,6 @@ async function attempt(url: string, source: SourceId, timeoutMs: number): Promis
     throw new ServiceError(timedOut ? 'timeout' : 'network', source, String(e));
   }
   if (response.status === 429) throw new ServiceError('rate-limit', source);
-  if (response.status === 404) throw new ServiceError('not-found', source);
   throw new ServiceError('http', source, `${source}: HTTP ${response.status}`);
 }
 
@@ -123,7 +122,8 @@ async function download(url: string, o: DownloadOptions): Promise<Fetched<ArrayB
       return { data: body, fetchedAt: new Date(at).toISOString(), stale: false };
     } catch (e) {
       last = e;
-      // A definitive answer: neither retry nor show an old copy of something that no longer exists.
+      // The service itself said so (`validate`): neither retry nor show an old copy of something that no longer exists.
+      // An HTTP 404 is not that: it is a service that moved.
       if (e instanceof ServiceError && e.code === 'not-found') throw e;
     } finally {
       release(host);
@@ -161,7 +161,15 @@ export async function fetchText(url: string, options: FetchOptions): Promise<Fet
 }
 
 export async function fetchJson<T>(url: string, options: FetchOptions): Promise<Fetched<T>> {
-  const r = await fetchText(url, options);
+  const validate = (body: ArrayBuffer) => {
+    options.validate?.(body);
+    try {
+      JSON.parse(new TextDecoder().decode(body));
+    } catch {
+      throw new ServiceError('bad-response', options.source);
+    }
+  };
+  const r = await fetchText(url, { ...options, validate });
   try {
     return { ...r, data: JSON.parse(r.data) as T };
   } catch {

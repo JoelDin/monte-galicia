@@ -20,6 +20,7 @@ import { PrimaryAction } from '../panel/PrimaryAction';
 import { StartScreen } from '../search/StartScreen';
 import { BottomSheet } from './BottomSheet';
 import { LangSwitch } from './LangSwitch';
+import { UndoNotice } from './UndoNotice';
 import { ViewSwitch } from './ViewSwitch';
 
 /** three.js and the scene are only downloaded when someone opens the 3D view. */
@@ -117,6 +118,7 @@ export function Workspace() {
       <ImageDialog />
       <ListDialog />
       <DropTarget />
+      <UndoNotice />
     </div>
   );
 }

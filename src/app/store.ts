@@ -73,6 +73,8 @@ export interface AppState {
   rejected: RejectedRef[];
   /** The plots came from a link and are not the saved list, which stays as it was. */
   linked: boolean;
+  /** Last plot removed and its place, while it can be undone. */
+  removed: { ref14: string; at: number } | null;
   /** Plots ticked in the list view. None means all of them. */
   chosen: string[];
   /** ref14 of the plot on the panel, or ALL. */
@@ -98,6 +100,7 @@ export const INITIAL_STATE: AppState = {
   plots: [],
   rejected: [],
   linked: false,
+  removed: null,
   chosen: [],
   active: ALL,
   view: '2d',

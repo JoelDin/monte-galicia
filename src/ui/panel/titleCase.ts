@@ -17,13 +17,18 @@ export function titleCase(text: string): string {
     'as',
     'os',
   ]);
-  return text
-    .toLowerCase()
-    .split(/\s+/)
-    .map((word, i, words) =>
-      i > 0 && !words[i - 1].endsWith(',') && minor.has(word)
-        ? word
-        : word.replace(/^[('"]*\p{L}/u, (c) => c.toUpperCase()),
-    )
-    .join(' ');
+  return (
+    text
+      .trim()
+      // "REDONDELA, A": the article that the Catastro leaves for the end.
+      .replace(/^(.+?),\s*(A|O|AS|OS|LA|EL|LAS|LOS)$/i, '$2 $1')
+      .toLowerCase()
+      .split(/\s+/)
+      .map((word, i, words) =>
+        i > 0 && !words[i - 1].endsWith(',') && minor.has(word)
+          ? word
+          : word.replace(/^[('"]*\p{L}/u, (c) => c.toUpperCase()),
+      )
+      .join(' ')
+  );
 }

@@ -9,7 +9,7 @@ import {
   pointInMultiPolygon,
 } from '../../lib/geometry';
 import { DAY, type FetchOptions, fetchJson } from '../../lib/http';
-import { splitRusticRef } from '../../lib/refcat';
+import { realProvince, splitRusticRef } from '../../lib/refcat';
 import { sourced } from '../catastro/sourced';
 import {
   fromEsriRings,
@@ -70,8 +70,10 @@ export function fetchSigpac(ref14: string, plot: MultiPolygon, signal?: AbortSig
   return sourced('sigpac', async () => {
     const ref = splitRusticRef(ref14);
     if (!ref) return { value: null };
-    // Same province and municipality codes as the Catastro (they are not the INE ones).
-    const path = [ref.province, ref.municipality, 0, 0, ref.polygon, ref.parcel].map(Number).join('/');
+    // Same municipality codes as the Catastro (they are not the INE ones).
+    const path = [realProvince(ref.province), ref.municipality, 0, 0, ref.polygon, ref.parcel]
+      .map(Number)
+      .join('/');
     const [answer, names] = await Promise.all([
       getJson<Recinto[]>(
         `${SIGPAC}/servicioconsultassigpac/query/recinfoparc/${path}.json`,

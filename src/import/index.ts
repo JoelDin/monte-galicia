@@ -225,10 +225,18 @@ export async function importList(file: File, opts: ImportOptions = {}): Promise<
       if ('ref14' in answer) {
         const warning = wrong ? { code: 'resolved' as const, original: wrong.text } : null;
         plots.push({ ref14: answer.ref14, ...plot, warning });
-      } else if (wrong) rejected.push(answer.code === 'service' ? { ...wrong, code: 'service' } : wrong);
+        return;
+      }
+      const { userName, notes, extra } = plot;
+      const several = answer.candidates && {
+        candidates: answer.candidates,
+        data: { userName, notes, extra },
+      };
+      if (wrong)
+        rejected.push({ ...wrong, ...(answer.code === 'service' ? { code: 'service' } : {}), ...several });
       else {
         const text = `${location.municipality} ${location.polygon}/${location.parcel}`;
-        rejected.push({ row: plot.row, text, code: answer.code });
+        rejected.push({ row: plot.row, text, code: answer.code, ...several });
       }
     });
     throwIfAborted();

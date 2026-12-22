@@ -59,7 +59,7 @@ export function SourcedView<T>({ resource, source, loadingLabel, missing, childr
   if (resource.status !== 'ok') return <Loading label={loadingLabel} />;
   const sourced = resource.value;
   if (sourced.status === 'error')
-    return <Failure code="network" source={sourced.source} onRetry={resource.retry} />;
+    return <Failure code={sourced.error ?? 'network'} source={sourced.source} onRetry={resource.retry} />;
   return (
     <>
       {sourced.value === null || sourced.status === 'missing' ? (

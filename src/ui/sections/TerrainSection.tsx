@@ -1,9 +1,12 @@
 import { useMemo } from 'react';
 import { setTool } from '../../app/actions';
+import { terrainFiguresRequest, type TerrainFigures as Figures } from '../../app/requests';
+import { useResource } from '../../app/resources';
 import { useStore, type Scope } from '../../app/store';
 import { isTooSpread, useTerrain } from '../../app/useTerrain';
 import type { TerrainGrid } from '../../domain/types';
 import { useI18n } from '../../i18n';
+import { pointInMultiPolygon } from '../../lib/geometry';
 import { elevationProfile, longestProfileLine, terrainMetrics } from '../../services/terrain';
 import { DataList, DataRow } from '../common/DataList';
 import { Icon } from '../common/Icon';
@@ -12,10 +15,10 @@ import { Failure, Loading } from '../common/Status';
 import { AspectRose } from './AspectRose';
 import { ProfileChart } from './ProfileChart';
 
-function TerrainFigures({ grid, scope }: { grid: TerrainGrid; scope: Scope }) {
+function TerrainFigures({ figures }: { figures: Figures }) {
   const { t, f } = useI18n();
-  const metrics = useMemo(() => terrainMetrics(grid, scope.geometry), [grid, scope]);
-  const source = <Provenance source={grid.source} date={grid.date} stale={grid.stale} />;
+  const { metrics } = figures;
+  const source = <Provenance source={figures.source} date={figures.date} stale={figures.stale} />;
   if (!metrics) {
     return (
       <>
@@ -43,23 +46,45 @@ function TerrainFigures({ grid, scope }: { grid: TerrainGrid; scope: Scope }) {
         <p className="explain">{t('terrain.coverage', { share: f.percent(metrics.coverage) })}</p>
       )}
       <p className="explain">
-        {t('terrain.resolution', { cell: f.num(grid.nativeCell, grid.nativeCell < 1 ? 1 : 0) })}
+        {t('terrain.resolution', { cell: f.num(metrics.cell, metrics.cell < 1 ? 1 : 0) })}
       </p>
       {source}
     </>
   );
 }
 
-function Profile({ grid, scope }: { grid: TerrainGrid; scope: Scope }) {
+/** Figures of the plot: from the file the user imported, or from the web service at its own resolution. */
+function RemoteFigures({ scope }: { scope: Scope }) {
   const { t } = useI18n();
+  const figures = useResource(terrainFiguresRequest(scope.key, scope.geometry));
+  if (figures.status === 'error')
+    return <Failure code={figures.code} source="xunta-mdt2" onRetry={figures.retry} />;
+  if (figures.status !== 'ok') return <Loading label={t('terrain.loading')} />;
+  return <TerrainFigures figures={figures.value} />;
+}
+
+function ImportedFigures({ grid, scope }: { grid: TerrainGrid; scope: Scope }) {
+  const metrics = useMemo(() => terrainMetrics(grid, scope.geometry), [grid, scope]);
+  return (
+    <TerrainFigures figures={{ metrics, source: grid.source, date: grid.date, stale: grid.stale ?? false }} />
+  );
+}
+
+function Profile({ grid, scope }: { grid: TerrainGrid; scope: Scope }) {
+  const { t, f } = useI18n();
   const drawn = useStore((s) => s.profileLine);
   const drawing = useStore((s) => s.tool === 'profile');
   const line = useMemo(() => drawn ?? longestProfileLine(scope.geometry), [drawn, scope]);
   const points = useMemo(() => elevationProfile(grid, [...line]), [grid, line]);
+  const outside = useMemo(
+    () => points.filter((p) => !pointInMultiPolygon(p.xy, scope.geometry)).length / points.length,
+    [points, scope],
+  );
   return (
     <div className="profile">
       <h3>{t('profile.title')}</h3>
       <p className="hint">{drawn ? t('profile.drawnAxis') : t('profile.defaultAxis')}</p>
+      {outside > 0.03 && <p className="hint">{t('profile.outside', { share: f.percent(outside) })}</p>}
       <ProfileChart points={points} />
       <div className="button-row">
         <button type="button" className="button" aria-pressed={drawing} onClick={() => setTool('profile')}>
@@ -85,7 +110,11 @@ export function TerrainSection({ scope }: { scope: Scope }) {
   if (terrain.status !== 'ok') return <Loading label={t('terrain.loading')} />;
   return (
     <>
-      <TerrainFigures grid={terrain.value} scope={scope} />
+      {terrain.imported ? (
+        <ImportedFigures grid={terrain.value} scope={scope} />
+      ) : (
+        <RemoteFigures scope={scope} />
+      )}
       <Profile grid={terrain.value} scope={scope} />
     </>
   );

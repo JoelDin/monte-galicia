@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { importPlots } from '../../app/actions';
-import { useList } from '../../app/list';
+import { MAX_PLOTS, useList } from '../../app/list';
 import type { ImportedPlot, ImportResult, Rejection } from '../../import';
 import { useI18n } from '../../i18n';
 import { closeListJob } from './listJob';
@@ -123,6 +123,7 @@ export function ListReview({ file, result }: { file: string; result: ImportResul
   });
   const plots = [...result.plots, ...accepted];
   const fixed = result.plots.filter((p) => p.warning);
+  const tooMany = plots.length > MAX_PLOTS;
   const savedCount = useList((s) => s.saved.length);
   const [replace, setReplace] = useState(false);
 
@@ -162,6 +163,11 @@ export function ListReview({ file, result }: { file: string; result: ImportResul
           ))}
         </fieldset>
       )}
+      {tooMany && (
+        <p className="field-error" role="alert">
+          {t('list.tooMany', { n: MAX_PLOTS })}
+        </p>
+      )}
       <div className="button-row">
         <button type="button" className="button" onClick={closeListJob}>
           {t('action.cancel')}
@@ -169,7 +175,7 @@ export function ListReview({ file, result }: { file: string; result: ImportResul
         <button
           type="submit"
           className={`button ${replace ? 'danger' : 'primary'}`}
-          disabled={plots.length === 0}
+          disabled={plots.length === 0 || tooMany}
         >
           {plots.length === 1 ? t('file.confirmOne') : t('file.confirm', { n: plots.length })}
         </button>

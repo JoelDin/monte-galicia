@@ -10,11 +10,16 @@ export interface PlotNote {
 
 export type Extra = Record<string, string | number>;
 
+/** More plots than anyone owns: beyond this it is a mistake, and too many requests for the public services. */
+export const MAX_PLOTS = 500;
+
 interface ListState {
   /** ref14 of the saved plots, in the order they were added. */
   saved: string[];
   /** Kept when a plot leaves the list, so its name is still there if it comes back. */
   notes: Record<string, PlotNote>;
+  /** The browser refuses to store anything: the list will not survive a reload. */
+  blocked: boolean;
 }
 
 const LIST_KEY = 'monte.list';
@@ -31,8 +36,9 @@ function readJson(key: string): unknown {
 function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    if (useList.getState().blocked) useList.setState({ blocked: false });
   } catch {
-    // Storage blocked: the list lasts until the page is closed.
+    useList.setState({ blocked: true });
   }
 }
 
@@ -61,7 +67,7 @@ function readNotes(): Record<string, PlotNote> {
 
 function readList(): ListState {
   const saved = readJson(LIST_KEY);
-  return { saved: Array.isArray(saved) ? saved.filter(isRef) : [], notes: readNotes() };
+  return { saved: Array.isArray(saved) ? saved.filter(isRef) : [], notes: readNotes(), blocked: false };
 }
 
 export const useList = create<ListState>()(readList);
@@ -79,6 +85,12 @@ export function saveToList(refs: string[]): void {
 
 export function dropFromList(refs: string[]): void {
   save(useList.getState().saved.filter((r) => !refs.includes(r)));
+}
+
+/** Puts a plot back where it was. */
+export function restoreToList(ref14: string, at: number): void {
+  const { saved } = useList.getState();
+  if (!saved.includes(ref14)) save(saved.toSpliced(at, 0, ref14));
 }
 
 /** Without the empty fields; null if nothing is left. */
@@ -121,9 +133,12 @@ export const nameOf = (notes: Record<string, PlotNote>, ref14: string): string |
   notes[ref14]?.name?.trim() || null;
 
 /** Another tab of the app may change the list. */
-export function watchList(): () => void {
+export function watchList(onChange: () => void): () => void {
   const onStorage = (event: StorageEvent) => {
-    if (event.key === LIST_KEY || event.key === NOTES_KEY || event.key === null) useList.setState(readList());
+    if (event.key === LIST_KEY || event.key === NOTES_KEY || event.key === null) {
+      useList.setState(readList());
+      onChange();
+    }
   };
   window.addEventListener('storage', onStorage);
   return () => window.removeEventListener('storage', onStorage);

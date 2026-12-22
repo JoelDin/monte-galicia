@@ -26,6 +26,7 @@ export async function sourced<T>(source: SourceId, run: () => Promise<Answer<T>>
     if (e instanceof ServiceError && e.code === 'not-found') {
       return { value: null, source, date: null, status: 'missing' };
     }
-    return { value: null, source, date: null, status: 'error' };
+    const error = e instanceof ServiceError ? e.code : 'bad-response';
+    return { value: null, source, date: null, status: 'error', error };
   }
 }

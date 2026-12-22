@@ -62,7 +62,8 @@ function applyUrl(opening: boolean): void {
   const { saved } = useList.getState();
   if (url.savedList || (opening && url.refs.length === 0)) url.refs = saved;
   const same = url.refs.length === saved.length && url.refs.every((r) => saved.includes(r));
-  const linked = url.refs.length > 0 && saved.length > 0 && !same;
+  // Going back to an address never writes: the user may have just removed those plots.
+  const linked = url.refs.length > 0 && !same && (saved.length > 0 || !opening);
   if (!linked) saveToList(url.refs);
   const lang = url.lang ?? useStore.getState().lang;
   setPlots(url.refs);
@@ -85,7 +86,10 @@ export function startUrlSync(): () => void {
   };
   window.addEventListener('popstate', onPop);
 
-  const stopWatching = watchList();
+  const stopWatching = watchList(() => {
+    const { plots, linked } = useStore.getState();
+    if (!linked && plots.length > 0) setPlots(useList.getState().saved);
+  });
 
   const unsubscribe = useStore.subscribe((state, previous) => {
     if (state.lang !== previous.lang) {

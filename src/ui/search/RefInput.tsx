@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { addPlots } from '../../app/actions';
+import { MAX_PLOTS } from '../../app/list';
 import { useStore, type RejectedRef } from '../../app/store';
 import { useI18n } from '../../i18n';
 import { parseRefcatList } from '../../lib/refcat';
@@ -19,6 +20,7 @@ export function RefInput({ autoFocus = false, onDone }: Props) {
   const [text, setText] = useState('');
   const [invalid, setInvalid] = useState<RejectedRef[]>([]);
   const [empty, setEmpty] = useState(false);
+  const [tooMany, setTooMany] = useState(false);
 
   const submit = (event?: FormEvent) => {
     event?.preventDefault();
@@ -26,6 +28,8 @@ export function RefInput({ autoFocus = false, onDone }: Props) {
     const wrong = results.filter((r): r is RejectedRef => !r.ok);
     const refs = results.flatMap((r) => (r.ok ? [r.ref14] : []));
     setEmpty(results.length === 0);
+    setTooMany(refs.length > MAX_PLOTS);
+    if (refs.length > MAX_PLOTS) return;
     if (refs.length === 0) return setInvalid(wrong);
     // This form may disappear with the first plot, so the panel shows what could not be read.
     addPlots(refs);
@@ -42,7 +46,7 @@ export function RefInput({ autoFocus = false, onDone }: Props) {
     }
   };
 
-  const hasError = invalid.length > 0 || empty;
+  const hasError = invalid.length > 0 || empty || tooMany;
   return (
     <form className="ref-form" onSubmit={submit} noValidate>
       <label htmlFor={id}>{t('search.refLabel')}</label>
@@ -55,6 +59,7 @@ export function RefInput({ autoFocus = false, onDone }: Props) {
           onChange={(e) => {
             setText(e.target.value);
             setEmpty(false);
+            setTooMany(false);
           }}
           onKeyDown={onKeyDown}
           placeholder="27025A05600002"
@@ -76,6 +81,7 @@ export function RefInput({ autoFocus = false, onDone }: Props) {
       <ListFileButton className="link-button file-load" />
       <ul id={`${id}-errors`} className="field-errors" aria-live="polite">
         {empty && <li>{t('refcat.empty')}</li>}
+        {tooMany && <li>{t('list.tooMany', { n: MAX_PLOTS })}</li>}
         {invalid.map((r) => (
           <li key={r.input}>
             <RejectedText rejected={r} />

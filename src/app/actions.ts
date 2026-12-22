@@ -1,6 +1,6 @@
 import { plotMetrics } from '../lib/geometry';
 import { fetchParcel } from '../services/catastro';
-import { dropFromList, mergeNotes, resetList, saveToList, useList } from './list';
+import { dropFromList, mergeNotes, resetList, restoreToList, saveToList, useList } from './list';
 import { rememberRecent } from './recents';
 import type { ImportedPlot } from '../import';
 import { failureCode, forgetResources } from './resources';
@@ -50,6 +50,7 @@ export function setPlots(refs: string[]): void {
     ...SELECTION_RESET,
     chosen: s.chosen.filter((r) => wanted.includes(r)),
     rejected: [],
+    removed: null,
     ...(wanted.length === 0 ? { view: '2d' as const, cloud: null, terrainFile: null } : {}),
   }));
   for (const ref14 of added) void loadPlot(ref14);
@@ -59,8 +60,8 @@ const currentRefs = () => useStore.getState().plots.map((p) => p.ref14);
 
 /** Adds plots to the list and shows them. From the start screen, the saved list opens with them. */
 export function addPlots(refs: string[]): void {
-  const shown = currentRefs();
-  const before = shown.length > 0 ? shown : useList.getState().saved;
+  // The saved list, and not the plots on screen: another tab may have changed it.
+  const before = useStore.getState().linked ? currentRefs() : useList.getState().saved;
   if (!useStore.getState().linked) saveToList([...before, ...refs]);
   setPlots([...before, ...refs]);
   const added = [...new Set(refs)].filter((r) => !before.includes(r));
@@ -70,8 +71,17 @@ export function addPlots(refs: string[]): void {
 }
 
 export function removePlot(ref14: string): void {
+  const at = currentRefs().indexOf(ref14);
   if (!useStore.getState().linked) dropFromList([ref14]);
   setPlots(currentRefs().filter((r) => r !== ref14));
+  useStore.setState({ removed: { ref14, at } });
+}
+
+export function undoRemove(): void {
+  const { removed, linked } = useStore.getState();
+  if (!removed) return;
+  if (!linked) restoreToList(removed.ref14, removed.at);
+  setPlots(currentRefs().toSpliced(removed.at, 0, removed.ref14));
 }
 
 /** Empties the list for good. Names and notes stay in case a plot comes back. */

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useList } from '../../app/list';
 import { useStore } from '../../app/store';
 import { useI18n } from '../../i18n';
 import { MOBILE, useMediaQuery } from '../common/useMediaQuery';
@@ -23,6 +24,7 @@ export function ListView() {
   const chosen = useStore((s) => s.chosen);
   const linked = useStore((s) => s.linked);
   const rejected = useStore((s) => s.rejected);
+  const blocked = useList((s) => s.blocked);
   const [adding, setAdding] = useState(false);
   const [sort, setSort] = useState<Sort | null>(null);
   const [seen, markSeen] = useSeen();
@@ -75,7 +77,13 @@ export function ListView() {
         <View rows={sorted} totals={totals} sort={sort} onSort={setSort} />
       </SeenContext>
       <footer className="list-foot">
-        <p className="hint">{t('list.localOnly')}</p>
+        {blocked ? (
+          <p className="failure" role="alert">
+            {t('list.blocked')}
+          </p>
+        ) : (
+          <p className="hint">{t('list.localOnly')}</p>
+        )}
         {!linked && <EmptyList />}
       </footer>
     </main>

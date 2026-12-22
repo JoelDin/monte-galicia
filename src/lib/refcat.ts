@@ -111,3 +111,9 @@ export function repairRefcat(input: string): string[] {
   });
   return [...new Set(plots)];
 }
+
+/**
+ * Vigo has its own Catastro office: references of Vigo, Baiona, Gondomar and Nigrán start with 54, but the services
+ * that search by province, SIGPAC included, only know Pontevedra (36).
+ */
+export const realProvince = (code: string): string => (code === '54' ? '36' : code);

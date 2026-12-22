@@ -33,5 +33,10 @@ export function contextText(
         : t('context.water.near', { distance: f.distance(metres) });
     return { title: item.title || t('context.noTitle.water'), detail: near };
   }
+  if (item.kind === 'fire') {
+    const hectares = Number.parseFloat(item.detail ?? '');
+    const detail = Number.isNaN(hectares) ? null : f.unit(hectares, 0, 'ha');
+    return { title: item.title || t('context.noTitle.other'), detail };
+  }
   return { title: item.title || t('context.noTitle.other'), detail: item.detail };
 }

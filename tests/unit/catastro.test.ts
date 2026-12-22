@@ -200,12 +200,18 @@ describe('searches', () => {
 
   it('finds by polygon and parcel', async () => {
     answer = () => 'dnppp-list.json';
-    expect(await findByPolygonParcel(xove, '41', ' 6 ')).toBe('27025A04100006');
+    expect((await findByPolygonParcel(xove, '41', ' 6 ')).map((p) => p.ref14)).toEqual(['27025A04100006']);
     expect(requests[0]).toContain(
       'CodigoProvincia=27&CodigoMunicipio=25&CodigoMunicipioINE=&Poligono=41&Parcela=6',
     );
     answer = () => 'dnppp-not-found.json';
     await expect(findByPolygonParcel(xove, '41', '9999')).rejects.toMatchObject({ code: 'not-found' });
+  });
+
+  it('asks for Pontevedra in the towns of the Vigo office', async () => {
+    answer = () => 'dnppp-list.json';
+    await findByPolygonParcel({ ...xove, name: 'Baiona', provinceCode: '54', code: '003' }, '34', '5');
+    expect(requests[0]).toContain('CodigoProvincia=36&CodigoMunicipio=3&');
   });
 
   it('finds by point', async () => {
