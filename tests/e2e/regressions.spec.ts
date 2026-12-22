@@ -1,0 +1,42 @@
+import type { MonteWindow } from '../helpers/app';
+import { LARGE, HOLED, SMALL } from '../helpers/app';
+import { expect, test } from '../helpers/test';
+
+const saved = () => JSON.parse(localStorage.getItem('monte.list') ?? '[]') as string[];
+
+test('plots many kilometres apart have no common relief, but each one has its own', async ({ app, page }) => {
+  await app.open({ refs: [SMALL, LARGE], view: '3d', debug: true });
+  await expect(page.getByText('As parcelas están moi afastadas').first()).toBeVisible();
+  await expect(page.locator('canvas.scene-canvas')).toHaveCount(0);
+  const drawn = (ref: string) =>
+    page.waitForFunction(
+      (ref14) => ((window as unknown as MonteWindow).__monte.scene?.boundaryVertices(ref14).length ?? 0) > 0,
+      ref,
+    );
+  await page.getByRole('button', { name: new RegExp(`^${SMALL}`) }).click();
+  await drawn(SMALL);
+  // Back to all of them and again to one: the engine follows its canvas.
+  await page.getByRole('button', { name: /^As 2 xuntas/ }).click();
+  await expect(page.locator('canvas.scene-canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: new RegExp(`^${SMALL}`) }).click();
+  await drawn(SMALL);
+});
+
+test('a removed plot can come back, but not on its own', async ({ app, net, page }) => {
+  net.down(/Mdt2_PNOA09_10|wcs-inspire/);
+  await app.open({ refs: [HOLED, SMALL], view: 'list' });
+  await expect(page.getByRole('row')).toHaveCount(4);
+  const remove = page
+    .getByRole('row')
+    .filter({ hasText: HOLED })
+    .getByRole('button', { name: /^Quitar/ });
+  await remove.click();
+  expect(await page.evaluate(saved)).toEqual([SMALL]);
+  await page.getByRole('button', { name: 'Desfacer' }).click();
+  expect(await page.evaluate(saved)).toEqual([HOLED, SMALL]);
+
+  await remove.click();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Parcelas da ligazón');
+  expect(await page.evaluate(saved)).toEqual([SMALL]);
+});

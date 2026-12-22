@@ -1,0 +1,317 @@
+{
+  "https://api-features.idee.es/collections/roadlink/items?f=json&bbox=-7.4873,43.69,-7.473,43.7081&limit=1000": {
+    "file": "items-30810bcb.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/roadlink/items?f=json&bbox=-7.503,43.5831,-7.4746,43.6092&limit=1000": {
+    "file": "items-8149e317.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/roadlink/items?f=json&bbox=-7.5184,43.7146,-7.5102,43.7207&limit=1000": {
+    "file": "items-a3ef145d.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/roadlink/items?f=json&bbox=-7.5334,43.7227,-7.5249,43.7292&limit=1000": {
+    "file": "items-f612242a.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/roadlink/items?f=json&bbox=-7.5609,43.6643,-7.5434,43.6756&limit=1000": {
+    "file": "items-bdd9f846.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/watercourselink/items?f=json&limit=1000&bbox=-7.48465,43.69195,-7.47568,43.70608": {
+    "file": "items-0298985f.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/watercourselink/items?f=json&limit=1000&bbox=-7.51568,43.71663,-7.51288,43.71874": {
+    "file": "items-b4113c0e.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://api-features.idee.es/collections/watercourselink/items?f=json&limit=1000&bbox=-7.53070,43.72468,-7.52753,43.72722": {
+    "file": "items-e1ae0ae2.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDA_Dyna_WM/MapServer/4/query?geometry=618444,4842448,618494,4842525&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=siteName,nationalId,designationTypeCode,legalFoundationDate&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "query-50c29fe6.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDA_Dyna_WM/MapServer/4/query?geometry=619670,4841575,619691,4841605&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=siteName,nationalId,designationTypeCode,legalFoundationDate&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "query-143cd37e.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDA_Dyna_WM/MapServer/4/query?geometry=622219,4838888,622714,4840245&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=siteName,nationalId,designationTypeCode,legalFoundationDate&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "query-39c88f60.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/2/query?geometry=618444,4842448,618494,4842525&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=SITECODE,SITENAME,SITETYPE,RELEASE_DATE&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "query-dab4b1d4.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/2/query?geometry=619670,4841575,619691,4841605&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=SITECODE,SITENAME,SITETYPE,RELEASE_DATE&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "query-0f228bd6.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/2/query?geometry=622219,4838888,622714,4840245&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=SITECODE,SITENAME,SITETYPE,RELEASE_DATE&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "query-827400db.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Cendes/Mallas/MapServer/69/query?geometry=619669.58%2C4841574.86%2C619691.19%2C4841605.36&geometryType=esriGeometryEnvelope&inSR=25829&outSR=25829&spatialRel=esriSpatialRelIntersects&outFields=HOJA%2CARQUIVO_CENDES%2CPERMALINK&returnGeometry=true&f=json": {
+    "file": "query-b107a2cc.gz",
+    "type": "application/json;charset=UTF-8",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Elevacions/AlturaObxectos_PNOA09_10/MapServer/export?bbox=618433,4842437,618504,4842536&bboxSR=25829&imageSR=25829&size=71,99&format=png&transparent=false&f=image": {
+    "file": "export-61096aab.gz",
+    "type": "image/png",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Elevacions/AlturaObxectos_PNOA09_10/MapServer/export?bbox=619659,4841564,619702,4841616&bboxSR=25829&imageSR=25829&size=43,52&format=png&transparent=false&f=image": {
+    "file": "export-a23ef3cd.gz",
+    "type": "image/png",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Elevacions/AlturaObxectos_PNOA09_10/MapServer/export?bbox=622209,4838878,622724,4839231&bboxSR=25829&imageSR=25829&size=515,353&format=png&transparent=false&f=image": {
+    "file": "export-8bf60387.gz",
+    "type": "image/png",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Elevacions/AlturaObxectos_PNOA09_10/MapServer/export?bbox=622209,4839231,622724,4840255&bboxSR=25829&imageSR=25829&size=515,1024&format=png&transparent=false&f=image": {
+    "file": "export-d621ce6a.gz",
+    "type": "image/png",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Elevacions/Mdt2_PNOA09_10/ImageServer/exportImage?bbox=618302,4842306,618636,4842668&bboxSR=25829&imageSR=25829&size=167,181&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&f=image": {
+    "file": "exportimage-81729016.gz",
+    "type": "image/tiff",
+    "status": 200
+  },
+  "https://ideg.xunta.gal/servizos/rest/services/Elevacions/Mdt2_PNOA09_10/ImageServer/exportImage?bbox=619528,4841432,619834,4841748&bboxSR=25829&imageSR=25829&size=153,158&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&f=image": {
+    "file": "exportimage-ce87e6fc.gz",
+    "type": "image/tiff",
+    "status": 200
+  },
+  "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_Geode_50/MapServer/identify?geometry=618444,4842448,618494,4842525&geometryType=esriGeometryEnvelope&sr=25829&mapExtent=618444,4842448,618494,4842525&layers=all:8&tolerance=0&imageDisplay=1000,1000,96&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "identify-02f640c6.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_Geode_50/MapServer/identify?geometry=619670,4841575,619691,4841605&geometryType=esriGeometryEnvelope&sr=25829&mapExtent=619670,4841575,619691,4841605&layers=all:8&tolerance=0&imageDisplay=1000,1000,96&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "identify-1673bda8.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_Geode_50/MapServer/identify?geometry=622219,4838888,622714,4840245&geometryType=esriGeometryEnvelope&sr=25829&mapExtent=622219,4838888,622714,4840245&layers=all:8&tolerance=0&imageDisplay=1000,1000,96&returnGeometry=true&geometryPrecision=1&maxAllowableOffset=1&f=json": {
+    "file": "identify-9ad42c6c.gz",
+    "type": "application/json; charset=UTF-8",
+    "status": 200
+  },
+  "https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=2.0.0&request=GetFeature&typenames=ms:modis.ba.poly&srsname=EPSG:4326&bbox=43.69287,-7.48338,43.70516,-7.47694,urn:ogc:def:crs:EPSG::4326&outputFormat=geojson": {
+    "file": "effis-ac49597d.gz",
+    "type": "application/json; subtype=geojson",
+    "status": 200
+  },
+  "https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=2.0.0&request=GetFeature&typenames=ms:modis.ba.poly&srsname=EPSG:4326&bbox=43.71755,-7.51442,43.71782,-7.51414,urn:ogc:def:crs:EPSG::4326&outputFormat=geojson": {
+    "file": "effis-8a3a0018.gz",
+    "type": "application/json; subtype=geojson",
+    "status": 200
+  },
+  "https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=2.0.0&request=GetFeature&typenames=ms:modis.ba.poly&srsname=EPSG:4326&bbox=43.72560,-7.52944,43.72630,-7.52880,urn:ogc:def:crs:EPSG::4326&outputFormat=geojson": {
+    "file": "effis-fce35f52.gz",
+    "type": "application/json; subtype=geojson",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetBuildingByParcel&REFCAT=27025A00100155": {
+    "file": "wfsbu-aspx-020afc26.gz",
+    "type": "application/x-unknown; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetBuildingByParcel&REFCAT=27025A00400386": {
+    "file": "wfsbu-aspx-33d0912c.gz",
+    "type": "application/x-unknown; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetBuildingByParcel&REFCAT=27025A02900001": {
+    "file": "wfsbu-aspx-fc97af90.gz",
+    "type": "application/x-unknown; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetBuildingByParcel&REFCAT=27025A04100006": {
+    "file": "wfsbu-aspx-29e61412.gz",
+    "type": "application/x-unknown; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetBuildingByParcel&REFCAT=27025A05600002": {
+    "file": "wfsbu-aspx-011f928f.gz",
+    "type": "application/x-unknown; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetParcel&REFCAT=27025A00100155": {
+    "file": "wfscp-aspx-b5899b6b.gz",
+    "type": "text/xml; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetParcel&REFCAT=27025A00400386": {
+    "file": "wfscp-aspx-5a2447ca.gz",
+    "type": "text/xml; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetParcel&REFCAT=27025A02900001": {
+    "file": "wfscp-aspx-ffa91486.gz",
+    "type": "text/xml; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetParcel&REFCAT=27025A04100006": {
+    "file": "wfscp-aspx-809d989f.gz",
+    "type": "text/xml; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetParcel&REFCAT=27025A05600002": {
+    "file": "wfscp-aspx-b4a32e08.gz",
+    "type": "text/xml; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=WFS&version=2.0.0&request=GetFeature&SRSNAME=EPSG:25829&STOREDQUERIE_ID=GetParcel&REFCAT=27025A99900999": {
+    "file": "wfscp-aspx-6c7e3b79.gz",
+    "type": "text/xml; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A00100155": {
+    "file": "consulta_dnprc-8dec1be6.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A001001550000JA": {
+    "file": "consulta_dnprc-a3627e0a.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A001001550001KS": {
+    "file": "consulta_dnprc-ef30a13e.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A00400386": {
+    "file": "consulta_dnprc-5af6f807.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A02900001": {
+    "file": "consulta_dnprc-78c17b3e.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A029000010000JO": {
+    "file": "consulta_dnprc-77b8ba81.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A029000010001KP": {
+    "file": "consulta_dnprc-d454615f.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A04100006": {
+    "file": "consulta_dnprc-784bfb62.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A041000060000JY": {
+    "file": "consulta_dnprc-2cf03571.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A041000060001KU": {
+    "file": "consulta_dnprc-614ead00.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC?RefCat=27025A05600002": {
+    "file": "consulta_dnprc-ac92e2e3.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/ObtenerMunicipios?Provincia=A%20CORU%C3%91A&Municipio=": {
+    "file": "obtenermunicipios-899d1231.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/ObtenerMunicipios?Provincia=LUGO&Municipio=": {
+    "file": "obtenermunicipios-d31407a0.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/ObtenerMunicipios?Provincia=OURENSE&Municipio=": {
+    "file": "obtenermunicipios-29f65886.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/ObtenerMunicipios?Provincia=PONTEVEDRA&Municipio=": {
+    "file": "obtenermunicipios-c3348085.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejeroCodigos.svc/json/Consulta_DNPPP_Codigos?CodigoProvincia=27&CodigoMunicipio=25&CodigoMunicipioINE=&Poligono=1&Parcela=155": {
+    "file": "consulta_dnppp_codigos-c96882fa.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejeroCodigos.svc/json/Consulta_DNPPP_Codigos?CodigoProvincia=27&CodigoMunicipio=25&CodigoMunicipioINE=&Poligono=4&Parcela=386": {
+    "file": "consulta_dnppp_codigos-cadd50a2.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejeroCodigos.svc/json/Consulta_DNPPP_Codigos?CodigoProvincia=27&CodigoMunicipio=25&CodigoMunicipioINE=&Poligono=999&Parcela=999": {
+    "file": "consulta_dnppp_codigos-7b9db4dc.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json/Consulta_RCCOOR?SRS=EPSG%3A25829&CoorX=619685&CoorY=4841595": {
+    "file": "consulta_rccoor-89d6b3af.gz",
+    "type": "application/json; charset=utf-8",
+    "status": 200
+  },
+  "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=CP.CadastralParcel&STYLES=CP.CadastralParcel.BoundariesOnly&FORMAT=image/png&TRANSPARENT=TRUE&CRS=EPSG:25829&BBOX=619552,4841462,619808,4841718&WIDTH=256&HEIGHT=256": {
+    "file": "spadgcwms-aspx-7b7a2496.gz",
+    "type": "image/png",
+    "status": 200
+  },
+  "https://sigpac-hubcloud.es/codigossigpac/cod_uso_sigpac.json": {
+    "file": "cod_uso_sigpac-json-dbf2fa7b.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://sigpac-hubcloud.es/servicioconsultassigpac/query/recinfoparc/27/25/0/0/1/155.json": {
+    "file": "155-json-eade77eb.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://sigpac-hubcloud.es/servicioconsultassigpac/query/recinfoparc/27/25/0/0/29/1.json": {
+    "file": "1-json-59450b50.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://sigpac-hubcloud.es/servicioconsultassigpac/query/recinfoparc/27/25/0/0/4/386.json": {
+    "file": "386-json-01a8b747.gz",
+    "type": "application/json",
+    "status": 200
+  },
+  "https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX=17&TILEROW=47802&TILECOL=62800": {
+    "file": "pnoa-ma-a91673f1.gz",
+    "type": "image/jpeg",
+    "status": 200
+  }
+}
