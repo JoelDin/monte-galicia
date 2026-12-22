@@ -91,7 +91,7 @@ directionsUrl(p: XY): string      // https://www.google.com/maps/dir/?api=1&dest
 placeUrl(p: XY): string           // https://www.google.com/maps/search/?api=1&query=lat,lon
 qrSvg(text: string): Promise<string>
 toGpx(d: ExportData): string; toKml(d: ExportData): string; toGeoJson(d: ExportData): string
-interface ExportData { plots: { ref14: string; geometry: MultiPolygon; name: string }[]; access: AccessPoint | null; central: XY | null; generatedAt: string }
+interface ExportData { plots: { ref14: string; geometry: MultiPolygon; name: string }[]; access: AccessPoint | null; central: XY | null; generatedAt: string; notes?: string; labels?: { access: string; central: string } }
 downloadText(name: string, mime: string, text: string): void
 ```
 
