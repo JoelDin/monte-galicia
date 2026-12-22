@@ -70,6 +70,13 @@ test('a municipality typed by hand is never swapped for another', async ({ app, 
   await page.getByRole('textbox', { name: 'Polígono' }).click();
   await expect(town).toHaveValue('Viveiro');
 
+  // Without anything to choose, Enter does not bring the previous one back either.
+  await town.click();
+  await town.fill('Baiona');
+  await town.press('Enter');
+  await expect(town).toHaveValue('Baiona');
+  await expect(page.getByText('Escolle o concello da lista.')).toBeVisible();
+
   await town.click();
   await town.fill('Vivero');
   await page.getByRole('textbox', { name: 'Polígono' }).fill('3');

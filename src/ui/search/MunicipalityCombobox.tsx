@@ -26,9 +26,9 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
   const matches = useMemo(() => {
     const wanted = fold(query ?? '').trim();
     const found = options.filter((m) => fold(m.name).includes(wanted));
-    return found
-      .sort((a, b) => Number(fold(b.name).startsWith(wanted)) - Number(fold(a.name).startsWith(wanted)))
-      .slice(0, 60);
+    return found.sort(
+      (a, b) => Number(fold(b.name).startsWith(wanted)) - Number(fold(a.name).startsWith(wanted)),
+    );
   }, [options, query]);
 
   const choose = (m: Municipality | undefined) => {
@@ -62,7 +62,8 @@ export function MunicipalityCombobox({ options, value, onChange, disabled = fals
       document.getElementById(`${id}-${next}`)?.scrollIntoView({ block: 'nearest' });
     } else if (event.key === 'Enter' && open) {
       event.preventDefault();
-      choose(matches[cursor]);
+      if (matches[cursor]) choose(matches[cursor]);
+      else leave();
     } else if (event.key === 'Escape' && open) {
       event.stopPropagation();
       choose(undefined);
