@@ -3,6 +3,7 @@ import { importPlots } from '../../app/actions';
 import { MAX_PLOTS, useList } from '../../app/list';
 import type { ImportedPlot, ImportResult, Rejection } from '../../import';
 import { useI18n } from '../../i18n';
+import { splitRusticRef } from '../../lib/refcat';
 import { titleCase } from '../panel/titleCase';
 import { closeListJob } from './listJob';
 
@@ -81,9 +82,35 @@ function FixedRows({ plots }: { plots: ImportedPlot[] }) {
         {plots.map(({ ref14, row, warning }) => (
           <li key={ref14}>
             <strong>{t('file.row', { n: row })}</strong> {t('file.before')} <code>{warning?.original}</code>,{' '}
-            {t('file.now')} <code>{ref14}</code>: {warning && t(`file.fix.${warning.code}`)}
+            {t('file.now')} <code>{ref14}</code>:{' '}
+            {warning && warning.code !== 'mismatch' && t(`file.fix.${warning.code}`)}
           </li>
         ))}
+      </ul>
+    </details>
+  );
+}
+
+/** Valid references of a plot that is not the one in the rest of the row. */
+function DoubtfulRows({ plots }: { plots: ImportedPlot[] }) {
+  const { t } = useI18n();
+  return (
+    <details className="file-rejected" open={plots.length <= 6}>
+      <summary>{t('file.doubtful', { n: plots.length })}</summary>
+      <ul>
+        {plots.map(({ ref14, row, warning }) => {
+          const parts = splitRusticRef(ref14);
+          return (
+            <li key={ref14}>
+              <strong>{t('file.row', { n: row })}</strong>{' '}
+              {t('file.mismatch', {
+                ref: ref14,
+                plot: parts ? `${Number(parts.polygon)}/${Number(parts.parcel)}` : '',
+                row: warning?.original ?? '',
+              })}
+            </li>
+          );
+        })}
       </ul>
     </details>
   );
@@ -126,7 +153,8 @@ export function ListReview({ file, result }: { file: string; result: ImportResul
     return [{ ref14, ...data, row: r.row, warning: { code: 'repaired', original: r.text } }];
   });
   const plots = [...result.plots, ...accepted];
-  const fixed = result.plots.filter((p) => p.warning);
+  const fixed = result.plots.filter((p) => p.warning && p.warning.code !== 'mismatch');
+  const doubtful = result.plots.filter((p) => p.warning?.code === 'mismatch');
   const savedCount = useList((s) => s.saved.length);
   const [replace, setReplace] = useState(false);
   const saved = useList((s) => s.saved);
@@ -147,6 +175,7 @@ export function ListReview({ file, result }: { file: string; result: ImportResul
       </p>
       <Facts plots={plots} />
       {fixed.length > 0 && <FixedRows plots={fixed} />}
+      {doubtful.length > 0 && <DoubtfulRows plots={doubtful} />}
       {rejected.length > 0 && <RejectedRows rejected={rejected} picks={picks} onPick={setPicks} />}
       {savedCount > 0 && plots.length > 0 && (
         <fieldset className="file-mode">

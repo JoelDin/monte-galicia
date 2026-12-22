@@ -220,6 +220,11 @@ export const en: Dictionary = {
   'linked.returnedTitle': 'Earlier plots',
   'lidar.offset':
     'The heights in the file do not match the terrain: they differ by about {n}. Check that it covers this area and that heights are in metres.',
+  'search.chooseMunicipality': 'Choose the municipality from the list.',
+  'list.failed': '{n} not loaded, left out of the sums',
+  'file.doubtful': 'Rows that contradict themselves: {n}. Please check them.',
+  'file.mismatch':
+    'the reference {ref} is polygon and parcel {plot}, but the row says {row}. The reference is used.',
   'profile.title': 'Elevation profile',
   'profile.defaultAxis': 'Along the longest line of the plot.',
   'profile.drawnAxis': 'Along the line you drew.',

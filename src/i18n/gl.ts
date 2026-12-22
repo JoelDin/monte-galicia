@@ -220,6 +220,11 @@ export const gl = {
   'linked.returnedTitle': 'Parcelas de antes',
   'lidar.offset':
     'As alturas do ficheiro non cadran co relevo: hai uns {n} de diferenza. Comproba que é da zona e que as alturas están en metros.',
+  'search.chooseMunicipality': 'Escolle o concello da lista.',
+  'list.failed': '{n} sen cargar, fóra das sumas',
+  'file.doubtful': 'Filas que se contradín: {n}. Compróbaas.',
+  'file.mismatch':
+    'a referencia {ref} é do polígono e parcela {plot}, pero a fila di {row}. Úsase a referencia.',
   'profile.title': 'Perfil do terreo',
   'profile.defaultAxis': 'Pola liña máis longa da parcela.',
   'profile.drawnAxis': 'Pola liña que debuxaches.',

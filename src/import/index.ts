@@ -20,9 +20,10 @@ export interface ImportedPlot {
  * - repaired: a mistake of one character, confirmed by the polygon and parcel of the row.
  * - control: only its control letters are wrong; polygon and parcel agree.
  * - resolved: replaced by the one the Catastro gives for the municipality, polygon and parcel of the row.
+ * - mismatch: the reference is valid and is used as it is, but the row gives another polygon or parcel (`original`).
  */
 export interface ImportWarning {
-  code: 'repaired' | 'control' | 'resolved';
+  code: 'repaired' | 'control' | 'resolved' | 'mismatch';
   /** As written in the file. */
   original: string;
 }

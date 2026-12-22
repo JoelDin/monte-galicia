@@ -221,6 +221,11 @@ export const es: Dictionary = {
   'linked.returnedTitle': 'Parcelas de antes',
   'lidar.offset':
     'Las alturas del archivo no cuadran con el relieve: hay unos {n} de diferencia. Comprueba que es de la zona y que las alturas están en metros.',
+  'search.chooseMunicipality': 'Elige el ayuntamiento de la lista.',
+  'list.failed': '{n} sin cargar, fuera de las sumas',
+  'file.doubtful': 'Filas que se contradicen: {n}. Compruébalas.',
+  'file.mismatch':
+    'la referencia {ref} es del polígono y parcela {plot}, pero la fila dice {row}. Se usa la referencia.',
   'profile.title': 'Perfil del terreno',
   'profile.defaultAxis': 'Por la línea más larga de la parcela.',
   'profile.drawnAxis': 'Por la línea que has dibujado.',

@@ -215,6 +215,18 @@ describe('ambiguous columns', () => {
     ]);
   });
 
+  it('tells when a valid reference is not the plot of its row', async () => {
+    const list = await read(
+      'REFERENCIA;MUNICIPIO;POLIGONO;PARCELA\n27025A00300007;XOVE;3;5\n27025A05600002;XOVE;56;2\n9872023VH5797S;XOVE;1;1',
+      'list.csv',
+    );
+    expect(list.plots.map((p) => [p.ref14, p.warning])).toEqual([
+      ['27025A00300007', { code: 'mismatch', original: '3/5' }],
+      ['27025A05600002', null],
+      ['9872023VH5797S', null],
+    ]);
+  });
+
   it('keeps the data of a rejected row for the candidate the user chooses', async () => {
     const list = await read(
       'REFERENCIA;NOMBRE;TITULAR\n27025A0410000060000JY;O Souto;Comunidade\n27025A05600002;O Alto;Comunidade',

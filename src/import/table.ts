@@ -354,7 +354,12 @@ export function readTable(rows: TableRow[], scan: TableScan, own = false): Table
     }
     for (const { text: original, result: ref } of refs) {
       if (ref.ok) {
-        result.plots.push({ ref14: ref.ref14, ...data, warning: null });
+        // The reference is used, but the user must know that the row says something else.
+        const differs = place && splitRusticRef(ref.ref14) && !agrees(ref.ref14, place, new Map());
+        const warning = differs
+          ? { code: 'mismatch' as const, original: `${Number(place.polygon)}/${Number(place.parcel)}` }
+          : null;
+        result.plots.push({ ref14: ref.ref14, ...data, warning });
         continue;
       }
       const wrong = rejection(row.row, original, ref.code);
