@@ -1,0 +1,441 @@
+.map-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.map-canvas {
+  position: absolute;
+  inset: var(--frame);
+  background: var(--white);
+}
+
+.map-canvas:focus-visible {
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+.map-canvas:not([data-tool='none']) {
+  cursor: crosshair;
+}
+
+/* The Catastro draws in black, which disappears over the dark woods of the orthophoto. */
+.map-canvas[data-base='ortho'] .overlay-cadastre {
+  filter: invert(1);
+}
+
+.map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.map-progress {
+  position: absolute;
+  z-index: 2;
+  top: var(--frame);
+  left: var(--frame);
+  right: var(--frame);
+  height: 3px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s 0.25s;
+}
+
+.map-progress.is-loading {
+  opacity: 1;
+}
+
+.map-progress.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  background: var(--ink);
+  animation: sweep 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.map-tools {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--frame) + 12px);
+  right: calc(var(--frame) + 12px);
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.tool-group {
+  display: grid;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: var(--white);
+}
+
+.tool + .tool {
+  border-top: 1px solid var(--granite-2);
+}
+
+.tool:hover {
+  background: var(--granite-1);
+}
+
+.tool[aria-pressed='true'],
+.tool[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.tool:focus-visible {
+  outline-offset: -5px;
+  outline-color: currentcolor;
+  box-shadow: none;
+}
+
+.layers-panel {
+  position: absolute;
+  top: 0;
+  right: calc(var(--touch) + 14px);
+  width: 296px;
+  max-height: calc(100dvh - 2 * var(--frame) - 90px);
+  padding: 0.5rem 1rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.floating-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline-end: -0.6rem;
+}
+
+.floating-head h2 {
+  font-size: 1.0625rem;
+}
+
+legend + * {
+  clear: both;
+}
+
+.layers-panel fieldset + fieldset {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--granite-2);
+}
+
+/* Floated so that the fieldset border stays above it instead of crossing it. */
+legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 640;
+}
+
+.layer-status {
+  display: block;
+  color: var(--granite-3);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.layer-status.is-error {
+  color: var(--rust);
+}
+
+.layers-panel .range-row {
+  padding-inline-start: 1.9rem;
+  font-size: 0.875rem;
+}
+
+.swatch-cadastre {
+  background: linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat;
+}
+
+.swatch-neighbours {
+  border: 2px solid var(--granite-3);
+}
+
+.swatch-buildings {
+  background: rgb(196 92 66 / 55%);
+  border-color: #7a2e1d;
+}
+
+.swatch-sigpac {
+  background: rgb(159 216 198 / 45%);
+  border: 1px dashed var(--ink);
+}
+
+.swatch-mvmc {
+  background: rgb(75 127 82 / 30%);
+  border: 2px solid var(--fento);
+}
+
+.swatch-natura {
+  background: rgb(27 94 140 / 20%);
+  border: 2px dotted #1b5e8c;
+}
+
+.swatch-protected {
+  background: rgb(23 54 43 / 15%);
+  border: 2px dashed var(--ink);
+}
+
+.swatch-fire {
+  background: rgb(154 42 30 / 20%);
+  border: 2px dashed var(--rust);
+}
+
+.swatch-water {
+  height: 0;
+  border: 0;
+  border-top: 3px solid #1b78b5;
+}
+
+.swatch-contours {
+  height: 7px;
+  border: 0;
+  border-block: 1px solid #a5752c;
+}
+
+.map-readout {
+  position: absolute;
+  z-index: 2;
+  right: var(--frame);
+  bottom: var(--frame);
+  left: var(--frame);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.readout-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  background: var(--white);
+  font-size: 0.8125rem;
+}
+
+.scale-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.scale-ladder {
+  height: 7px;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 25%, var(--white) 25% 50%);
+}
+
+.map-position {
+  display: flex;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.lonlat {
+  color: var(--granite-3);
+}
+
+.attribution {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.map-readout .attribution {
+  max-width: 34rem;
+  padding: 0.2rem 0.5rem;
+  background: rgb(255 255 255 / 88%);
+  text-align: end;
+  pointer-events: auto;
+}
+
+.attribution a {
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
+
+.popover {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  width: 250px;
+  padding: 0.8rem 2.6rem 0.8rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.popover::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: solid var(--ink);
+  border-width: 0 1px 1px 0;
+  background: var(--white);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.popover-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.popover-ref {
+  display: grid;
+}
+
+.popover-ref code {
+  font-weight: 600;
+}
+
+.popover-ref span {
+  font-size: 0.875rem;
+}
+
+.tool-banner {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--frame) + 12px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: min(30rem, calc(100% - 24rem));
+  padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
+
+.tool-banner .icon-button:hover {
+  background: var(--ink-soft);
+}
+
+.tool-banner .button {
+  color: var(--ink);
+}
+
+.tool-banner :focus-visible {
+  outline-color: var(--white);
+  box-shadow: none;
+}
+
+@media (max-width: 860px) {
+  .map-canvas {
+    inset: var(--frame) 0 0 var(--frame);
+  }
+
+  .map-tools {
+    top: calc(var(--frame) + 66px);
+    right: 12px;
+  }
+
+  .zoom-tools {
+    display: none;
+  }
+
+  .layers-panel {
+    width: min(296px, calc(100vw - 92px));
+    max-height: calc(100dvh - 190px);
+  }
+
+  /* Just above the sheet, wherever it stops. */
+  .map-readout {
+    right: 0;
+    bottom: var(--covered);
+    transition: bottom 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .is-start .map-readout {
+    top: calc(var(--frame) + 8px);
+    bottom: auto;
+    align-items: start;
+  }
+
+  .is-start .map-tools {
+    top: calc(var(--frame) + 40px);
+  }
+
+  .is-start .measure-tools {
+    display: none;
+  }
+
+  .readout-main {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: rgb(255 255 255 / 88%);
+  }
+
+  .map-position {
+    display: none;
+  }
+
+  .map-readout .attribution {
+    font-size: 0.6875rem;
+  }
+
+  .tool-banner {
+    top: calc(var(--frame) + 66px);
+    right: 68px;
+    left: calc(var(--frame) + 8px);
+    width: auto;
+    max-width: none;
+    font-size: 0.875rem;
+    transform: none;
+  }
+}
+
+.grid-crosses,
+.grid-crosses canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

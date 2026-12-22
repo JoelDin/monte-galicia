@@ -1,0 +1,309 @@
+.start {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  padding: calc(var(--frame) + 24px) calc(var(--frame) + 32px);
+  pointer-events: none;
+}
+
+/* Title block of a map sheet: a neatline inside another. */
+.start-sheet {
+  position: relative;
+  width: min(540px, 100%);
+  max-height: calc(100dvh - 2 * var(--frame) - 48px);
+  padding: 1.6rem 2rem 1.5rem;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -7px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  pointer-events: auto;
+}
+
+.start-sheet header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.start-sheet h1 {
+  font-size: 4rem;
+  font-weight: 720;
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.start-lead {
+  margin: 0.8rem 0 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.start-more {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.start h2 {
+  font-size: 0.9375rem;
+  font-stretch: 100%;
+}
+
+.start-help summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch);
+  border-block: 1px solid var(--granite-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.start-help[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.start-help p {
+  padding-top: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.start-help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--touch);
+  font-size: 0.9375rem;
+}
+
+.start-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.start-list-head .link-button {
+  font-size: 0.875rem;
+}
+
+.ref-list li + li {
+  border-top: 1px solid var(--granite-1);
+}
+
+.ref-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.ref-list button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ref-list code {
+  color: var(--granite-3);
+  font-size: 0.875rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.tabs button {
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  border-block: 4px solid transparent;
+  background: none;
+  color: var(--granite-3);
+  font-weight: 540;
+}
+
+.tabs button[aria-selected='true'] {
+  border-bottom-color: var(--toxo);
+  color: var(--ink);
+  font-weight: 640;
+}
+
+.search-panel {
+  padding-top: 0.9rem;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 560;
+}
+
+.search :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.ref-field {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.ref-field textarea {
+  field-sizing: content;
+  flex: 1;
+  min-width: 0;
+  max-height: 9.5rem;
+  padding-block: 0.75rem;
+  font-family: var(--mono);
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  resize: none;
+  text-transform: uppercase;
+}
+
+.ref-field textarea::placeholder {
+  color: #68756f;
+}
+
+.ref-field.has-error textarea {
+  border-color: var(--rust);
+}
+
+.ref-form .hint {
+  margin-top: 0.4rem;
+}
+
+.field-errors,
+.field-error {
+  color: var(--rust);
+  font-size: 0.9375rem;
+}
+
+.field-errors li {
+  margin-top: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.polygon-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.polygon-form > .button {
+  grid-column: 1 / -1;
+}
+
+.form-feedback {
+  grid-column: 1 / -1;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
+.combobox {
+  position: relative;
+}
+
+.combobox ul {
+  position: absolute;
+  z-index: 5;
+  inset: 100% 0 auto;
+  max-height: 232px;
+  margin-top: 2px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.combobox li {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+
+.combobox li:is([aria-selected='true'], [role='option']:hover) {
+  background: var(--granite-1);
+}
+
+.pick-hint {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.pick-hint .button {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+  .start {
+    align-content: end;
+    padding: 0;
+  }
+
+  .start-sheet {
+    width: 100%;
+    max-height: 74dvh;
+    padding: 1.1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    outline: 0;
+  }
+
+  .start-sheet h1 {
+    font-size: 2.75rem;
+  }
+
+  .start-lead {
+    margin: 0.5rem 0 0.6rem;
+    font-size: 1rem;
+  }
+
+  /* Picking on the map needs the map: the sheet keeps only the search tabs. */
+  .is-picking :is(.start-lead, .start-more, header) {
+    display: none;
+  }
+
+  .tabs {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .tabs {
+    gap: 0.8rem;
+  }
+
+  .tabs button {
+    font-size: 0.9375rem;
+  }
+
+  .ref-field .button {
+    padding-inline: 0.7rem;
+  }
+}

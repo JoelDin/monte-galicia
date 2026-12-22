@@ -1,0 +1,209 @@
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-width);
+  height: 100dvh;
+}
+
+.workspace.is-start {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--granite-1);
+}
+
+.stage-top {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--frame) + 12px);
+  left: calc(var(--frame) + 12px);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.is-3d .stage-top {
+  top: 12px;
+  left: 12px;
+}
+
+.view-switch {
+  box-shadow: var(--shadow);
+}
+
+.view-switch button {
+  min-width: 56px;
+  font-size: 1rem;
+  font-weight: 640;
+  font-stretch: 112%;
+}
+
+/* The panel is the white margin of the same sheet: no divider with the map frame. */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100dvh;
+  background: var(--white);
+}
+
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem 0 0.75rem;
+}
+
+.brand {
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.125rem;
+  font-weight: 720;
+  font-stretch: 125%;
+}
+
+.panel-scroll {
+  /* Contains the absolutely positioned hidden texts, which would otherwise make the page scroll. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 1.5rem 1.5rem 0.75rem;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--granite-2) transparent;
+}
+
+.lang-switch {
+  display: flex;
+}
+
+.lang-switch button {
+  min-width: 36px;
+  min-height: var(--touch);
+  padding: 0 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--granite-3);
+  font-size: 0.9375rem;
+}
+
+.lang-switch button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 680;
+  text-decoration: underline;
+  text-decoration-color: var(--toxo);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+
+.primary-action {
+  padding: 0.75rem 1.5rem 0.75rem 0.75rem;
+  border-top: 1px solid var(--ink);
+  background: var(--white);
+}
+
+.primary-action .button {
+  width: 100%;
+  min-height: 50px;
+  font-size: 1.0625rem;
+}
+
+.crash {
+  display: grid;
+  gap: 1rem;
+  place-content: center;
+  justify-items: start;
+  height: 100dvh;
+  padding: 2rem;
+}
+
+.sheet {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+  background: var(--white);
+  box-shadow: 0 -4px 16px rgb(23 54 43 / 18%);
+  transition: height 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.sheet.is-dragging {
+  transition: none;
+}
+
+.sheet-handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 32px;
+  border: 0;
+  background: none;
+  touch-action: none;
+}
+
+.sheet-handle:focus-visible {
+  outline-offset: -4px;
+}
+
+.sheet-arrow {
+  display: grid;
+}
+
+.sheet-arrow.is-up {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-top {
+    right: 12px;
+  }
+
+  .stage-top .lang-switch,
+  .stage-top .brand {
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .stage-top .brand {
+    padding: 0 0.7rem;
+  }
+
+  .stage-top .lang-switch {
+    margin-inline-start: auto;
+  }
+
+  .stage-top .lang-switch button {
+    min-width: 34px;
+  }
+
+  .view-switch button {
+    min-width: 48px;
+  }
+
+  .panel-scroll {
+    padding: 0 1rem 1rem;
+  }
+
+  .primary-action {
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  }
+
+  .snap-peek .panel-scroll {
+    overflow: hidden;
+  }
+}

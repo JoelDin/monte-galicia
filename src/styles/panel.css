@@ -1,0 +1,242 @@
+.plot-title {
+  padding: 0.35rem 0 1rem;
+}
+
+.plot-title h1 {
+  font-size: 1.875rem;
+  font-weight: 680;
+  font-stretch: 118%;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.title-admin {
+  margin-top: 0.35rem;
+  color: var(--granite-3);
+}
+
+.title-ref {
+  display: flex;
+  align-items: center;
+}
+
+.title-ref code {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.title-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+}
+
+.title-area strong {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-stretch: 108%;
+}
+
+.panel-loading {
+  padding: 1rem 0;
+}
+
+.plot-list {
+  position: relative;
+  max-height: 282px;
+  margin-bottom: 1rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-block: 1px solid var(--ink);
+}
+
+.plot-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.plot-row.is-total .plot-select {
+  padding-inline-end: calc(var(--touch) + 0.5rem);
+}
+
+.plot-row + .plot-row {
+  border-top: 1px solid var(--granite-2);
+}
+
+.plot-row.has-error {
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.plot-row.has-error > div {
+  flex: 1 1 10rem;
+  font-size: 0.875rem;
+}
+
+.plot-rejected {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.plot-row.has-error p {
+  color: var(--rust);
+}
+
+.plot-row.has-error > div p::first-letter {
+  text-transform: uppercase;
+}
+
+.plot-select {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 46px;
+  padding: 0 0.25rem 0 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot-select > :first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.plot-select > :first-child::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+}
+
+.plot-select[aria-pressed='true'] > :first-child::before {
+  background: var(--toxo);
+}
+
+.plot-select[aria-pressed='true'] {
+  font-weight: 640;
+}
+
+.plot-select:hover:not(:disabled) {
+  background: var(--granite-1);
+}
+
+.panel-tools {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+
+.panel-tools > .button-row > .button {
+  flex: 1;
+}
+
+.section-nav {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin-inline: -0.75rem -1.5rem;
+  padding-inline: 0.75rem 1.5rem;
+  border-block: 1px solid var(--ink);
+  background: var(--white);
+}
+
+.section-nav a {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-height: 40px;
+  border-block: 3px solid transparent;
+  color: var(--granite-3);
+  font-size: 0.9375rem;
+  font-weight: 520;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .section-nav a:hover {
+    color: var(--ink);
+  }
+}
+
+.section-nav a[aria-current] {
+  border-bottom-color: var(--toxo);
+  color: var(--ink);
+  font-weight: 640;
+}
+
+.section-nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+.section {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 0 1.75rem;
+  scroll-margin-top: var(--nav-height, 82px);
+}
+
+.section > * {
+  min-width: 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--ink);
+}
+
+.section-placeholder {
+  min-height: 160px;
+}
+
+@media (max-width: 860px) {
+  .plot-title {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+
+  .plot-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .title-admin {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+  }
+
+  .title-area strong {
+    font-size: 1.125rem;
+  }
+
+  .title-ref {
+    order: 1;
+  }
+
+  .section {
+    scroll-margin-top: var(--nav-height, 46px);
+  }
+
+  .section-nav a {
+    min-height: var(--touch);
+  }
+
+  .section-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+}

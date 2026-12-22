@@ -1,0 +1,230 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-weight: 560;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--granite-1);
+}
+
+.button:active {
+  background: var(--granite-2);
+}
+
+.button.primary,
+.button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--ink-soft);
+}
+
+.button.route {
+  border-color: var(--queiroga);
+  background: var(--queiroga);
+  color: var(--white);
+}
+
+.button.route:hover:not(:disabled) {
+  border-color: var(--queiroga-dark);
+  background: var(--queiroga-dark);
+}
+
+.button:disabled,
+.button.primary:disabled,
+.button.route:disabled {
+  border-color: var(--granite-2);
+  background: var(--granite-1);
+  color: var(--granite-3);
+}
+
+.button.small {
+  padding-inline: 0.7rem;
+  font-size: 0.875rem;
+}
+
+.icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+}
+
+.icon-button:hover {
+  background: var(--granite-1);
+}
+
+.link-button {
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.button-stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.segmented button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--touch);
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-inline-start: 1px solid var(--granite-2);
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 540;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.segmented button:first-child {
+  border-inline-start: 0;
+}
+
+.segmented button:hover {
+  background: var(--granite-1);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.segmented button:focus-visible {
+  outline-offset: -5px;
+  outline-color: currentcolor;
+  box-shadow: none;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--ink);
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: var(--touch);
+}
+
+.range-row output {
+  min-width: 3.2em;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--granite-3);
+}
+
+/* A scale ladder filling up instead of a spinner. */
+.loading::before {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 6px;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px);
+  background-size: 12px 100%;
+  animation: ladder 0.8s linear infinite;
+}
+
+@keyframes ladder {
+  to {
+    background-position-x: 12px;
+  }
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--rust);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}
+
+.failure .icon {
+  color: var(--rust);
+}
+
+.failure .button .icon {
+  color: inherit;
+}
+
+.failure p {
+  flex: 1 1 12rem;
+}
+
+.swatch {
+  flex: none;
+  width: 18px;
+  height: 14px;
+  border: 1px solid rgb(23 54 43 / 45%);
+}

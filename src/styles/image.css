@@ -1,0 +1,192 @@
+.image-dialog {
+  width: min(1120px, calc(100vw - 48px));
+  max-width: none;
+  height: min(820px, calc(100dvh - 48px));
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  color: inherit;
+}
+
+.image-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.image-dialog::backdrop {
+  background: rgb(23 54 43 / 55%);
+}
+
+.image-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem 0.5rem 1.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.image-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  min-height: 0;
+}
+
+.image-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.25rem;
+  background: var(--granite-1);
+}
+
+.image-preview img {
+  position: absolute;
+  inset: 1.25rem;
+  width: calc(100% - 2.5rem);
+  height: calc(100% - 2.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 1px 5px rgb(23 54 43 / 35%));
+}
+
+.image-preview img.is-old {
+  opacity: 0.45;
+}
+
+.image-preview .loading {
+  z-index: 1;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.image-form {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding: 1.1rem 1.5rem 1.5rem;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+
+.image-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.image-field > label:not(.check-row),
+.image-field legend {
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 640;
+}
+
+.image-field :is(input[type='text'], select) {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.image-plots {
+  max-height: 188px;
+  border-block: 1px solid var(--granite-2);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.image-plots .check-row {
+  min-height: 40px;
+  padding-inline: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.image-plot-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.segmented.is-wrapping {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--granite-2);
+}
+
+.segmented.is-wrapping button {
+  border: 0;
+  background: var(--white);
+}
+
+.segmented.is-wrapping button[aria-pressed='true'] {
+  background: var(--ink);
+}
+
+.image-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.image-foot .failure {
+  flex: 1 1 20rem;
+}
+
+.image-foot .excel-progress {
+  max-width: 320px;
+}
+
+.scene-save-failed {
+  align-self: center;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--rust);
+  background: var(--white);
+}
+
+@media (max-width: 860px) {
+  .image-dialog {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+  }
+
+  .image-head {
+    padding-inline-start: 1rem;
+  }
+
+  .image-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 38dvh minmax(0, 1fr);
+  }
+
+  .image-form {
+    padding-inline: 1rem;
+  }
+
+  .image-foot {
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  }
+
+  .image-foot .button-row {
+    width: 100%;
+  }
+
+  .image-foot .button {
+    flex: 1;
+  }
+}
