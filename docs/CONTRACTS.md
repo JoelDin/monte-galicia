@@ -99,7 +99,7 @@ downloadText(name: string, mime: string, text: string): void
 ## Frontend — `src/app/`, `src/ui/`, `src/map/`, `src/i18n/`
 
 Owns the store, 2D map, panels, the React wrapper around `MonteScene`, GPS and all visible text (gl, es, en).
-URL state: `?rc=REF1,REF2&v=2d|3d&l=gl|es|en`.
+URL state: `?rc=REF1,REF2&v=2d|3d|list&l=gl|es|en` (`rc` is left out above 40 plots; the list itself is stored on the device).
 
 ## List, Excel and image — `src/export/`
 
