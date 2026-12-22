@@ -1,0 +1,7 @@
+services:
+  monte:
+    build: .
+    image: monte-galicia
+    ports:
+      - '${MONTE_PORT:-8080}:80'
+    restart: unless-stopped
