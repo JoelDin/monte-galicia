@@ -123,7 +123,8 @@ async function download(url: string, o: DownloadOptions): Promise<Fetched<ArrayB
       return { data: body, fetchedAt: new Date(at).toISOString(), stale: false };
     } catch (e) {
       last = e;
-      if (e instanceof ServiceError && e.code === 'not-found') break;
+      // A definitive answer: neither retry nor show an old copy of something that no longer exists.
+      if (e instanceof ServiceError && e.code === 'not-found') throw e;
     } finally {
       release(host);
     }
