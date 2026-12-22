@@ -55,6 +55,9 @@ jobs:
 
       - name: Test on macOS (app copied from the disk image)
         if: runner.os == 'macOS'
+        env:
+          # The Intel machines of GitHub have no graphics.
+          MONTE_NO_GPU: ${{ runner.arch == 'X64' && '1' || '' }}
         run: |
           hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/dmg" release/Monte-macos-*.dmg
           cp -R "$RUNNER_TEMP/dmg/Monte.app" "$RUNNER_TEMP/Monte.app"

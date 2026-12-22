@@ -132,7 +132,10 @@ try {
   assert.deepEqual(result.desktop, { version, platform: process.platform });
   assert.equal(result.node, 'undefinedundefined');
   assert.ok(result.secure && result.storage, 'secure context with storage');
-  assert.ok(result.webgl2, 'WebGL 2');
+  // Some virtual machines have no graphics: the 3D view cannot be checked there, and the log must say so.
+  if (process.env.MONTE_NO_GPU && !result.webgl2)
+    console.warn('NOT CHECKED: WebGL 2, this machine has no graphics');
+  else assert.ok(result.webgl2, 'WebGL 2');
   assert.equal(result.wasmType, 'application/wasm');
   assert.ok(result.wasmExports > 0, 'WebAssembly in a worker');
   assert.equal(result.workerAnswer, 'error');
