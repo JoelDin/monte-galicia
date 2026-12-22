@@ -331,6 +331,7 @@ export const es: Dictionary = {
   'layers.none': 'no hay en la parcela',
   'layers.count': 'en la parcela: {n}',
   'layers.failed': 'el servicio no responde',
+  'layers.zoomInLayer': 'acerca el mapa para que se vea',
   'layers.zoomIn': 'acerca el mapa para verlas',
   'layers.tapNeighbour': 'toca una para saber cuál es',
   'overlay.cadastre': 'Mapa del Catastro',

@@ -330,6 +330,7 @@ export const en: Dictionary = {
   'layers.none': 'none in the plot',
   'layers.count': 'in the plot: {n}',
   'layers.failed': 'the service is not answering',
+  'layers.zoomInLayer': 'zoom in to see this layer',
   'layers.zoomIn': 'zoom in to see them',
   'layers.tapNeighbour': 'tap one to identify it',
   'overlay.cadastre': 'Cadastre map',

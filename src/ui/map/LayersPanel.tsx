@@ -6,6 +6,8 @@ import { useScope } from '../../app/useScope';
 import type { Sourced } from '../../domain/types';
 import { useI18n } from '../../i18n';
 import { Icon } from '../common/Icon';
+import { isDrawnAt } from '../../map/overlayLayers';
+import { useMapView } from '../../map/viewStore';
 import { useNeighbours } from './NeighboursLayer';
 import { CONTEXT_OVERLAYS } from './OverlayData';
 
@@ -53,6 +55,7 @@ export function LayersPanel({ onClose }: { onClose: () => void }) {
   const overlays = useStore((s) => s.overlays);
   const opacity = useStore((s) => s.cadastreOpacity);
   const scope = useScope();
+  const resolution = useMapView((s) => s.resolution);
   return (
     <div
       className="layers-panel"
@@ -89,6 +92,9 @@ export function LayersPanel({ onClose }: { onClose: () => void }) {
               <span className={`swatch swatch-${id}`} aria-hidden="true" />
               <span>
                 {t(`overlay.${id}`)}
+                {overlays[id] && id !== 'neighbours' && !isDrawnAt(id, resolution) && (
+                  <span className="layer-status">{t('layers.zoomInLayer')}</span>
+                )}
                 {overlays[id] && isVector(id) && <VectorStatus id={id} plots={scope?.plots ?? []} />}
                 {overlays[id] && id === 'neighbours' && <NeighboursStatus />}
               </span>

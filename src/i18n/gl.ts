@@ -330,6 +330,7 @@ export const gl = {
   'layers.none': 'non hai na parcela',
   'layers.count': 'na parcela: {n}',
   'layers.failed': 'o servizo non responde',
+  'layers.zoomInLayer': 'achega o mapa para que se vexa',
   'layers.zoomIn': 'achega o mapa para velas',
   'layers.tapNeighbour': 'toca unha para saber cal é',
   'overlay.cadastre': 'Mapa do Catastro',

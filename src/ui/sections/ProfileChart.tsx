@@ -87,6 +87,10 @@ export function ProfileChart({ points }: { points: ProfilePoint[] }) {
   };
 
   const read = (p: ProfilePoint) => t('profile.at', { d: f.distance(p.d), z: f.unit(p.z, 1, 'm') });
+  // On flat ground the scale is so tight that the labels would touch.
+  const all = ticks(low, high, 4);
+  const apart = all.length > 1 ? Math.abs(y(all[1]) - y(all[0])) : Infinity;
+  const levels = all.filter((_, i) => i % Math.ceil(16 / apart) === 0);
   const cursorX = current ? x(current.d) : 0;
   return (
     <div ref={ref} className="profile-chart">
@@ -110,7 +114,7 @@ export function ProfileChart({ points }: { points: ProfilePoint[] }) {
         onBlur={() => move(null)}
         onKeyDown={onKeyDown}
       >
-        {ticks(low, high, 4).map((z) => (
+        {levels.map((z) => (
           <g key={z}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(z)} y2={y(z)} className="chart-grid" />
             <text x={PAD.left - 6} y={y(z) + 4} textAnchor="end">
