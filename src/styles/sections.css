@@ -401,7 +401,7 @@
   font-weight: 540;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
   .qr {
     display: none;
   }

@@ -366,7 +366,7 @@ legend {
   box-shadow: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
   .map-canvas {
     inset: var(--frame) 0 0 var(--frame);
   }
@@ -438,4 +438,43 @@ legend {
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* Without height for one column of tools: the measuring ones go beside the others. */
+@media (max-height: 620px) {
+  .map-tools {
+    grid-auto-flow: column;
+    direction: rtl;
+    align-items: start;
+  }
+
+  .map-tools > * {
+    direction: ltr;
+  }
+
+  .zoom-tools {
+    display: none;
+  }
+
+  .layers-panel {
+    max-height: calc(100dvh - 2 * var(--frame) - 24px);
+  }
+}
+
+/* A phone on its side, or a very narrow one: no room for the coordinates beside the credits. */
+@media (max-height: 500px), (max-width: 370px) {
+  .map-position {
+    display: none;
+  }
+
+  .map-readout {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .map-readout .attribution {
+    max-width: none;
+    margin-inline-start: auto;
+    font-size: 0.6875rem;
+  }
 }

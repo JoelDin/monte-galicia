@@ -22,8 +22,16 @@
   --frame: 22px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
   :root {
+    --frame: 17px;
+  }
+}
+
+/* A phone on its side. */
+@media (max-height: 500px) and (min-width: 621px) {
+  :root {
+    --panel-width: 46vw;
     --frame: 17px;
   }
 }

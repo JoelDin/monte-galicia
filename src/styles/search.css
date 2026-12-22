@@ -261,7 +261,7 @@
   grid-column: 1 / -1;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
   .start {
     align-content: end;
     padding: 0;
@@ -306,4 +306,14 @@
   .ref-field .button {
     padding-inline: 0.7rem;
   }
+}
+
+.several-plots li button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  min-height: var(--touch);
+  padding-block: 0.5rem;
+  text-align: start;
 }

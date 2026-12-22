@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-export const MOBILE = '(max-width: 860px)';
+/** Bottom sheet instead of side panel. A phone on its side has no height for the sheet. Same query as in the styles. */
+export const MOBILE = '(max-width: 860px) and (orientation: portrait), (max-width: 620px)';
 
 export function useMediaQuery(query: string): boolean {
   const subscribe = useCallback(

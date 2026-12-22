@@ -200,7 +200,7 @@
   min-height: 160px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) {
   .plot-title {
     display: flex;
     flex-direction: column;

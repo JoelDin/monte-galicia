@@ -139,9 +139,9 @@ interface TablePlan {
 
 const ROW = 21;
 
-function planTable(n: number, width: number, height: number, u: number): TablePlan {
+function planTable(n: number, width: number, height: number, u: number, nameWidth: number): TablePlan {
   const row = ROW * u;
-  const most = Math.max(1, Math.min(5, Math.floor(width / (430 * u))));
+  const most = Math.max(1, Math.min(5, Math.floor(width / (330 * u + nameWidth))));
   const comfortable = Math.floor((height * 0.22) / row);
   let blocks = Math.min(most, Math.ceil(n / 4));
   while (blocks < most && Math.ceil(n / blocks) > comfortable) blocks++;
@@ -332,7 +332,10 @@ export async function renderImage(
     const margin = MARGIN * u;
     const page: Rect = { x: margin, y: margin, w: size.width - 2 * margin, h: size.height - 2 * margin };
     const header = options.title === null ? 0 : 42 * u;
-    const table = options.table ? planTable(plots.length, page.w, page.h, u) : null;
+    ctx.font = sans(12.5 * u, 500);
+    const longest = Math.max(...plots.map((p) => ctx.measureText(p.name ?? '').width));
+    const nameWidth = Math.min(230 * u, Math.max(100 * u, longest));
+    const table = options.table ? planTable(plots.length, page.w, page.h, u, nameWidth) : null;
     // The longest possible footer reserves the space; which maps are drawn depends on the frames.
     const footerSize = Math.max(
       ...(['all', 'some', 'none'] as const).map((d) => footerLines(ctx, options, page.w, u, d).length),
