@@ -233,6 +233,31 @@ export const en: Dictionary = {
   'pick.use': 'Use',
   'tip.card': 'Zoom in and double-click a plot to see its data and add it to your list.',
   'tip.cardTouch': 'Double-tap a plot to see its data and add it.',
+  'install.computer': 'Install on this computer',
+  'install.phone': 'Install on this phone',
+  'install.title': 'Install Monte',
+  'install.oneClick': 'Install now',
+  'install.oneClickHint':
+    'The easiest way: no downloads and no warnings. It appears among your programs with its own icon, keeps your list and updates itself.',
+  'install.done': 'Installed. Look for Monte among your programs.',
+  'install.orDownload': 'Or download the app',
+  'install.onPhone':
+    'On a phone there is nothing to install: Monte works in the browser. The programs below are for computers.',
+  'install.otherSystems': 'Other systems',
+  'install.allSystems': 'Downloads for computers',
+  'install.listNote':
+    'The downloaded app has its own list. To take this one with you, use Export to Excel and load it there.',
+  'install.file.windows': 'Download for Windows',
+  'install.file.portable': 'Windows, portable version',
+  'install.file.macArm': 'Mac with Apple chip (M1 or later)',
+  'install.file.macIntel': 'Mac with Intel',
+  'install.file.deb': 'Download for Ubuntu, Debian or Mint',
+  'install.file.appImage': 'Other Linux (AppImage)',
+  'install.steps.windows':
+    'Open the downloaded file. If “Windows protected your PC” appears, press More info and then Run anyway: it happens because the app has no paid certificate.',
+  'install.steps.macos':
+    'Open the file and drag Monte to Applications. The first time, allow it in System Settings → Privacy & Security → Open Anyway.',
+  'install.steps.linux': 'Open the file with your software installer.',
   'profile.title': 'Elevation profile',
   'profile.defaultAxis': 'Along the longest line of the plot.',
   'profile.drawnAxis': 'Along the line you drew.',

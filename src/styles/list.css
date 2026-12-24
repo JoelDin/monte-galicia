@@ -764,3 +764,43 @@
     clip-path: inset(50%);
   }
 }
+
+.install-ways {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem 1.4rem;
+}
+
+.install-way {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.install-way .button {
+  min-height: 3rem;
+  font-size: 1.0625rem;
+}
+
+.install-ways h3 {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--granite-2);
+  font-size: 0.9375rem;
+}
+
+.install-done {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 640;
+}
+
+.install-ways summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.install-ways li a,
+.install-other {
+  display: inline-block;
+  padding: 0.35rem 0;
+}

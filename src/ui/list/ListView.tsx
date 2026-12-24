@@ -5,6 +5,7 @@ import { useI18n } from '../../i18n';
 import { useMediaQuery } from '../common/useMediaQuery';
 import { ExcelStatus } from '../export/ExcelStatus';
 import { RejectedRows } from '../panel/PlotList';
+import { InstallButton } from '../install/InstallButton';
 import { SearchTabs } from '../search/SearchTabs';
 import { sortRows, totalsOf, type Sort } from './columns';
 import { EmptyList } from './EmptyList';
@@ -87,6 +88,7 @@ export function ListView() {
         ) : (
           <p className="hint">{t('list.localOnly')}</p>
         )}
+        <InstallButton className="link-button list-empty" />
         {!linked && <EmptyList />}
       </footer>
     </main>

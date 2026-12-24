@@ -234,6 +234,31 @@ export const es: Dictionary = {
   'pick.use': 'Uso',
   'tip.card': 'Acerca el mapa y haz doble clic en una parcela para ver sus datos y añadirla a tu lista.',
   'tip.cardTouch': 'Toca dos veces una parcela para ver los datos y añadirla.',
+  'install.computer': 'Instalar en el ordenador',
+  'install.phone': 'Instalar en el móvil',
+  'install.title': 'Instalar Monte',
+  'install.oneClick': 'Instalar ahora',
+  'install.oneClickHint':
+    'Lo más sencillo: sin descargas ni avisos. Queda entre tus programas, con icono propio, conserva tu lista y se actualiza solo.',
+  'install.done': 'Instalado. Búscalo entre tus programas con el nombre Monte.',
+  'install.orDownload': 'O descarga el programa',
+  'install.onPhone':
+    'En el móvil no hace falta instalar nada: Monte funciona en el navegador. Los programas de abajo son para el ordenador.',
+  'install.otherSystems': 'Otros sistemas',
+  'install.allSystems': 'Descargas para ordenador',
+  'install.listNote':
+    'El programa descargado tiene su propia lista. Para llevar la de aquí, usa Exportar a Excel y cárgala allí.',
+  'install.file.windows': 'Descargar para Windows',
+  'install.file.portable': 'Windows, versión sin instalar',
+  'install.file.macArm': 'Mac con chip Apple (M1 o posterior)',
+  'install.file.macIntel': 'Mac con Intel',
+  'install.file.deb': 'Descargar para Ubuntu, Debian o Mint',
+  'install.file.appImage': 'Otros Linux (AppImage)',
+  'install.steps.windows':
+    'Abre el archivo descargado. Si sale «Windows protegió su PC», pulsa Más información y después Ejecutar de todas formas: pasa porque el programa no lleva un certificado de pago.',
+  'install.steps.macos':
+    'Abre el archivo y arrastra Monte a Aplicaciones. La primera vez, permite abrirlo en Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.',
+  'install.steps.linux': 'Abre el archivo con el instalador de programas.',
   'profile.title': 'Perfil del terreno',
   'profile.defaultAxis': 'Por la línea más larga de la parcela.',
   'profile.drawnAxis': 'Por la línea que has dibujado.',

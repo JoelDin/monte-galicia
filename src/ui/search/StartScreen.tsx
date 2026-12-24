@@ -4,6 +4,7 @@ import { clearRecents, useRecents } from '../../app/recents';
 import { useStore } from '../../app/store';
 import { useI18n } from '../../i18n';
 import { Icon } from '../common/Icon';
+import { InstallButton } from '../install/InstallButton';
 import { LangSwitch } from '../shell/LangSwitch';
 import { SearchTabs } from './SearchTabs';
 
@@ -30,6 +31,7 @@ export function StartScreen() {
         <p className="start-lead">{t('start.lead')}</p>
         <SearchTabs />
         <div className="start-more">
+          <InstallButton />
           <details className="start-help">
             <summary>
               {t('start.whatIsRef')} <Icon name="chevron" size={18} />

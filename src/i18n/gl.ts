@@ -233,6 +233,31 @@ export const gl = {
   'pick.use': 'Uso',
   'tip.card': 'Achega o mapa e fai dobre clic nunha parcela para ver os seus datos e engadila á túa lista.',
   'tip.cardTouch': 'Toca dúas veces unha parcela para ver os datos e engadila.',
+  'install.computer': 'Instalar no ordenador',
+  'install.phone': 'Instalar no móbil',
+  'install.title': 'Instalar Monte',
+  'install.oneClick': 'Instalar agora',
+  'install.oneClickHint':
+    'O máis sinxelo: sen descargas nin avisos. Queda entre os teus programas, con icona propia, conserva a túa lista e actualízase só.',
+  'install.done': 'Instalado. Búscao entre os teus programas co nome Monte.',
+  'install.orDownload': 'Ou descarga o programa',
+  'install.onPhone':
+    'No móbil non fai falta instalar nada: Monte funciona no navegador. Os programas de abaixo son para o ordenador.',
+  'install.otherSystems': 'Outros sistemas',
+  'install.allSystems': 'Descargas para ordenador',
+  'install.listNote':
+    'O programa descargado ten a súa propia lista. Para levar a de aquí, usa Exportar a Excel e cárgaa alí.',
+  'install.file.windows': 'Descargar para Windows',
+  'install.file.portable': 'Windows, versión sen instalar',
+  'install.file.macArm': 'Mac con chip Apple (M1 ou posterior)',
+  'install.file.macIntel': 'Mac con Intel',
+  'install.file.deb': 'Descargar para Ubuntu, Debian ou Mint',
+  'install.file.appImage': 'Outros Linux (AppImage)',
+  'install.steps.windows':
+    'Abre o ficheiro descargado. Se sae «Windows protegió su PC», preme Más información e despois Ejecutar de todas formas: pasa porque o programa non leva un certificado de pago.',
+  'install.steps.macos':
+    'Abre o ficheiro e arrastra Monte a Aplicacións. A primeira vez, permite abrilo en Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.',
+  'install.steps.linux': 'Abre o ficheiro co instalador de programas.',
   'profile.title': 'Perfil do terreo',
   'profile.defaultAxis': 'Pola liña máis longa da parcela.',
   'profile.drawnAxis': 'Pola liña que debuxaches.',

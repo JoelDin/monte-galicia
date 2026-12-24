@@ -9,6 +9,7 @@ import { MOBILE, useMediaQuery } from '../common/useMediaQuery';
 import { ImageDialog } from '../export/ImageDialog';
 import { DropTarget } from '../import/DropTarget';
 import { ListDialog } from '../import/ListDialog';
+import { InstallDialog } from '../install/InstallDialog';
 import { ListView } from '../list/ListView';
 import { MapCanvas } from '../map/MapCanvas';
 import { MapReadout } from '../map/MapReadout';
@@ -117,6 +118,7 @@ export function Workspace() {
         ))}
       <ImageDialog />
       <ListDialog />
+      <InstallDialog />
       <DropTarget />
       <UndoNotice />
     </div>
