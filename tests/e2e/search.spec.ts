@@ -129,6 +129,7 @@ test('by touching the map', async ({ app, net, page }) => {
   expect(Math.abs(Number(asked.get('CoorX')) - point[0])).toBeLessThan(1);
   expect(Math.abs(Number(asked.get('CoorY')) - point[1])).toBeLessThan(1);
 
-  await dialog.getByRole('button', { name: 'Ver esta parcela' }).click();
+  await dialog.getByRole('button', { name: 'Engadir á miña lista' }).click();
+  await dialog.getByRole('button', { name: 'Ver todos os datos' }).click();
   await expect(app.title).toHaveText(EXPECTED[SMALL].place);
 });

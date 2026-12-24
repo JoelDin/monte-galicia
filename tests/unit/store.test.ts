@@ -1,16 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  addFromMap,
   addPlots,
   emptyList,
   goHome,
   importPlots,
   keepLinkedPlots,
+  removeFromMap,
   removePlot,
   retryPlot,
   selectPlot,
   setPlots,
   setTool,
   setView,
+  undoRemove,
 } from '../../src/app/actions';
 import { nameOf, resetList, setNote, useList } from '../../src/app/list';
 import { clearRecents, rememberRecent, useRecents } from '../../src/app/recents';
@@ -134,6 +137,35 @@ describe('plots', () => {
     expect(state()).toMatchObject({ view: '2d', tool: 'profile' });
     setTool('profile');
     expect(state().tool).toBeNull();
+  });
+});
+
+describe('choosing on the map', () => {
+  it('adds and removes without asking again or moving the map', async () => {
+    addPlots([A]);
+    await settled();
+    addFromMap(parcel(B));
+    expect(state()).toMatchObject({ active: ALL, keepView: true });
+    expect(state().plots.map((p) => p.status)).toEqual(['ok', 'ok']);
+    expect(useList.getState().saved).toEqual([A, B]);
+    expect(vi.mocked(fetchParcel).mock.calls.map(([ref]) => ref)).toEqual([A]);
+    removeFromMap(A);
+    expect(useList.getState().saved).toEqual([B]);
+    undoRemove();
+    expect(state().keepView).toBe(true);
+    expect(useList.getState().saved).toEqual([A, B]);
+    selectPlot(A);
+    expect(state().keepView).toBe(false);
+  });
+
+  it('does not touch the saved list while looking at a link', async () => {
+    addPlots([A]);
+    history.replaceState(null, '', `/?rc=${A}`);
+    useStore.setState({ linked: true });
+    addFromMap(parcel(B));
+    expect(state().plots.map((p) => p.ref14)).toEqual([A, B]);
+    expect(useList.getState().saved).toEqual([A]);
+    await settled();
   });
 });
 

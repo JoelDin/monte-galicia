@@ -44,6 +44,15 @@ export function plotLabelStyle(feature: FeatureLike): Style | undefined {
   return new Style({ geometry: new Point([...(feature.get('labelAt') as XY)]), text: label(text) });
 }
 
+/** A plot that the user is looking at but does not have in the list. */
+export const previewStyle = [
+  new Style({ stroke: new Stroke({ color: INK, width: 5 }) }),
+  new Style({
+    stroke: new Stroke({ color: TOXO, width: 2.5, lineDash: [8, 6] }),
+    fill: new Fill({ color: 'rgba(255, 212, 0, 0.18)' }),
+  }),
+];
+
 const hairline = (color: string, width: number, fill: string, lineDash?: number[]) =>
   new Style({ stroke: new Stroke({ color, width, lineDash }), fill: new Fill({ color: fill }) });
 

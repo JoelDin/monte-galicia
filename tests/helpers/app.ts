@@ -28,6 +28,7 @@ export interface Monte {
     getSize(): XY;
     once(event: 'rendercomplete', listener: () => void): void;
     render(): void;
+    renderSync(): void;
     getLayers(): { getArray(): DrawnLayer[] };
   } | null;
   scene: {
@@ -120,10 +121,11 @@ export class App {
         const view = (window as unknown as MonteWindow).__monte.map!.getView();
         view.setCenter(xy);
         view.setResolution(resolution);
+        // Positions on the screen are those of the last frame drawn.
+        (window as unknown as MonteWindow).__monte.map!.renderSync();
       },
       [at, metresPerPixel] as const,
     );
-    await this.page.evaluate(() => new Promise(requestAnimationFrame));
   }
 
   /** Length in metres of the longest line on the map, such as the one of the measuring tool. Needs `debug`. */
@@ -137,8 +139,8 @@ export class App {
     });
   }
 
-  /** Clicks the map on a point given in EPSG:25829. */
-  async clickMap(at: XY): Promise<void> {
+  /** Clicks the map on a point given in EPSG:25829. `gap`: a second click, that many milliseconds later. */
+  async clickMap(at: XY, gap?: number): Promise<void> {
     await this.mapSettled();
     const pixel = await this.page.evaluate(
       (xy) => (window as unknown as MonteWindow).__monte.map!.getPixelFromCoordinate(xy),
@@ -146,6 +148,27 @@ export class App {
     );
     expect(pixel).not.toBeNull();
     const map = this.page.locator('.map-canvas');
-    await map.click({ position: { x: pixel![0], y: pixel![1] } });
+    if (gap === undefined) return map.click({ position: { x: pixel![0], y: pixel![1] } });
+    // With their own times, as a real mouse: otherwise a busy computer would put them further apart.
+    const box = (await map.boundingBox())!;
+    const [x, y] = [box.x + pixel![0], box.y + pixel![1]];
+    const session = await this.page.context().newCDPSession(this.page);
+    const start = Date.now() / 1000;
+    const press = (type: 'mousePressed' | 'mouseReleased', ms: number, clickCount: number) =>
+      session.send('Input.dispatchMouseEvent', {
+        type,
+        x,
+        y,
+        button: 'left',
+        clickCount,
+        timestamp: start + ms / 1000,
+      });
+    await Promise.all([
+      press('mousePressed', 0, 1),
+      press('mouseReleased', 20, 1),
+      press('mousePressed', gap, 2),
+      press('mouseReleased', gap + 20, 2),
+    ]);
+    await session.detach();
   }
 }

@@ -10,6 +10,7 @@ import type MapBrowserEvent from 'ol/MapBrowserEvent';
 import Overlay from 'ol/Overlay';
 import VectorSource from 'ol/source/Vector';
 import type ImageWMS from 'ol/source/ImageWMS';
+import type Style from 'ol/style/Style';
 import View from 'ol/View';
 import { OVERLAY_IDS, type BaseId, type GpsState, type MapTool, type OverlayId } from '../app/store';
 import type { AccessPoint, BBox, MultiPolygon, Parcel, XY } from '../domain/types';
@@ -17,7 +18,7 @@ import { createBaseLayer } from './baseLayers';
 import { createGridLayer } from './gridLayer';
 import { DrawTool, type Measure } from './DrawTool';
 import { lineFeature, polygonFeature, toXY } from './features';
-import { cadastreStyle, createRasterOverlay, isRasterOverlay } from './overlayLayers';
+import { cadastreStyle, createRasterOverlay, isDrawnAt, isRasterOverlay } from './overlayLayers';
 import { START_CENTER, plotProjection, viewExtent } from './projection';
 import {
   CONTEXT_STYLES,
@@ -29,14 +30,15 @@ import {
   neighbourStyle,
   plotLabelStyle,
   plotStyle,
+  previewStyle,
   profileCursorStyle,
   profileLineStyle,
 } from './styles';
 import { useMapView } from './viewStore';
 
 export interface MapCallbacks {
-  onPick(at: XY): void;
-  onNeighbour(parcel: Parcel, at: XY): void;
+  /** The user wants to know about the plot at a point; `ref14` if the map already knows which one it is. */
+  onInspect(at: XY, ref14: string | null): void;
   onPlot(ref14: string): void;
   onProfile(line: XY[]): void;
 }
@@ -53,6 +55,10 @@ export interface MapPlot {
 type Padding = [top: number, right: number, bottom: number, left: number];
 
 const START_RESOLUTION = 26;
+
+/** Many people double-click more slowly than the quarter of a second that OpenLayers allows. */
+const DOUBLE_CLICK_MS = 500;
+const DOUBLE_CLICK_PIXELS = 16;
 
 /** Leaves Xove in the part of the map that the start screen does not cover. */
 function startCenter(target: HTMLElement): [number, number] {
@@ -77,6 +83,7 @@ export class MapController {
   private readonly access: VectorSource;
   private readonly profile: VectorSource;
   private readonly gps: VectorSource;
+  private readonly preview: VectorSource;
   private readonly popover: Overlay;
   private tool: MapTool | null = null;
 
@@ -87,7 +94,11 @@ export class MapController {
     this.map = new OlMap({
       target,
       controls: [],
-      interactions: defaultInteractions({ altShiftDragRotate: false, pinchRotate: false }),
+      interactions: defaultInteractions({
+        altShiftDragRotate: false,
+        pinchRotate: false,
+        doubleClickZoom: false,
+      }),
       view: new View({
         projection: plotProjection,
         center: startCenter(target),
@@ -104,6 +115,7 @@ export class MapController {
     this.map.addLayer(
       new VectorLayer({ source: this.plots, zIndex: 41, style: plotLabelStyle, declutter: true }),
     );
+    this.preview = this.addVector(42, previewStyle);
     this.access = this.addVector(45);
     this.profile = this.addVector(50);
     this.gps = this.addVector(55);
@@ -119,15 +131,14 @@ export class MapController {
       positioning: 'bottom-center',
       offset: [0, -10],
       stopEvent: true,
-      autoPan: { animation: { duration: 200 }, margin: 24 },
     });
     this.map.addOverlay(this.popover);
     this.listen();
   }
 
-  private addVector(zIndex: number): VectorSource {
+  private addVector(zIndex: number, style?: Style[]): VectorSource {
     const source = new VectorSource();
-    this.map.addLayer(new VectorLayer({ source, zIndex, updateWhileInteracting: true }));
+    this.map.addLayer(new VectorLayer({ source, zIndex, style, updateWhileInteracting: true }));
     return source;
   }
 
@@ -172,7 +183,11 @@ export class MapController {
       useMapView.setState({ pointer: toXY(event.coordinate) });
     });
     this.map.getViewport()?.addEventListener('pointerleave', () => useMapView.setState({ pointer: null }));
+    this.map
+      .getViewport()
+      ?.addEventListener('pointerdown', (event) => (this.pressedAt = event.timeStamp), { capture: true });
     this.map.on('singleclick', (event) => this.click(event));
+    this.map.on('click', (event) => this.detectDouble(event));
   }
 
   private updateCadastreStyle(resolution: number): void {
@@ -181,28 +196,59 @@ export class MapController {
       this.cadastreSource?.updateParams({ STYLES: style });
   }
 
+  /** Plot drawn at a pixel, own or neighbouring. */
+  private plotAt(pixel: number[]): { ref14: string; own: boolean } | null {
+    const neighbours = this.overlays.get('neighbours');
+    return (
+      this.map.forEachFeatureAtPixel(
+        pixel,
+        (feature) => {
+          const ref14 = feature.get('ref14') as string | undefined;
+          if (ref14) return { ref14, own: true };
+          const parcel = feature.get('parcel') as Parcel | undefined;
+          return parcel ? { ref14: parcel.ref14, own: false } : null;
+        },
+        { hitTolerance: 4, layerFilter: (layer) => layer === this.plotLayer || layer === neighbours },
+      ) ?? null
+    );
+  }
+
   private click(event: MapBrowserEvent): void {
     const at = toXY(event.coordinate);
-    if (this.tool === 'pick') return this.callbacks.onPick(at);
+    if (this.tool === 'pick') return this.callbacks.onInspect(at, null);
     if (this.tool) return;
-    const neighbours = this.overlays.get('neighbours');
-    this.map.forEachFeatureAtPixel(
-      event.pixel,
-      (feature) => {
-        const ref14 = feature.get('ref14') as string | undefined;
-        if (ref14) {
-          this.callbacks.onPlot(ref14);
-          return true;
-        }
-        const parcel = feature.get('parcel') as Parcel | undefined;
-        if (parcel) {
-          this.callbacks.onNeighbour(parcel, at);
-          return true;
-        }
-        return false;
-      },
-      { hitTolerance: 4, layerFilter: (layer) => layer === this.plotLayer || layer === neighbours },
-    );
+    const plot = this.plotAt(event.pixel);
+    if (plot?.own) this.callbacks.onPlot(plot.ref14);
+    else if (plot) this.callbacks.onInspect(at, plot.ref14);
+  }
+
+  /** When the button went down, not when a busy computer gets round to it. OpenLayers does not keep it. */
+  private pressedAt = 0;
+  private lastClick: { time: number; pixel: number[]; at: XY; ref14: string | null } | null = null;
+
+  private detectDouble({ pixel, coordinate }: MapBrowserEvent): void {
+    const first = this.lastClick;
+    const time = this.pressedAt;
+    if (
+      first &&
+      time - first.time < DOUBLE_CLICK_MS &&
+      Math.hypot(pixel[0] - first.pixel[0], pixel[1] - first.pixel[1]) < DOUBLE_CLICK_PIXELS
+    ) {
+      this.lastClick = null;
+      // The first click may have moved the map: what counts is where it was.
+      this.doubleClick(first.at, first.ref14);
+    } else {
+      this.lastClick = { time, pixel, at: toXY(coordinate), ref14: this.plotAt(pixel)?.ref14 ?? null };
+    }
+  }
+
+  /** Card of the plot. From too far to tell one plot from another, it goes closer instead. */
+  private doubleClick(at: XY, ref14: string | null): void {
+    if (this.tool && this.tool !== 'pick') return;
+    const view = this.map.getView();
+    const resolution = view.getResolution() ?? START_RESOLUTION;
+    if (ref14 || isDrawnAt('cadastre', resolution)) return this.callbacks.onInspect(at, ref14);
+    view.animate({ resolution: resolution / 5, anchor: [...at], duration: this.duration() });
   }
 
   setBase(id: BaseId): void {
@@ -225,6 +271,12 @@ export class MapController {
   setPlots(plots: MapPlot[]): void {
     this.plots.clear();
     this.plots.addFeatures(plots.map(({ geometry, ...properties }) => polygonFeature(geometry, properties)));
+  }
+
+  /** Outline of a plot that is not in the list. */
+  setPreview(geometry: MultiPolygon | null): void {
+    this.preview.clear();
+    if (geometry) this.preview.addFeature(polygonFeature(geometry, {}));
   }
 
   setNeighbours(parcels: Parcel[]): void {
@@ -303,17 +355,31 @@ export class MapController {
     this.popover.setPosition(at ? [...at] : undefined);
   }
 
-  /** Pans until `element` does not touch `obstacle`, by the shortest way to the right or upwards. */
-  moveClearOf(element: Element, obstacle: Element): void {
-    const [a, b] = [element.getBoundingClientRect(), obstacle.getBoundingClientRect()];
-    if (a.width === 0 || a.left > b.right || a.right < b.left || a.top > b.bottom || a.bottom < b.top) return;
+  /**
+   * Pans just enough to have the card away from the edges, the tools and the start sheet. When the card is not
+   * anchored to the point but at the foot of a phone, it is the point that has to be seen.
+   */
+  reveal(at: XY, card: Element, anchored: boolean): void {
     const view = this.map.getView();
+    if (view.getAnimating()) {
+      this.map.once('moveend', () => card.isConnected && this.reveal(at, card, anchored));
+      return;
+    }
+    const map = this.target.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    const pixel = this.map.getPixelFromCoordinate([...at]);
+    if (!pixel || box.width === 0) return;
+    const free = { left: map.left + 14, right: map.right - 76, top: map.top + 72, bottom: map.bottom - 40 };
+    const [x, y] = [map.left + pixel[0], map.top + pixel[1]];
+    const sheet = document.querySelector('.start-sheet')?.getBoundingClientRect();
+    if (!anchored) free.bottom = box.top - 24;
+    else if (sheet && sheet.right + box.width + 16 < free.right) free.left = sheet.right + 16;
+    const it = anchored ? box : { left: x, right: x, top: y, bottom: y };
+    const dx = it.left < free.left ? free.left - it.left : Math.min(0, free.right - it.right);
+    const dy = it.top < free.top ? free.top - it.top : Math.min(0, free.bottom - it.bottom);
+    const [cx, cy] = view.getCenter() ?? [0, 0];
     const resolution = view.getResolution() ?? 1;
-    const [x, y] = view.getCenter() ?? [0, 0];
-    const right = b.right + 16 - a.left;
-    const up = a.bottom + 16 - b.top;
-    const fits = a.right + right < window.innerWidth;
-    this.centerOn(fits ? [x - right * resolution, y] : [x, y - up * resolution]);
+    if (dx || dy) this.centerOn([cx - dx * resolution, cy + dy * resolution]);
   }
 
   private pendingFit: { bbox: BBox; padding: () => Padding } | null = null;

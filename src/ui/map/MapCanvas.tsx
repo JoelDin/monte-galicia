@@ -6,6 +6,7 @@ import { MapController } from '../../map/MapController';
 import { useMapController } from '../../map/controllerStore';
 import { MapFrame } from './MapFrame';
 import { MapPopover } from './MapPopover';
+import { MapTip } from './MapTip';
 import { useMapSync } from './useMapSync';
 import { OverlayData } from './OverlayData';
 
@@ -18,8 +19,7 @@ export function MapCanvas({ hidden }: { hidden: boolean }) {
   useEffect(() => {
     if (!target.current) return;
     const created = new MapController(target.current, {
-      onPick: (at) => useMapController.setState({ popover: { at, kind: 'pick' } }),
-      onNeighbour: (parcel, at) => useMapController.setState({ popover: { at, kind: 'neighbour', parcel } }),
+      onInspect: (at, ref14) => useMapController.setState({ popover: { at, ref14 } }),
       onPlot: selectPlot,
       onProfile: (line) => useStore.setState({ profileLine: line, tool: null }),
     });
@@ -45,6 +45,7 @@ function MapSync({ controller }: { controller: MapController }) {
     <>
       <OverlayData controller={controller} />
       <MapPopover controller={controller} />
+      <MapTip />
     </>
   );
 }

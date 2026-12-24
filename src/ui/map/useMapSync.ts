@@ -88,8 +88,8 @@ export function useMapSync(controller: MapController): void {
   // A long list takes a while: the map goes to the first plot that arrives and then shows them all.
   const scopeKey = scope?.key ?? (plots.some(isLoaded) ? 'partial' : null);
   useEffect(() => {
-    if (!scopeKey) return;
-    const { plots: current, active: selected } = useStore.getState();
+    const { plots: current, active: selected, keepView } = useStore.getState();
+    if (!scopeKey || keepView) return;
     const geometry = current
       .filter(isLoaded)
       .filter((p) => selected === ALL || p.ref14 === selected)
@@ -100,7 +100,7 @@ export function useMapSync(controller: MapController): void {
   const empty = plots.length === 0;
   const wasEmpty = useRef(empty);
   useEffect(() => {
-    if (empty && !wasEmpty.current) controller.home();
+    if (empty && !wasEmpty.current && !useStore.getState().keepView) controller.home();
     wasEmpty.current = empty;
   }, [controller, empty]);
 

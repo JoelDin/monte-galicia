@@ -1,8 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { addPlots } from '../../app/actions';
 import { useResource } from '../../app/resources';
-import { useStore } from '../../app/store';
 import type { XY } from '../../domain/types';
 import { useI18n } from '../../i18n';
 import type { MapController } from '../../map/MapController';
@@ -10,33 +8,10 @@ import { closePopover, useMapController } from '../../map/controllerStore';
 import { findByPoint } from '../../services/catastro';
 import { Icon } from '../common/Icon';
 import { Failure, Loading } from '../common/Status';
+import { MOBILE, useMediaQuery } from '../common/useMediaQuery';
+import { PlotCard } from './PlotCard';
 
-function Confirm({ ref14, detail }: { ref14: string; detail?: string }) {
-  const { t } = useI18n();
-  const known = useStore((s) => s.plots.some((p) => p.ref14 === ref14));
-  const first = useStore((s) => s.plots.length === 0);
-  const add = () => {
-    addPlots([ref14]);
-    useStore.setState({ tool: null });
-    closePopover();
-  };
-  return (
-    <>
-      <p className="popover-ref">
-        <code>{ref14}</code>
-        {detail && <span>{detail}</span>}
-      </p>
-      {known ? (
-        <p className="hint">{t('pick.already')}</p>
-      ) : (
-        <button type="button" className="button primary" onClick={add} autoFocus>
-          {first ? t('pick.open') : t('pick.add')}
-        </button>
-      )}
-    </>
-  );
-}
-
+/** Asks the Catastro which plot is at a point. */
 function Picked({ at }: { at: XY }) {
   const { t } = useI18n();
   const found = useResource({
@@ -48,32 +23,47 @@ function Picked({ at }: { at: XY }) {
     return <Failure code={found.code} source="catastro-datos" onRetry={found.retry} />;
   }
   if (found.status !== 'ok') return <Loading label={t('pick.searching')} />;
-  return <Confirm ref14={found.value} />;
+  return <PlotCard ref14={found.value} />;
 }
 
+/** Card of a plot: over its point or, on a phone, at the foot of the screen. */
 export function MapPopover({ controller }: { controller: MapController }) {
-  const { t, f } = useI18n();
+  const { t } = useI18n();
   const popover = useMapController((s) => s.popover);
+  const mobile = useMediaQuery(MOBILE);
+  const card = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!popover) return;
-    const element = controller.popoverElement;
+    const element = card.current;
     const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && closePopover();
     window.addEventListener('keydown', onKeyDown);
-    // The map places it on its next frame; before that it cannot take the focus.
-    const timer = setTimeout(() => {
-      const sheet = document.querySelector('.start-sheet');
-      if (sheet) controller.moveClearOf(element, sheet);
-      const first = element.querySelector<HTMLElement>('.button.primary') ?? element.querySelector('button');
-      first?.focus({ preventScroll: true });
-    }, 260);
+    if (!element) return () => window.removeEventListener('keydown', onKeyDown);
+    element.querySelector('button')?.focus({ preventScroll: true });
+    // It grows when the data arrive, and the map places it on its next frame.
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => controller.reveal(popover.at, element, !mobile));
+      });
+    });
+    observer.observe(element);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      clearTimeout(timer);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [popover, controller]);
+  }, [popover, controller, mobile]);
+
   if (!popover) return null;
   return createPortal(
-    <div className="popover" role="dialog" aria-label={t('pick.title')}>
+    <div
+      ref={card}
+      className={`popover ${mobile ? 'is-sheet' : ''}`}
+      role="dialog"
+      aria-label={t('pick.title')}
+    >
       <button
         type="button"
         className="icon-button popover-close"
@@ -82,19 +72,12 @@ export function MapPopover({ controller }: { controller: MapController }) {
       >
         <Icon name="close" size={18} />
       </button>
-      {popover.kind === 'pick' ? (
-        <Picked key={popover.at.join()} at={popover.at} />
+      {popover.ref14 ? (
+        <PlotCard key={popover.ref14} ref14={popover.ref14} />
       ) : (
-        <Confirm
-          ref14={popover.parcel.ref14}
-          detail={
-            popover.parcel.officialArea === null
-              ? t('status.missing')
-              : `${f.m2(popover.parcel.officialArea)} (${t('source.catastro-wfs')})`
-          }
-        />
+        <Picked key={popover.at.join()} at={popover.at} />
       )}
     </div>,
-    controller.popoverElement,
+    mobile ? document.body : controller.popoverElement,
   );
 }

@@ -2,7 +2,7 @@ import type { BBox, MultiPolygon, SourceId, TerrainMetrics } from '../domain/typ
 import { findAccess } from '../access';
 import { bboxOf, expandBBox } from '../lib/geometry';
 import { findLidarTiles } from '../lidar';
-import { fetchAttributes, fetchBuildings } from '../services/catastro';
+import { fetchAttributes, fetchBuildings, fetchParcel } from '../services/catastro';
 import {
   fetchFires,
   fetchGeology,
@@ -28,6 +28,9 @@ export function terrainBBox(plot: MultiPolygon): BBox {
   const margin = Math.min(700, Math.max(140, Math.max(x1 - x0, y1 - y0) * 0.35));
   return expandBBox([x0, y0, x1, y1], margin);
 }
+
+export const parcelRequest = (ref14: string) =>
+  request(`parcel:${ref14}`, (signal) => fetchParcel(ref14, signal));
 
 export const attributesRequest = (ref14: string) =>
   request(`attributes:${ref14}`, (signal) => fetchAttributes(ref14, signal));

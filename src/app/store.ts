@@ -77,6 +77,8 @@ export interface AppState {
   returned: boolean;
   /** Last plot removed and its place, while it can be undone. */
   removed: { ref14: string; at: number } | null;
+  /** The last change came from the map itself, which must not move under the user's hand. */
+  keepView: boolean;
   /** Plots ticked in the list view. None means all of them. */
   chosen: string[];
   /** ref14 of the plot on the panel, or ALL. */
@@ -104,6 +106,7 @@ export const INITIAL_STATE: AppState = {
   linked: false,
   returned: false,
   removed: null,
+  keepView: false,
   chosen: [],
   active: ALL,
   view: '2d',

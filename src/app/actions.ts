@@ -1,4 +1,5 @@
 import { plotMetrics } from '../lib/geometry';
+import type { Parcel } from '../domain/types';
 import { fetchParcel } from '../services/catastro';
 import { dropFromList, mergeNotes, resetList, restoreToList, saveToList, useList } from './list';
 import { rememberRecent } from './recents';
@@ -20,7 +21,7 @@ async function loadPlot(ref14: string): Promise<void> {
   try {
     const parcel = await fetchParcel(ref14, controller.signal);
     if (controller.signal.aborted) return;
-    replacePlot(ref14, { ref14, status: 'ok', parcel, metrics: plotMetrics(parcel.geometry) });
+    replacePlot(ref14, loadedPlot(parcel));
     rememberRecent({ ref14 });
   } catch (error) {
     if (controller.signal.aborted) return;
@@ -31,10 +32,26 @@ async function loadPlot(ref14: string): Promise<void> {
 }
 
 /** Per-plot tools and results that make no sense for a different selection. */
-const SELECTION_RESET = { profileLine: null, profileCursor: null, tool: null, accessPaved: false } as const;
+const SELECTION_RESET = {
+  profileLine: null,
+  profileCursor: null,
+  tool: null,
+  accessPaved: false,
+  keepView: false,
+} as const;
 
-/** Makes the list of plots exactly this one: loads what is new, keeps what was there, drops the rest. */
-export function setPlots(refs: string[]): void {
+const loadedPlot = (parcel: Parcel): PlotEntry => ({
+  ref14: parcel.ref14,
+  status: 'ok',
+  parcel,
+  metrics: plotMetrics(parcel.geometry),
+});
+
+/**
+ * Makes the list of plots exactly this one: loads what is new, keeps what was there, drops the rest.
+ * `ready` is a plot that does not have to be asked for again.
+ */
+export function setPlots(refs: string[], ready?: Parcel): void {
   const wanted = [...new Set(refs)];
   const current = useStore.getState().plots;
   for (const plot of current) {
@@ -42,7 +59,9 @@ export function setPlots(refs: string[]): void {
   }
   const added = wanted.filter((ref14) => !current.some((p) => p.ref14 === ref14));
   const plots = wanted.map(
-    (ref14): PlotEntry => current.find((p) => p.ref14 === ref14) ?? { ref14, status: 'loading' },
+    (ref14): PlotEntry =>
+      current.find((p) => p.ref14 === ref14) ??
+      (ready?.ref14 === ref14 ? loadedPlot(ready) : { ref14, status: 'loading' }),
   );
   useStore.setState((s) => ({
     plots,
@@ -53,7 +72,7 @@ export function setPlots(refs: string[]): void {
     removed: null,
     ...(wanted.length === 0 ? { view: '2d' as const, cloud: null, terrainFile: null } : {}),
   }));
-  for (const ref14 of added) void loadPlot(ref14);
+  for (const ref14 of added) if (ref14 !== ready?.ref14) void loadPlot(ref14);
 }
 
 const currentRefs = () => useStore.getState().plots.map((p) => p.ref14);
@@ -70,6 +89,26 @@ export function addPlots(refs: string[]): void {
   if (currentRefs().length > 1) selectPlot(target);
 }
 
+/** Adds a plot chosen on the map. The view stays where it is, to go on choosing. */
+export function addFromMap(parcel: Parcel): void {
+  const { linked, active } = useStore.getState();
+  const before = linked ? currentRefs() : useList.getState().saved;
+  const refs = [...before, parcel.ref14];
+  if (!linked) saveToList(refs);
+  setPlots(refs, parcel);
+  rememberRecent({ ref14: parcel.ref14 });
+  // With a single plot open, the panel goes on to the figures of them all.
+  const next =
+    before.length === 0 ? parcel.ref14 : before.length > 1 && before.includes(active) ? active : ALL;
+  useStore.setState({ active: next, keepView: true });
+}
+
+/** Takes a plot out of the list without moving the map. */
+export function removeFromMap(ref14: string): void {
+  removePlot(ref14);
+  useStore.setState({ keepView: true });
+}
+
 export function removePlot(ref14: string): void {
   const at = currentRefs().indexOf(ref14);
   if (!useStore.getState().linked) dropFromList([ref14]);
@@ -78,10 +117,11 @@ export function removePlot(ref14: string): void {
 }
 
 export function undoRemove(): void {
-  const { removed, linked } = useStore.getState();
+  const { removed, linked, keepView } = useStore.getState();
   if (!removed) return;
   if (!linked) restoreToList(removed.ref14, removed.at);
   setPlots(currentRefs().toSpliced(removed.at, 0, removed.ref14));
+  useStore.setState({ keepView });
 }
 
 /** Empties the list for good. Names and notes stay in case a plot comes back. */

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { SMALL } from '../helpers/app';
+import { HOLED, SMALL } from '../helpers/app';
 import { EXPECTED } from '../helpers/expected';
 import { expect, test } from '../helpers/test';
 
@@ -55,4 +55,17 @@ test('on the ground with the phone', async ({ app, context, page }) => {
   const ground = await app.section('Sobre o terreo');
   await ground.getByRole('button', { name: 'Activar o GPS' }).tap();
   await expect(page.locator('.ground-verdict').first()).toHaveText('Estás dentro da parcela');
+});
+
+test('a double tap opens the card at the foot of the screen', async ({ app, page }) => {
+  await app.open({ refs: [HOLED], debug: true });
+  await expect(app.title).toBeVisible();
+  await app.mapSettled();
+  await app.lookAt([619685, 4841500], 0.8);
+  await app.clickMap([619685, 4841595], 90);
+  const card = page.getByRole('dialog', { name: 'Parcela tocada no mapa' });
+  await card.getByRole('button', { name: /^Engadir/ }).tap();
+  await expect(card.getByText(/Está na túa lista|Xa está no mapa/)).toBeVisible();
+  await expect(card).toBeInViewport({ ratio: 1 });
+  expect(await overflow(page)).toBe(0);
 });
