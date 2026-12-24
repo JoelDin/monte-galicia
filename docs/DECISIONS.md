@@ -42,3 +42,10 @@ Dates are the day the decision was taken. Every service was tested with real req
     crops, elevations...) is always requested again, so an old file never shows outdated figures as current.
 15. **Mistyped references are repaired only with proof.** The control letters narrow the possible corrections, and one is
     accepted only if it also matches the polígono and parcela of the same row. Every repair is shown to the user.
+16. **A double click opens the card of a plot instead of zooming.** It is what people try first, and there are already
+    buttons, a wheel and pinching to zoom. Far away, where plots cannot be told apart, it still goes closer. The app
+    times the clicks itself, up to half a second, because OpenLayers only waits a quarter. Adding or removing from the
+    card never moves the map, so that several plots can be chosen one after another.
+17. **Installing from the browser is offered first, the downloads second.** The installed page needs no download, shows no
+    warning about unsigned programs, keeps the list and updates itself. Browsers that cannot do it get the file for
+    their system. The downloaded app keeps its own list, and the dialog says so.

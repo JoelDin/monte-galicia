@@ -22,23 +22,27 @@
 
 <sub>Vale para o ordenador e para o móbil. En galego, castelán e inglés. Para probalo: <a href="https://joeldin.github.io/monte-galicia/?rc=27025A05600002&v=2d&l=gl">Monte Laxamoura, 189 ha</a>.</sub>
 
-**Ou descarga o programa** para o ordenador:
+**Ou instálao no ordenador**, cun só botón:
 
 <p align="center">
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-setup.exe"><img src="https://img.shields.io/badge/Windows-17362b?style=for-the-badge" alt="Windows, instalador"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-portable.exe"><img src="https://img.shields.io/badge/Windows%20sen%20instalar-4b7f52?style=for-the-badge" alt="Windows, versión portátil"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-arm64.dmg"><img src="https://img.shields.io/badge/macOS%20Apple%20Silicon-17362b?style=for-the-badge" alt="macOS con Apple Silicon"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-x64.dmg"><img src="https://img.shields.io/badge/macOS%20Intel-4b7f52?style=for-the-badge" alt="macOS con Intel"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.deb"><img src="https://img.shields.io/badge/Linux%20.deb-17362b?style=for-the-badge" alt="Linux, paquete deb"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.AppImage"><img src="https://img.shields.io/badge/Linux%20AppImage-4b7f52?style=for-the-badge" alt="Linux, AppImage"></a>
+<a href="https://joeldin.github.io/monte-galicia/#instalar"><img src="https://img.shields.io/badge/⬇%20Instalar%20no%20ordenador-17362b?style=for-the-badge" alt="Instalar Monte no ordenador" height="46"></a>
 </p>
 
-<sub>O programa fai o mesmo ca a web. A primeira vez, o sistema avisa porque non leva un certificado de pago: mira <a href="#abrir-o-programa-a-primeira-vez">como abrilo</a>.</sub>
+<sub>Con Chrome ou Edge instálase cun clic, sen avisos, e actualízase só. Noutros navegadores ofréceche o ficheiro do teu sistema.<br>
+Descarga directa: <a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-setup.exe">Windows</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-portable.exe">Windows sen instalar</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-arm64.dmg">Mac con chip Apple</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-x64.dmg">Mac con Intel</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.deb">Linux .deb</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.AppImage">Linux AppImage</a>.<br>
+A primeira vez, o sistema avisa destes ficheiros porque non levan un certificado de pago: mira <a href="#abrir-o-programa-a-primeira-vez">como abrilos</a>.</sub>
 
 ## Que fai
 
 - **Varias parcelas á vez.** Pega unha ou moitas referencias, busca por concello, polígono e parcela, ou toca
   no mapa. Acepta espazos e minúsculas e avisa se as letras de control non cadran.
+- **Dobre clic no mapa.** Fai dobre clic en calquera parcela, ou tócaa dúas veces no móbil, para ver o seu
+  polígono e parcela, canto mide e que uso ten. Na mesma ficha podes engadila á túa lista ou quitala.
 - **Mapa en 2D.** Ortofoto, mapa topográfico, sombreado do relevo ou OpenStreetMap. Enriba, o mapa do Catastro,
   as parcelas lindeiras, os recintos SIGPAC, os montes veciñais, a Rede Natura, os incendios, os ríos e as
   curvas de nivel. Mide distancias e superficies.

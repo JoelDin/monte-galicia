@@ -22,23 +22,27 @@
 
 <sub>It works on computers and phones, in Galician, Spanish and English. To try it: <a href="https://joeldin.github.io/monte-galicia/?rc=27025A05600002&v=2d&l=en">Monte Laxamoura, 189 ha</a>.</sub>
 
-**Or download the desktop app**:
+**Or install it on your computer**, with a single button:
 
 <p align="center">
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-setup.exe"><img src="https://img.shields.io/badge/Windows-17362b?style=for-the-badge" alt="Windows installer"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-portable.exe"><img src="https://img.shields.io/badge/Windows%20portable-4b7f52?style=for-the-badge" alt="Windows portable"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-arm64.dmg"><img src="https://img.shields.io/badge/macOS%20Apple%20Silicon-17362b?style=for-the-badge" alt="macOS on Apple Silicon"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-x64.dmg"><img src="https://img.shields.io/badge/macOS%20Intel-4b7f52?style=for-the-badge" alt="macOS on Intel"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.deb"><img src="https://img.shields.io/badge/Linux%20.deb-17362b?style=for-the-badge" alt="Linux deb package"></a>
-<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.AppImage"><img src="https://img.shields.io/badge/Linux%20AppImage-4b7f52?style=for-the-badge" alt="Linux AppImage"></a>
+<a href="https://joeldin.github.io/monte-galicia/?l=en#instalar"><img src="https://img.shields.io/badge/⬇%20Install%20on%20your%20computer-17362b?style=for-the-badge" alt="Install Monte on your computer" height="46"></a>
 </p>
 
-<sub>The desktop app does the same as the website. The first time, your system shows a warning because it is not signed with a paid certificate: see <a href="#opening-the-app-for-the-first-time">how to open it</a>.</sub>
+<sub>With Chrome or Edge it installs in one click, with no warnings, and updates itself. Other browsers get the file for their system.<br>
+Direct download: <a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-setup.exe">Windows</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-windows-portable.exe">Windows portable</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-arm64.dmg">Mac with Apple chip</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-macos-x64.dmg">Mac with Intel</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.deb">Linux .deb</a> ·
+<a href="https://github.com/JoelDin/monte-galicia/releases/latest/download/Monte-linux-x64.AppImage">Linux AppImage</a>.<br>
+The first time, your system shows a warning about these files because they are not signed with a paid certificate: see <a href="#opening-the-app-for-the-first-time">how to open them</a>.</sub>
 
 ## What it does
 
 - **Several plots at once.** Paste one or many references, search by municipality, polygon and parcel, or tap the
   map. Spaces and lowercase are fine, and it tells you when the control letters do not match.
+- **Double-click on the map.** Double-click any plot, or double-tap it on a phone, to see its polygon and parcel, its
+  area and its use. From the same card you can add it to your list or remove it.
 - **2D map.** Orthophoto, topographic map, hillshade or OpenStreetMap. On top of them: the cadastral map,
   neighbouring plots, SIGPAC land use, communal forests, Natura 2000, fires, rivers and contour lines. You can
   measure distances and areas.
